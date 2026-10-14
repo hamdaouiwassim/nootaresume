@@ -20,14 +20,13 @@
     return [t.layout === 'one' ? 'One column' : 'Two columns', t.photo ? 'Photo' : ''].filter(Boolean).join(' · ');
   }
 
-  /* Signed-in users go straight to the editor; visitors sign up first and the choice is kept. */
+  /* Signed-in users go straight to the editor; visitors start guest or register without static html pages */
   function useTemplate(id) {
-    if (user) {
-      window.App.createResume(user, { template: id });
-    } else {
-      window.App.rememberTemplate(id);
-      location.href = 'register.html';
+    if (window.CREATE_RESUME_URL) {
+      window.location.href = `${window.CREATE_RESUME_URL}?template=${encodeURIComponent(id)}`;
+      return;
     }
+    window.location.href = `/resumes/create?template=${encodeURIComponent(id)}`;
   }
 
   /* ---------- Grid ---------- */

@@ -4,12 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>@yield('title', 'Admin Backoffice — HResume')</title>
-  <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ asset('images/logos/hresume-folded-h-dark.svg') }}">
+  <link rel="icon" href="{{ asset('images/logos/favicon.ico') }}" sizes="any">
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
     :root {
       --admin-sidebar-bg: #0f172a;
       --admin-sidebar-hover: #1e293b;
-      --admin-sidebar-active: #2563eb;
+      --admin-sidebar-active: #334155;
       --admin-text: #f8fafc;
       --admin-muted: #94a3b8;
       --admin-bg: #f8fafc;
@@ -23,6 +28,7 @@
     .admin-wrapper {
       display: flex;
       min-height: 100vh;
+      width: 100%;
     }
     .admin-sidebar {
       width: 250px;
@@ -43,7 +49,7 @@
       gap: 10px;
     }
     .admin-brand span.badge-admin {
-      background: #3b82f6;
+      background: #334155;
       color: #fff;
       font-size: 11px;
       padding: 2px 7px;
@@ -84,6 +90,8 @@
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
+      min-width: 0;
+      width: 100%;
     }
     .admin-topbar {
       background: #ffffff;
@@ -92,16 +100,22 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      width: 100%;
+      box-sizing: border-box;
     }
     .admin-main {
       padding: 32px;
       flex: 1;
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 80vh;
     }
     .stat-cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 20px;
       margin-bottom: 28px;
+      width: 100%;
     }
     .stat-card {
       background: #ffffff;
@@ -129,6 +143,8 @@
       border-radius: 12px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.03);
       overflow: hidden;
+      width: 100%;
+      box-sizing: border-box;
     }
     .admin-card-head {
       padding: 20px 24px;
@@ -183,7 +199,10 @@
   <div class="admin-wrapper">
     <aside class="admin-sidebar">
       <div class="admin-brand">
-        HResume <span class="badge-admin">Admin</span>
+        <a href="{{ route('home') }}" style="display: inline-flex; align-items: center; color: inherit; text-decoration: none;">
+          <img src="{{ asset('images/logos/hresume-logo-dark.svg') }}" alt="HResume" style="height: 28px; width: auto; display: block;">
+        </a>
+        <span class="badge-admin">Admin</span>
       </div>
       <nav class="admin-nav">
         <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'is-active' : '' }}">
@@ -194,17 +213,25 @@
           <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/></svg>
           Users
         </a>
-        <a href="{{ route('templates.index') }}" target="_blank">
-          <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/></svg>
-          Templates
+        <a href="{{ route('admin.blog.index') }}" class="{{ request()->routeIs('admin.blog.*') ? 'is-active' : '' }}">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path fill-rule="evenodd" d="M2 5a2 2 0 012-2h8a2 2 0 012 2v10a2 2 0 002 2H4a2 2 0 01-2-2V5zm3 1h6v4H5V6zm6 6H5v2h6v-2z" clip-rule="evenodd"/></svg>
+          Blog Posts
         </a>
-        <a href="{{ route('home') }}#testimonials" target="_blank">
+        <a href="{{ route('admin.contacts.index') }}" class="{{ request()->routeIs('admin.contacts.*') ? 'is-active' : '' }}">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+          Inquiries
+        </a>
+        <a href="{{ route('admin.reviews.index') }}" class="{{ request()->routeIs('admin.reviews.*') ? 'is-active' : '' }}">
           <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
           Reviews
         </a>
-        <a href="{{ route('blog.index') }}" target="_blank">
-          <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path fill-rule="evenodd" d="M2 5a2 2 0 012-2h8a2 2 0 012 2v10a2 2 0 002 2H4a2 2 0 01-2-2V5zm3 1h6v4H5V6zm6 6H5v2h6v-2z" clip-rule="evenodd"/></svg>
-          Blog Posts
+        <a href="{{ route('admin.subscribers.index') }}" class="{{ request()->routeIs('admin.subscribers.*') ? 'is-active' : '' }}">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-6-3a2 2 0 11-4 0 2 2 0 014 0zm-2 4a5 5 0 00-4.546 2.916A5.986 5.986 0 0010 16a5.986 5.986 0 004.546-2.084A5 5 0 0010 11z" clip-rule="evenodd"/></svg>
+          Subscribers
+        </a>
+        <a href="{{ route('templates.index') }}" target="_blank">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/></svg>
+          Templates (View)
         </a>
 
         <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08);">

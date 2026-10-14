@@ -1,45 +1,84 @@
 @extends('layouts.app')
 
-@section('title', $post->title . ' — HResume Blog')
+@section('title', $post->title . ' — HResume')
 @section('meta_description', $post->excerpt)
 @section('page_name', 'post')
 
 @section('content')
-  <main class="article-page" style="padding: 48px 0 80px;">
-    <div class="container" style="max-width: 760px;">
-      <article class="article">
-        <header class="article-head" style="margin-bottom: 32px;">
-          <div style="display: flex; gap: 8px; margin-bottom: 12px;">
-            <span class="pill">{{ $post->category }}</span>
-            <span class="muted">{{ $post->reading_time }}</span>
-            <span class="muted">·</span>
-            <span class="muted">{{ $post->published_at ? $post->published_at->format('M d, Y') : date('M d, Y') }}</span>
-          </div>
-          <h1 style="font-size: 36px; line-height: 1.2; margin-bottom: 16px;">{{ $post->title }}</h1>
-          <p class="lead" style="font-size: 18px; color: #4b5563;">{{ $post->excerpt }}</p>
-        </header>
+  @php
+    $coverPresets = [
+      ['template' => 'executive', 'color' => '#0f3a5c'],
+      ['template' => 'modern', 'color' => '#059669'],
+      ['template' => 'classic', 'color' => '#2f54eb'],
+    ];
+  @endphp
 
-        <div class="article-body" style="font-size: 16px; line-height: 1.7; color: #1f2937;">
+  <main class="article-page">
+    <div class="container">
+      <article class="article" id="article">
+        <a href="{{ route('blog.index') }}" class="article-back">&larr; All articles</a>
+        
+        <p class="post-meta">
+          <span class="post-category">{{ $post->category }}</span> · 
+          {{ $post->published_at ? $post->published_at->format('F j, Y') : $post->created_at->format('F j, Y') }} · 
+          {{ $post->reading_time ?: '5 min read' }}
+        </p>
+
+        <h1>{{ $post->title }}</h1>
+        <p class="article-lead">{{ $post->excerpt }}</p>
+
+        @if($post->featured_image)
+          <div class="post-cover post-cover--hero">
+            <img src="{{ Str::startsWith($post->featured_image, ['http://', 'https://']) ? $post->featured_image : asset($post->featured_image) }}" alt="{{ $post->title }}" loading="lazy">
+          </div>
+        @else
+          <div class="post-cover post-cover--art post-cover--hero" style="--cover: #2f54eb;">
+            <div data-cover-thumb data-template="classic" data-color="#2f54eb"></div>
+          </div>
+        @endif
+
+        <div class="prose">
           {!! $post->content !!}
+        </div>
+
+        <div class="article-cta">
+          <div>
+            <h2>Put it into practice</h2>
+            <p>Build your resume with a live preview and download it as a PDF.</p>
+          </div>
+          <a href="{{ auth()->check() ? route('resumes.index') : route('register') }}" class="btn btn-primary">Create your resume</a>
         </div>
       </article>
 
       @if($related->isNotEmpty())
-        <div class="more-posts" style="margin-top: 64px; border-top: 1px solid #e5e7eb; padding-top: 40px;">
-          <h2 style="font-size: 22px; margin-bottom: 20px;">More articles</h2>
+        <div class="more-posts" id="morePosts">
+          <h2>More articles</h2>
           <div class="post-grid">
-            @foreach($related as $r)
-              <article class="post-card">
-                <div class="post-meta" style="margin-bottom: 8px;">
-                  <span class="pill">{{ $r->category }}</span>
-                  <span class="muted">{{ $r->reading_time }}</span>
+            @foreach($related as $i => $r)
+              @php
+                $preset = $coverPresets[$i % count($coverPresets)];
+              @endphp
+              <a class="post-card" href="{{ route('blog.show', $r->slug) }}">
+                @if($r->featured_image)
+                  <div class="post-cover">
+                    <img src="{{ Str::startsWith($r->featured_image, ['http://', 'https://']) ? $r->featured_image : asset($r->featured_image) }}" alt="" loading="lazy">
+                  </div>
+                @else
+                  <div class="post-cover post-cover--art" style="--cover: {{ $preset['color'] }};">
+                    <div data-cover-thumb data-template="{{ $preset['template'] }}" data-color="{{ $preset['color'] }}"></div>
+                  </div>
+                @endif
+
+                <div class="post-card-body">
+                  <p class="post-meta">
+                    <span class="post-category">{{ $r->category }}</span> · 
+                    {{ $r->reading_time ?: '4 min read' }}
+                  </p>
+                  <h2>{{ $r->title }}</h2>
+                  <p>{{ Str::limit($r->excerpt, 90) }}</p>
+                  <span class="read-more">Read article</span>
                 </div>
-                <h3 style="font-size: 16px; margin: 0 0 6px;">
-                  <a href="{{ route('blog.show', $r->slug) }}" style="color: inherit; text-decoration: none;">{{ $r->title }}</a>
-                </h3>
-                <p class="muted" style="font-size: 13.5px; margin: 0 0 10px;">{{ Str::limit($r->excerpt, 90) }}</p>
-                <a href="{{ route('blog.show', $r->slug) }}" style="font-size: 13px; font-weight: 600; color: #2f54eb;">Read &rarr;</a>
-              </article>
+              </a>
             @endforeach
           </div>
         </div>
@@ -47,3 +86,15 @@
     </div>
   </main>
 @endsection
+
+@push('scripts')
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('[data-cover-thumb]').forEach(function (el) {
+        if (window.CVRender && window.CVRender.mountThumb) {
+          window.CVRender.mountThumb(el, window.CVRender.SAMPLE, el.dataset.template, el.dataset.color);
+        }
+      });
+    });
+  </script>
+@endpush

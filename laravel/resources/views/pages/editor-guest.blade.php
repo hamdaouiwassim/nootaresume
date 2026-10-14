@@ -11,19 +11,81 @@
     <input class="title-input" id="titleInput" value="Untitled Resume" aria-label="Resume name" autocomplete="off">
     <span class="save-status" id="saveStatus">Saved</span>
     <div class="spacer"></div>
-    <a href="{{ route('register') }}" class="btn btn-secondary btn-sm">Save to account</a>
-    <button class="btn btn-primary btn-sm" id="downloadBtn">Download PDF</button>
+    <a href="{{ route('register') }}" class="btn btn-secondary btn-sm" style="margin-right: 8px;">Save to account</a>
+
+    <label class="btn btn-secondary btn-sm" id="importJsonBtn" title="Import resume data from JSON" style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px; margin-right: 8px;">
+      <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+      <span>Import</span>
+      <input type="file" id="importFileInput" accept=".json,application/json" hidden>
+    </label>
+
+    <div class="dropdown" id="exportDropdown" style="position: relative; display: inline-block;">
+      <button type="button" class="btn btn-primary btn-sm" id="exportMenuTrigger" style="display: inline-flex; align-items: center; gap: 6px;">
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        <span>Export</span>
+        <svg viewBox="0 0 20 20" width="12" height="12" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+      </button>
+      <div class="dropdown-menu" id="exportDropdownMenu" style="display: none; position: absolute; right: 0; top: calc(100% + 6px); background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.15), 0 8px 10px -6px rgba(0,0,0,0.1); min-width: 220px; z-index: 1000; padding: 6px;">
+        <button type="button" class="export-option" id="exportPdfBtn" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; background: none; border: none; font-size: 13.5px; color: #1f2937; text-align: left; border-radius: 6px; cursor: pointer;">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" style="color: #ef4444;"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 2l3 3h-3V4z" clip-rule="evenodd"/></svg>
+          <div>
+            <div style="font-weight: 500;">Download PDF</div>
+            <div style="font-size: 11px; color: #6b7280;">Print ready, pixel-perfect</div>
+          </div>
+        </button>
+        <button type="button" class="export-option" id="exportTxtBtn" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; background: none; border: none; font-size: 13.5px; color: #1f2937; text-align: left; border-radius: 6px; cursor: pointer;">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" style="color: #10b981;"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 3a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7zm0 4a1 1 0 100 2h4a1 1 0 100-2H7z" clip-rule="evenodd"/></svg>
+          <div>
+            <div style="font-weight: 500;">Export Plain Text (.txt)</div>
+            <div style="font-size: 11px; color: #6b7280;">ATS optimized format</div>
+          </div>
+        </button>
+        <button type="button" class="export-option" id="copyTxtBtn" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; background: none; border: none; font-size: 13.5px; color: #1f2937; text-align: left; border-radius: 6px; cursor: pointer;">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" style="color: #8b5cf6;"><path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z"/><path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z"/></svg>
+          <div>
+            <div style="font-weight: 500;">Copy ATS Text</div>
+            <div style="font-size: 11px; color: #6b7280;">Copy to clipboard</div>
+          </div>
+        </button>
+        <div style="border-top: 1px solid #f3f4f6; margin: 4px 0;"></div>
+        <button type="button" class="export-option" id="exportJsonBtn" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; background: none; border: none; font-size: 13.5px; color: #1f2937; text-align: left; border-radius: 6px; cursor: pointer;">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" style="color: #3b82f6;"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg>
+          <div>
+            <div style="font-weight: 500;">Export JSON Backup</div>
+            <div style="font-size: 11px; color: #6b7280;">Full resume data</div>
+          </div>
+        </button>
+      </div>
+    </div>
   </header>
 
   <div class="editor">
     <aside class="editor-panel">
       <nav class="tabs" role="tablist">
-        <button class="tab is-active" role="tab" data-tab="details">Details</button>
-        <button class="tab" role="tab" data-tab="experience">Experience</button>
-        <button class="tab" role="tab" data-tab="education">Education</button>
-        <button class="tab" role="tab" data-tab="skills">Skills</button>
-        <button class="tab" role="tab" data-tab="extras">Extras</button>
-        <button class="tab" role="tab" data-tab="design">Design</button>
+        <button class="tab is-active" role="tab" data-tab="details">
+          <img src="{{ asset('images/icons/icon-tab-details.svg') }}" alt="" class="tab-icon">
+          <span>Details</span>
+        </button>
+        <button class="tab" role="tab" data-tab="experience">
+          <img src="{{ asset('images/icons/icon-tab-experiences.svg') }}" alt="" class="tab-icon">
+          <span>Experience</span>
+        </button>
+        <button class="tab" role="tab" data-tab="education">
+          <img src="{{ asset('images/icons/icon-tab-educations.svg') }}" alt="" class="tab-icon">
+          <span>Education</span>
+        </button>
+        <button class="tab" role="tab" data-tab="skills">
+          <img src="{{ asset('images/icons/icon-tab-skills.svg') }}" alt="" class="tab-icon">
+          <span>Skills</span>
+        </button>
+        <button class="tab" role="tab" data-tab="extras">
+          <img src="{{ asset('images/icons/icon-tab-extras.svg') }}" alt="" class="tab-icon">
+          <span>Extras</span>
+        </button>
+        <button class="tab" role="tab" data-tab="design">
+          <img src="{{ asset('images/icons/icon-tab-design.svg') }}" alt="" class="tab-icon">
+          <span>Design</span>
+        </button>
       </nav>
 
       <div class="panel-scroll" id="panelScroll">

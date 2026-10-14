@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">
+  <!-- Feature Icon: PDF Export & Download -->
+  <!-- Document Sheet -->
+  <path d="M 14,8 L 38,8 L 48,18 L 48,42 A 4,4 0 0,1 44,46 L 14,46 A 4,4 0 0,1 10,42 L 10,12 A 4,4 0 0,1 14,8 Z" 
+        fill="#18181B" />
+  <!-- Signature Dog-Ear Fold -->
+  <polygon points="38,8 48,18 38,18" fill="#475569" />
+  <line x1="38" y1="8" x2="48" y2="18" stroke="#64748B" stroke-width="1" />
+
+  <!-- Document Lines -->
+  <rect x="17" y="22" width="16" height="3" rx="1.5" fill="#F8FAFC" opacity="0.9" />
+  <rect x="17" y="29" width="10" height="3" rx="1.5" fill="#F8FAFC" opacity="0.7" />
+
+  <!-- Download Arrow & Tray Accent -->
+  <path d="M 29,32 L 29,50 M 23,44 L 29,50 L 35,44" 
+        stroke="#475569" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M 18,56 L 40,56" 
+        stroke="#18181B" stroke-width="3" stroke-linecap="round" />
+</svg>

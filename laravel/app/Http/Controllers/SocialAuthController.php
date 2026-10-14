@@ -56,7 +56,8 @@ class SocialAuthController extends Controller
 
         Auth::login($user, true);
 
-        return redirect()->intended(route('resumes.index'));
+        $target = $user->isAdmin() ? route('admin.dashboard') : route('resumes.index');
+        return redirect()->intended($target);
     }
 
     /**
@@ -106,6 +107,7 @@ class SocialAuthController extends Controller
 
         Auth::login($user, true);
 
-        return redirect()->intended(route('resumes.index'));
+        $target = $user->isAdmin() ? route('admin.dashboard') : route('resumes.index');
+        return redirect()->intended($target);
     }
 }

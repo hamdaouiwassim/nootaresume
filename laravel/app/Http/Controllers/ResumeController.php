@@ -3,9 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Resume;
+use App\Services\ResumeExportImportService;
+use App\Services\ResumeSyncService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ResumeController extends Controller
 {
@@ -166,5 +169,104 @@ class ResumeController extends Controller
         }
 
         return redirect()->route('resumes.index')->with('success', 'Resume deleted successfully.');
+    }
+
+    public function exportJson(Resume $resume, ResumeExportImportService $exporter)
+    {
+        if ($resume->user_id && $resume->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        $payload = $exporter->exportJson($resume);
+        $filename = Str::slug($resume->title ?: 'resume') . '.json';
+
+        return response()->streamDownload(function () use ($payload) {
+            echo json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        }, $filename, [
+            'Content-Type' => 'application/json',
+            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+        ]);
+    }
+
+    public function exportTxt(Resume $resume, ResumeExportImportService $exporter)
+    {
+        if ($resume->user_id && $resume->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        $content = $exporter->exportTxt($resume);
+        $filename = Str::slug($resume->title ?: 'resume') . '-ats.txt';
+
+        return response()->streamDownload(function () use ($content) {
+            echo $content;
+        }, $filename, [
+            'Content-Type' => 'text/plain; charset=UTF-8',
+            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+        ]);
+    }
+
+    public function import(Request $request, ResumeExportImportService $importer, ResumeSyncService $syncService)
+    {
+        $raw = null;
+
+        if ($request->hasFile('resume_file')) {
+            $file = $request->file('resume_file');
+            $request->validate([
+                'resume_file' => 'required|file|max:5120',
+            ]);
+            $contents = file_get_contents($file->getRealPath());
+            $raw = json_decode($contents, true);
+        } elseif ($request->isJson() || $request->has('resume_data')) {
+            $raw = $request->input('resume_data') ?? $request->json()->all();
+            if (is_string($raw)) {
+                $raw = json_decode($raw, true);
+            }
+        }
+
+        if (!is_array($raw)) {
+            if ($request->wantsJson()) {
+                return response()->json(['error' => 'Invalid JSON resume file format.'], 422);
+            }
+            return redirect()->back()->with('error', 'Could not read the uploaded JSON file. Please ensure it is a valid JSON document.');
+        }
+
+        $normalized = $importer->normalizeImportData($raw);
+
+        if (Auth::check()) {
+            $resume = Resume::create([
+                'user_id' => Auth::id(),
+                'title' => $normalized['title'] ?? 'Imported Resume',
+                'name' => $normalized['title'] ?? 'Imported Resume',
+                'template' => $normalized['template'] ?? 'classic',
+                'color' => $normalized['color'] ?? '#3b82f6',
+                'data' => $normalized['data'] ?? [],
+            ]);
+
+            $syncService->syncToRelational($resume);
+
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Resume imported successfully',
+                    'resume' => $resume,
+                    'redirect' => route('resumes.edit', $resume),
+                ]);
+            }
+
+            return redirect()->route('resumes.edit', $resume)->with('success', 'Resume imported successfully!');
+        }
+
+        // Guest handling
+        if ($request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'data' => $normalized,
+            ]);
+        }
+
+        return redirect()->route('editor.guest', [
+            'template' => $normalized['template'] ?? 'classic',
+            'color' => $normalized['color'] ?? '#3b82f6',
+        ])->with('imported_data', $normalized['data']);
     }
 }

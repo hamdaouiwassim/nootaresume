@@ -4,7 +4,7 @@
 @section('page_name', 'account')
 
 @section('content')
-  <main class="container page" style="padding-top: 36px; padding-bottom: 64px;">
+  <main class="container page" style="min-height: 80vh; padding-top: 36px; padding-bottom: 64px;">
     <div class="page-head" style="margin-bottom: 28px;">
       <div>
         <h1 style="font-size: 28px; margin-bottom: 4px;">Account Settings</h1>

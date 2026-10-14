@@ -5,6 +5,17 @@
 @section('page_name', 'blog')
 
 @section('content')
+  @php
+    $coverPresets = [
+      ['template' => 'classic', 'color' => '#2f54eb'],
+      ['template' => 'executive', 'color' => '#0f3a5c'],
+      ['template' => 'modern', 'color' => '#059669'],
+      ['template' => 'minimal', 'color' => '#7c3aed'],
+      ['template' => 'compact', 'color' => '#d97706'],
+      ['template' => 'toronto', 'color' => '#1e3a8a'],
+    ];
+  @endphp
+
   <main>
     <section class="page-hero">
       <div class="container">
@@ -16,24 +27,34 @@
 
     <section class="content-section">
       <div class="container">
-        <div class="post-grid">
-          @forelse($posts as $post)
-            <article class="post-card" data-reveal>
-              <a href="{{ route('blog.show', $post->slug) }}" class="post-thumb" style="background: #f3f4f6; position: relative; display: block; overflow: hidden; height: 180px;">
-                <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: #ffffff; padding: 20px;">
-                  <span style="font-size: 15px; font-weight: 600; text-align: center;">{{ $post->title }}</span>
+        <div class="post-grid" id="postGrid">
+          @forelse($posts as $i => $post)
+            @php
+              $preset = $coverPresets[$i % count($coverPresets)];
+              $isFeatured = ($i === 0);
+            @endphp
+            <a class="post-card {{ $isFeatured ? 'post-card--featured' : '' }}" href="{{ route('blog.show', $post->slug) }}">
+              @if($post->featured_image)
+                <div class="post-cover">
+                  <img src="{{ Str::startsWith($post->featured_image, ['http://', 'https://']) ? $post->featured_image : asset($post->featured_image) }}" alt="" loading="lazy">
                 </div>
-              </a>
-              <div class="post-meta" style="margin-top: 14px;">
-                <span class="pill">{{ $post->category }}</span>
-                <span class="muted">{{ $post->reading_time }}</span>
+              @else
+                <div class="post-cover post-cover--art" style="--cover: {{ $preset['color'] }};">
+                  <div data-cover-thumb data-template="{{ $preset['template'] }}" data-color="{{ $preset['color'] }}"></div>
+                </div>
+              @endif
+
+              <div class="post-card-body">
+                <p class="post-meta">
+                  <span class="post-category">{{ $post->category }}</span> · 
+                  {{ $post->published_at ? $post->published_at->format('F j, Y') : $post->created_at->format('F j, Y') }} · 
+                  {{ $post->reading_time ?: '4 min read' }}
+                </p>
+                <h2>{{ $post->title }}</h2>
+                <p>{{ $post->excerpt }}</p>
+                <span class="read-more">Read article</span>
               </div>
-              <h2 style="font-size: 18px; margin: 8px 0 6px;">
-                <a href="{{ route('blog.show', $post->slug) }}" style="color: inherit; text-decoration: none;">{{ $post->title }}</a>
-              </h2>
-              <p class="muted" style="font-size: 14px; margin: 0 0 16px;">{{ $post->excerpt }}</p>
-              <a href="{{ route('blog.show', $post->slug) }}" class="read-more" style="font-size: 13.5px; font-weight: 600; color: #2f54eb;">Read article &rarr;</a>
-            </article>
+            </a>
           @empty
             <p class="muted">No blog posts found.</p>
           @endforelse
@@ -42,3 +63,15 @@
     </section>
   </main>
 @endsection
+
+@push('scripts')
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('[data-cover-thumb]').forEach(function (el) {
+        if (window.CVRender && window.CVRender.mountThumb) {
+          window.CVRender.mountThumb(el, window.CVRender.SAMPLE, el.dataset.template, el.dataset.color);
+        }
+      });
+    });
+  </script>
+@endpush

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="{{ csrf_token() }}">
+  <link rel="icon" type="image/svg+xml" href="{{ asset('images/logos/hresume-folded-h-light.svg') }}">
   <link rel="icon" href="{{ asset('images/logos/favicon.ico') }}" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/logos/favicon-32x32.png') }}">
   <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('images/logos/favicon-16x16.png') }}">
@@ -29,7 +30,7 @@
     <header class="app-header">
       <div class="container app-header-inner">
         <a href="{{ route('home') }}" class="logo">
-          <span class="logo-mark"><img src="{{ asset('images/logos/logo.webp') }}" alt=""></span>H<span>Resume</span>
+          <img src="{{ asset('images/logos/hresume-logo-light.svg') }}" alt="HResume">
         </a>
         <nav class="app-nav">
           <a href="{{ route('resumes.index') }}" class="{{ request()->routeIs('resumes.index') ? 'is-active' : '' }}">Resumes</a>
@@ -37,7 +38,7 @@
           <a href="{{ route('blog.index') }}" class="{{ request()->routeIs('blog.*') ? 'is-active' : '' }}">Blog</a>
         </nav>
         <div class="user-menu" id="userMenu">
-          <button type="button" class="user-menu-button" id="userMenuButton" aria-haspopup="menu" aria-expanded="false">
+          <button type="button" class="user-menu-button {{ request()->routeIs('account.*') ? 'is-active' : '' }}" id="userMenuButton" aria-haspopup="menu" aria-expanded="false">
             <span class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 2)) }}</span>
             <span class="user-menu-name">{{ auth()->user()->name }}</span>
           </button>
@@ -46,10 +47,16 @@
               <strong>{{ auth()->user()->name }}</strong>
               <span>{{ auth()->user()->email }}</span>
             </div>
-            <a href="{{ route('account.index') }}" role="menuitem">Account</a>
+            <a href="{{ route('account.index') }}" role="menuitem" class="{{ request()->routeIs('account.*') ? 'is-active' : '' }}" style="display: flex; align-items: center; gap: 8px;">
+              <img src="{{ asset('images/icons/icon-account.svg') }}" alt="" width="16" height="16" aria-hidden="true">
+              <span>Account</span>
+            </a>
             <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
               @csrf
-              <button type="submit" role="menuitem" style="width: 100%; text-align: left; background: none; border: none; cursor: pointer;">Log out</button>
+              <button type="submit" role="menuitem" style="width: 100%; text-align: left; background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                <img src="{{ asset('images/icons/icon-logout.svg') }}" alt="" width="16" height="16" aria-hidden="true">
+                <span>Log out</span>
+              </button>
             </form>
           </div>
         </div>
@@ -60,7 +67,7 @@
     <header class="site-header" id="siteHeader">
       <div class="container site-header-inner">
         <a href="{{ route('home') }}" class="logo">
-          <span class="logo-mark"><img src="{{ asset('images/logos/logo.webp') }}" alt=""></span>H<span>Resume</span>
+          <img src="{{ asset('images/logos/hresume-logo-light.svg') }}" alt="HResume">
         </a>
         <nav class="site-nav" aria-label="Main">
           <a href="{{ route('home') }}#how" class="{{ request()->is('/') ? 'is-active' : '' }}">How it works</a>
@@ -72,7 +79,7 @@
         <div class="site-actions">
           @auth
             @if(auth()->user()->isAdmin())
-              <a href="{{ route('admin.dashboard') }}" class="btn btn-ghost" style="color: #2563eb; font-weight: 600;">Admin</a>
+              <a href="{{ route('admin.dashboard') }}" class="btn btn-ghost" style="color: var(--text); font-weight: 600;">Admin</a>
             @endif
             <a href="{{ route('resumes.index') }}" class="btn btn-brand">Dashboard</a>
           @else
@@ -129,12 +136,12 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="{{ route('home') }}" class="logo"><span class="logo-mark"><img src="{{ asset('images/logos/logo.webp') }}" alt=""></span>H<span>Resume</span></a>
+          <a href="{{ route('home') }}" class="logo"><img src="{{ asset('images/logos/hresume-logo-dark.svg') }}" alt="HResume"></a>
           <p>Create a professional resume in minutes and download it as a PDF.</p>
           <form action="{{ route('newsletter.subscribe') }}" method="POST" style="margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
             @csrf
-            <input type="email" name="email" placeholder="Get career advice & updates..." required style="padding: 7px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13px; background: #ffffff; color: #111827; flex: 1; min-width: 180px;">
-            <button type="submit" class="btn btn-primary btn-sm">Subscribe</button>
+            <input type="email" name="email" placeholder="Get career advice & updates..." required style="padding: 8px 14px; border: 1px solid #334155; border-radius: 6px; font-size: 13px; background: #1e293b; color: #f8fafc; flex: 1; min-width: 180px;">
+            <button type="submit" class="btn btn-primary btn-sm" style="background: #334155; color: #fff;">Subscribe</button>
           </form>
         </div>
         <div class="footer-col">
@@ -214,6 +221,25 @@
         if (userMenuList) userMenuList.setAttribute('hidden', '');
       });
     }
+
+    // Lock background scroll when any dialog/modal is open
+    const syncDialogScroll = () => {
+      const openDialog = document.querySelector('dialog[open]');
+      if (openDialog) {
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+      }
+    };
+
+    const dialogObserver = new MutationObserver(() => syncDialogScroll());
+    dialogObserver.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['open'] });
+    document.querySelectorAll('dialog').forEach(d => {
+      d.addEventListener('close', syncDialogScroll);
+      d.addEventListener('cancel', syncDialogScroll);
+    });
   </script>
   @stack('scripts')
 </body>

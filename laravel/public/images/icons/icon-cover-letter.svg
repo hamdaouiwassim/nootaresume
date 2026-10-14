@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">
+  <!-- Feature Icon: Cover Letter Generator -->
+  <!-- Top Letter Document popping out with fold -->
+  <path d="M 18,8 L 38,8 L 46,16 L 46,30 L 18,30 Z" fill="#475569" />
+  <polygon points="38,8 46,16 38,16" fill="#94A3B8" />
+  <line x1="38" y1="8" x2="46" y2="16" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="23" y="16" width="10" height="2" rx="1" fill="#F8FAFC" />
+  <rect x="23" y="21" width="14" height="2" rx="1" fill="#F8FAFC" opacity="0.8" />
+
+  <!-- Envelope Body -->
+  <rect x="10" y="24" width="44" height="32" rx="4" fill="#18181B" />
+  
+  <!-- Envelope Flap Lines -->
+  <path d="M 12,27 L 32,41 L 52,27" 
+        stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M 12,53 L 26,38 M 52,53 L 38,38" 
+        stroke="#334155" stroke-width="2" stroke-linecap="round" fill="none" />
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">
+  <!-- Editor Tab Icon: Educations (Light Mode) -->
+  <path d="M 14,8 L 38,8 L 48,18 L 48,56 A 4,4 0 0,1 44,60 L 14,60 A 4,4 0 0,1 10,56 L 10,12 A 4,4 0 0,1 14,8 Z" 
+        fill="#18181B" />
+  <polygon points="38,8 48,18 38,18" fill="#475569" />
+  <line x1="38" y1="8" x2="48" y2="18" stroke="#64748B" stroke-width="1" />
+
+  <rect x="17" y="22" width="14" height="2.5" rx="1.2" fill="#F8FAFC" opacity="0.8" />
+
+  <!-- Graduation Mortarboard / Academic Cap -->
+  <!-- Diamond Cap -->
+  <polygon points="29,28 42,34 29,40 16,34" fill="#475569" stroke="#F8FAFC" stroke-width="1.5" />
+  <!-- Cap Skull Base -->
+  <path d="M 21,37 L 21,44 C 21,47 37,47 37,44 L 37,37" fill="#475569" stroke="#F8FAFC" stroke-width="1.5" />
+  <!-- Tassel -->
+  <line x1="40" y1="34" x2="40" y2="44" stroke="#F8FAFC" stroke-width="1.8" />
+  <circle cx="40" cy="45" r="1.5" fill="#F8FAFC" />
+</svg>

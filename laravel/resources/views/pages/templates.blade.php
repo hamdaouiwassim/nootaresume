@@ -38,9 +38,10 @@
   <script>
     // Enhance "Use Template" buttons to redirect directly to Laravel resume creation
     document.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-use-template], [data-action="use-template"]');
+      const btn = e.target.closest('[data-action="use"], [data-use-template], [data-action="use-template"]');
       if (btn) {
-        const id = btn.dataset.useTemplate || btn.dataset.id;
+        const tile = btn.closest('.template-tile');
+        const id = btn.dataset.useTemplate || btn.dataset.id || (tile ? tile.dataset.template : null);
         if (id) {
           e.preventDefault();
           window.location.href = `${window.CREATE_RESUME_URL}?template=${encodeURIComponent(id)}`;

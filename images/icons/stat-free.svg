@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">
+  <!-- Stats Icon: 100% Free & No Watermark -->
+  <!-- Base Folded Document in Dark Charcoal -->
+  <path d="M 14,8 L 40,8 L 50,18 L 50,56 A 4,4 0 0,1 46,60 L 14,60 A 4,4 0 0,1 10,56 L 10,12 A 4,4 0 0,1 14,8 Z" 
+        fill="#18181B" />
+  
+  <!-- Signature Dog-Ear Fold in Slate Gray -->
+  <polygon points="40,8 50,18 40,18" fill="#475569" />
+  <line x1="40" y1="8" x2="50" y2="18" stroke="#64748B" stroke-width="1" />
+  
+  <!-- Mini Resume Header Line -->
+  <rect x="17" y="21" width="14" height="2.5" rx="1.2" fill="#F8FAFC" opacity="0.8" />
+
+  <!-- Quality Seal / Guarantee Rosette Ribbon -->
+  <!-- Ribbon Tails -->
+  <polygon points="25,48 23,55 28,52 33,55 31,48" fill="#475569" stroke="#F8FAFC" stroke-width="1" />
+  
+  <!-- Circular Guarantee Medal Badge -->
+  <circle cx="28" cy="38" r="11" fill="#475569" stroke="#F8FAFC" stroke-width="1.8" />
+  
+  <!-- Inner Ring Accent -->
+  <circle cx="28" cy="38" r="8.5" fill="none" stroke="#F8FAFC" stroke-width="0.8" stroke-dasharray="2 1.5" opacity="0.8" />
+  
+  <!-- Verification / Free Checkmark -->
+  <path d="M 23.5,38 L 26.5,41 L 32.5,34.5" 
+        fill="none" stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        
+  <!-- Clean Unwatermarked PDF Tag -->
+  <rect x="36" y="23" width="9" height="5" rx="1.5" fill="#475569" stroke="#F8FAFC" stroke-width="1" />
+  <line x1="38" y1="25.5" x2="43" y2="25.5" stroke="#F8FAFC" stroke-width="1" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">
+  <!-- Feature Icon: ATS Friendly (Light Mode) -->
+  <!-- Document Sheet -->
+  <path d="M 14,8 L 38,8 L 48,18 L 48,56 A 4,4 0 0,1 44,60 L 14,60 A 4,4 0 0,1 10,56 L 10,12 A 4,4 0 0,1 14,8 Z" 
+        fill="#18181B" />
+  <!-- Signature Dog-Ear Fold -->
+  <polygon points="38,8 48,18 38,18" fill="#475569" />
+  <line x1="38" y1="8" x2="48" y2="18" stroke="#64748B" stroke-width="1" />
+
+  <!-- Document Line -->
+  <rect x="17" y="22" width="14" height="2.5" rx="1.2" fill="#F8FAFC" opacity="0.8" />
+
+  <!-- ATS Laser Scanner Beam -->
+  <line x1="8" y1="32" x2="50" y2="32" stroke="#64748B" stroke-width="1.5" stroke-dasharray="2 2" />
+
+  <!-- ATS Approved Badge / Target Checkmark -->
+  <circle cx="29" cy="42" r="10" fill="#475569" stroke="#F8FAFC" stroke-width="2" />
+  <path d="M 24,42 L 28,46 L 35,38" 
+        stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+</svg>

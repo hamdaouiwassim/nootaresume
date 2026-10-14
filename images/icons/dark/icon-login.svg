@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">
+  <!-- Feature Icon: Login / Sign In (Dark Mode) -->
+  <path d="M 14,8 L 38,8 L 48,18 L 48,56 A 4,4 0 0,1 44,60 L 14,60 A 4,4 0 0,1 10,56 L 10,12 A 4,4 0 0,1 14,8 Z" 
+        fill="#F8FAFC" />
+  <polygon points="38,8 48,18 38,18" fill="#94A3B8" />
+  <line x1="38" y1="8" x2="48" y2="18" stroke="#CBD5E1" stroke-width="1" />
+
+  <rect x="17" y="22" width="14" height="2.5" rx="1.2" fill="#18181B" opacity="0.8" />
+
+  <!-- Login Entrance Portal & Arrow -->
+  <path d="M 33,30 L 39,30 A 2,2 0 0,1 41,32 L 41,48 A 2,2 0 0,1 39,50 L 33,50" 
+        stroke="#18181B" stroke-width="2" stroke-linecap="round" fill="none" />
+  <line x1="17" y1="40" x2="33" y2="40" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" />
+  <polyline points="27,34 33,40 27,46" 
+            stroke="#94A3B8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+</svg>

@@ -33,7 +33,7 @@
   document.body.insertAdjacentHTML('afterbegin', `
     <header class="site-header" id="siteHeader">
       <div class="container site-header-inner">
-        <a href="index.html" class="logo"><span class="logo-mark"><img src="images/logos/logo.webp" alt=""></span>H<span>Resume</span></a>
+        <a href="index.html" class="logo"><img src="images/logos/hresume-logo-light.svg" alt="HResume"></a>
         <nav class="site-nav" aria-label="Main">${navLinks}</nav>
         <div class="site-actions">${actions}</div>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Open menu">
@@ -57,7 +57,7 @@
         <div class="container">
           <div class="footer-grid">
             <div class="footer-brand">
-              <a href="index.html" class="logo"><span class="logo-mark"><img src="images/logos/logo.webp" alt=""></span>H<span>Resume</span></a>
+              <a href="index.html" class="logo"><img src="images/logos/hresume-logo-dark.svg" alt="HResume"></a>
               <p>Create a professional resume in minutes and download it as a PDF.</p>
             </div>
             <div class="footer-col">

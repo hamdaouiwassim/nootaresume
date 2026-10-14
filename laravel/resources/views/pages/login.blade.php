@@ -37,7 +37,7 @@
         
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-size: 13px;">
           <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; color: #4b5563;">
-            <input type="checkbox" name="remember" value="1" checked style="accent-color: #2f54eb;">
+            <input type="checkbox" name="remember" value="1" checked style="accent-color: #18181b;">
             Remember me
           </label>
         </div>

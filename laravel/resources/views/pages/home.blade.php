@@ -61,20 +61,40 @@
     <section class="stats-strip" aria-label="HResume at a glance">
       <div class="container stats-strip-inner">
         <div class="stat-item" data-reveal>
-          <strong><span data-count="33">0</span></strong>
-          <span class="muted">Resume templates</span>
+          <div class="stat-icon-badge">
+            <img src="{{ asset('images/icons/stat-templates.svg') }}" alt="" width="26" height="26">
+          </div>
+          <div class="stat-content">
+            <strong><span data-count="33">0</span></strong>
+            <span class="muted">Resume templates</span>
+          </div>
         </div>
         <div class="stat-item" data-reveal>
-          <strong><span data-count="7">0</span></strong>
-          <span class="muted">Accent colors each</span>
+          <div class="stat-icon-badge">
+            <img src="{{ asset('images/icons/stat-colors.svg') }}" alt="" width="26" height="26">
+          </div>
+          <div class="stat-content">
+            <strong><span data-count="7">0</span></strong>
+            <span class="muted">Accent colors each</span>
+          </div>
         </div>
         <div class="stat-item" data-reveal>
-          <strong><span data-count="100">0</span>%</strong>
-          <span class="muted">Free, no watermark</span>
+          <div class="stat-icon-badge">
+            <img src="{{ asset('images/icons/stat-free.svg') }}" alt="" width="26" height="26">
+          </div>
+          <div class="stat-content">
+            <strong><span data-count="100">0</span>%</strong>
+            <span class="muted">Free, no watermark</span>
+          </div>
         </div>
         <div class="stat-item" data-reveal>
-          <strong><span data-count="0">0</span></strong>
-          <span class="muted">Data sent to servers</span>
+          <div class="stat-icon-badge">
+            <img src="{{ asset('images/icons/stat-privacy.svg') }}" alt="" width="26" height="26">
+          </div>
+          <div class="stat-content">
+            <strong><span data-count="0">0</span></strong>
+            <span class="muted">Data sent to servers</span>
+          </div>
         </div>
       </div>
     </section>

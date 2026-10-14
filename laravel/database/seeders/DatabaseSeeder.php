@@ -15,7 +15,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call(TemplateSeeder::class);
+        $this->call([
+            TemplateSeeder::class,
+            AdminUserSeeder::class,
+        ]);
 
         $user = User::firstOrCreate(
             ['email' => 'demo@heresume.com'],

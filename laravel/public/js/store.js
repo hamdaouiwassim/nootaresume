@@ -120,12 +120,12 @@
     /* Redirects to login when signed out. Returns the user otherwise. */
     requireUser() {
       const user = this.current();
-      if (!user) location.replace('login.html');
+      if (!user) location.replace('/login');
       return user;
     },
 
     redirectIfSignedIn() {
-      if (this.current()) location.replace('dashboard.html');
+      if (this.current()) location.replace('/resumes');
     },
   };
 

@@ -42,9 +42,38 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
+// Legacy Static HTML Redirects (backward compatibility for cached links and bookmarks)
+Route::get('/index.html', function () { return redirect()->route('home', [], 301); });
+Route::get('/templates.html', function () { return redirect()->route('templates.index', [], 301); });
+Route::get('/editor.html', function (\Illuminate\Http\Request $request) {
+    if ($id = $request->query('id')) {
+        if (\Illuminate\Support\Facades\Auth::check()) {
+            return redirect()->route('resumes.edit', ['resume' => $id]);
+        }
+    }
+    if ($template = $request->query('template')) {
+        return redirect()->route('resumes.create', $request->query());
+    }
+    return redirect()->route('editor', $request->query());
+});
+Route::get('/dashboard.html', function () { return redirect()->route('resumes.index', [], 301); });
+Route::get('/resumes.html', function () { return redirect()->route('resumes.index', [], 301); });
+Route::get('/account.html', function () { return redirect()->route('account.index', [], 301); });
+Route::get('/blog.html', function () { return redirect()->route('blog.index', [], 301); });
+Route::get('/post.html', function (\Illuminate\Http\Request $request) {
+    if ($slug = $request->query('slug')) {
+        return redirect()->route('blog.show', ['slug' => $slug], 301);
+    }
+    return redirect()->route('blog.index', [], 301);
+});
+Route::get('/contact.html', function () { return redirect()->route('contact.show', [], 301); });
+Route::get('/privacy.html', function () { return redirect()->route('privacy', [], 301); });
+Route::get('/terms.html', function () { return redirect()->route('terms', [], 301); });
+Route::get('/login.html', function () { return redirect()->route('login', [], 301); });
+Route::get('/register.html', function () { return redirect()->route('register', [], 301); });
+
 // Guest & Starter Editor
 Route::get('/editor', [ResumeController::class, 'guestEditor'])->name('editor');
-Route::get('/editor.html', function () { return redirect()->route('editor'); });
 Route::get('/editor/guest', [ResumeController::class, 'guestEditor'])->name('editor.guest');
 Route::get('/resumes/create', [ResumeController::class, 'create'])->name('resumes.create');
 
@@ -55,12 +84,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [ResumeController::class, 'index'])->name('dashboard');
 
     // Editor & Resume Operations
+    Route::post('/resumes/import', [ResumeController::class, 'import'])->name('resumes.import');
     Route::get('/resumes/{resume}/edit', [ResumeController::class, 'edit'])->name('resumes.edit');
     Route::put('/resumes/{resume}', [ResumeController::class, 'update'])->name('resumes.update');
     Route::patch('/resumes/{resume}', [ResumeController::class, 'update']);
     Route::post('/resumes/{resume}/photo', [ResumeController::class, 'uploadPhoto'])->name('resumes.photo');
     Route::post('/resumes/{resume}/duplicate', [ResumeController::class, 'duplicate'])->name('resumes.duplicate');
     Route::delete('/resumes/{resume}', [ResumeController::class, 'destroy'])->name('resumes.destroy');
+    Route::get('/resumes/{resume}/export/json', [ResumeController::class, 'exportJson'])->name('resumes.export.json');
+    Route::get('/resumes/{resume}/export/txt', [ResumeController::class, 'exportTxt'])->name('resumes.export.txt');
 
     // Account Settings
     Route::get('/account', [AccountController::class, 'index'])->name('account.index');
@@ -75,7 +107,34 @@ Route::middleware('auth')->group(function () {
 // Admin Backoffice
 Route::prefix('admin')->middleware(['auth', 'admin'])->as('admin.')->group(function () {
     Route::get('/', [\App\Http\Controllers\Admin\AdminDashboardController::class, 'index'])->name('dashboard');
+    
+    // Users
     Route::get('/users', [\App\Http\Controllers\Admin\AdminUserController::class, 'index'])->name('users.index');
     Route::patch('/users/{user}/toggle-pro', [\App\Http\Controllers\Admin\AdminUserController::class, 'togglePro'])->name('users.toggle-pro');
     Route::patch('/users/{user}/toggle-admin', [\App\Http\Controllers\Admin\AdminUserController::class, 'toggleAdmin'])->name('users.toggle-admin');
+
+    // Blog Posts
+    Route::get('/blog', [\App\Http\Controllers\Admin\AdminBlogController::class, 'index'])->name('blog.index');
+    Route::get('/blog/create', [\App\Http\Controllers\Admin\AdminBlogController::class, 'create'])->name('blog.create');
+    Route::post('/blog', [\App\Http\Controllers\Admin\AdminBlogController::class, 'store'])->name('blog.store');
+    Route::get('/blog/{post}/edit', [\App\Http\Controllers\Admin\AdminBlogController::class, 'edit'])->name('blog.edit');
+    Route::put('/blog/{post}', [\App\Http\Controllers\Admin\AdminBlogController::class, 'update'])->name('blog.update');
+    Route::patch('/blog/{post}/toggle-status', [\App\Http\Controllers\Admin\AdminBlogController::class, 'toggleStatus'])->name('blog.toggle-status');
+    Route::delete('/blog/{post}', [\App\Http\Controllers\Admin\AdminBlogController::class, 'destroy'])->name('blog.destroy');
+
+    // Contact Inquiries
+    Route::get('/contacts', [\App\Http\Controllers\Admin\AdminContactController::class, 'index'])->name('contacts.index');
+    Route::get('/contacts/{contact}', [\App\Http\Controllers\Admin\AdminContactController::class, 'show'])->name('contacts.show');
+    Route::delete('/contacts/{contact}', [\App\Http\Controllers\Admin\AdminContactController::class, 'destroy'])->name('contacts.destroy');
+
+    // Reviews Moderation
+    Route::get('/reviews', [\App\Http\Controllers\Admin\AdminReviewController::class, 'index'])->name('reviews.index');
+    Route::patch('/reviews/{review}/toggle-public', [\App\Http\Controllers\Admin\AdminReviewController::class, 'togglePublic'])->name('reviews.toggle-public');
+    Route::delete('/reviews/{review}', [\App\Http\Controllers\Admin\AdminReviewController::class, 'destroy'])->name('reviews.destroy');
+
+    // Newsletter Subscribers
+    Route::get('/subscribers', [\App\Http\Controllers\Admin\AdminSubscriberController::class, 'index'])->name('subscribers.index');
+    Route::get('/subscribers/export', [\App\Http\Controllers\Admin\AdminSubscriberController::class, 'export'])->name('subscribers.export');
+    Route::patch('/subscribers/{subscriber}/toggle-active', [\App\Http\Controllers\Admin\AdminSubscriberController::class, 'toggleActive'])->name('subscribers.toggle-active');
+    Route::delete('/subscribers/{subscriber}', [\App\Http\Controllers\Admin\AdminSubscriberController::class, 'destroy'])->name('subscribers.destroy');
 });

@@ -5,11 +5,11 @@
 
   // Signed-in visitors go straight to their dashboard (the header is handled by site.js)
   if (user) {
-    document.querySelectorAll('[data-cta]').forEach((a) => { a.href = 'dashboard.html'; });
+    document.querySelectorAll('[data-cta]').forEach((a) => { a.href = '/resumes'; });
   }
 
   document.getElementById('templateGrid').innerHTML = TEMPLATES.map((t) => `
-    <a class="template-card" href="templates.html" data-reveal>
+    <a class="template-card" href="/templates" data-reveal>
       <div data-thumb="${t.id}"></div>
       <h3>${t.name}</h3>
       <p class="muted">${t.description}</p>
