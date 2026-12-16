@@ -137,11 +137,29 @@ class ResumePdfService
     protected function inlineLocalPhoto(array $data): array
     {
         $photo = $data['personal']['photo'] ?? null;
-        if (! is_string($photo) || $photo === '' || str_starts_with($photo, 'data:image/')) {
+        if (! is_string($photo) || $photo === '') {
+            return $data;
+        }
+
+        // Allow safe base64-encoded raster images directly
+        if (preg_match('/^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+\/=]+$/i', $photo)) {
+            return $data;
+        }
+
+        // Reject external/internal URLs (SSRF prevention in Headless Chrome)
+        if (preg_match('/^(https?:|file:|\/\/|data:)/i', trim($photo))) {
+            $data['personal']['photo'] = '';
+
             return $data;
         }
 
         $relative = ltrim(parse_url($photo, PHP_URL_PATH) ?: $photo, '/');
+        if (str_contains($relative, '..')) {
+            $data['personal']['photo'] = '';
+
+            return $data;
+        }
+
         $candidates = [
             public_path($relative),
         ];
@@ -162,10 +180,13 @@ class ResumePdfService
 
                 if ($mime) {
                     $data['personal']['photo'] = 'data:'.$mime.';base64,'.base64_encode((string) file_get_contents($filePath));
+
+                    return $data;
                 }
-                break;
             }
         }
+
+        $data['personal']['photo'] = '';
 
         return $data;
     }

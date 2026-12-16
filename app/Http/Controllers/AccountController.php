@@ -4,7 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 
 class AccountController extends Controller
@@ -12,6 +15,7 @@ class AccountController extends Controller
     public function index()
     {
         $user = Auth::user()->load('candidate');
+
         return view('pages.account', compact('user'));
     }
 
@@ -21,7 +25,7 @@ class AccountController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
+            'email' => 'required|string|email|max:255|unique:users,email,'.$user->id,
             'bio' => 'nullable|string|max:2000',
             'linkedin_url' => 'nullable|url|max:255',
             'portfolio_url' => 'nullable|url|max:255',
@@ -48,10 +52,10 @@ class AccountController extends Controller
     {
         $user = Auth::user();
 
-        $hasExistingPassword = !empty($user->password);
+        $hasExistingPassword = ! empty($user->password);
 
         $rules = [
-            'password' => ['required', 'confirmed', Password::min(6)],
+            'password' => ['required', 'confirmed', Password::min(8)],
         ];
 
         if ($hasExistingPassword) {
@@ -64,8 +68,8 @@ class AccountController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        $message = $hasExistingPassword 
-            ? 'Password updated successfully.' 
+        $message = $hasExistingPassword
+            ? 'Password updated successfully.'
             : 'Password created successfully. You can now also log in using your email and password.';
 
         return back()->with('success', $message);
@@ -80,12 +84,12 @@ class AccountController extends Controller
         $request->session()->regenerateToken();
 
         if ($user) {
-            \Illuminate\Support\Facades\DB::transaction(function () use ($user) {
+            DB::transaction(function () use ($user) {
                 // Delete all user resumes and associated relational records & uploaded photos
                 foreach ($user->resumes()->withTrashed()->get() as $resume) {
-                    if ($resume->photo_path && !\Illuminate\Support\Str::startsWith($resume->photo_path, ['http://', 'https://'])) {
+                    if ($resume->photo_path && ! Str::startsWith($resume->photo_path, ['http://', 'https://'])) {
                         $cleanPath = str_replace('/storage/', '', $resume->photo_path);
-                        \Illuminate\Support\Facades\Storage::disk('public')->delete($cleanPath);
+                        Storage::disk('public')->delete($cleanPath);
                     }
 
                     $resume->basicInfo()->delete();

@@ -28,11 +28,12 @@ class AdminSubscriberController extends Controller
     public function toggleActive(Subscriber $subscriber)
     {
         $subscriber->update([
-            'is_active' => !$subscriber->is_active,
+            'is_active' => ! $subscriber->is_active,
             'unsubscribed_at' => $subscriber->is_active ? null : now(),
         ]);
 
         $status = $subscriber->is_active ? 'reactivated' : 'marked as unsubscribed';
+
         return back()->with('success', "Subscriber {$subscriber->email} {$status}.");
     }
 
@@ -47,16 +48,20 @@ class AdminSubscriberController extends Controller
     public function export()
     {
         $subscribers = Subscriber::where('is_active', true)->latest()->get();
-        $filename = 'newsletter-subscribers-' . date('Y-m-d') . '.csv';
+        $filename = 'newsletter-subscribers-'.date('Y-m-d').'.csv';
 
         return response()->streamDownload(function () use ($subscribers) {
             $handle = fopen('php://output', 'w');
             fputcsv($handle, ['ID', 'Email', 'Subscribed At']);
 
             foreach ($subscribers as $sub) {
+                $email = (string) $sub->email;
+                if ($email !== '' && in_array($email[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+                    $email = "'".$email;
+                }
                 fputcsv($handle, [
                     $sub->id,
-                    $sub->email,
+                    $email,
                     $sub->created_at?->toIso8601String(),
                 ]);
             }

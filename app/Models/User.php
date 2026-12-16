@@ -157,6 +157,18 @@ class User extends Authenticatable
     }
 
     /**
+     * Check if the user can select and save the given template in the editor.
+     */
+    public function canUseTemplate(string $templateSlug): bool
+    {
+        if (in_array($templateSlug, ['classic-minimal', 'classic'], true) || $this->isPro() || $this->isAdmin()) {
+            return true;
+        }
+
+        return in_array($templateSlug, $this->unlocked_template_slugs ?? [], true);
+    }
+
+    /**
      * Verify if the user is authorized to export the given template.
      */
     public function canDownloadTemplate(string $templateSlug): bool

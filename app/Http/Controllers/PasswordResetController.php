@@ -45,6 +45,7 @@ class PasswordResetController extends Controller
     public function showResetForm(Request $request, string $token)
     {
         $email = $request->query('email', '');
+
         return view('pages.reset-password', compact('token', 'email'));
     }
 
@@ -56,7 +57,7 @@ class PasswordResetController extends Controller
         $request->validate([
             'token' => 'required',
             'email' => 'required|email',
-            'password' => ['required', 'confirmed', PasswordRule::min(6)],
+            'password' => ['required', 'confirmed', PasswordRule::min(8)],
         ]);
 
         $status = Password::reset(
@@ -72,7 +73,7 @@ class PasswordResetController extends Controller
         );
 
         if ($status === Password::PASSWORD_RESET) {
-            return redirect()->route('login')->with('success', __($status) . ' You can now log in with your new password.');
+            return redirect()->route('login')->with('success', __($status).' You can now log in with your new password.');
         }
 
         return back()->withErrors(['email' => __($status)])->onlyInput('email');

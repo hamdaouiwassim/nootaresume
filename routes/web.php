@@ -34,7 +34,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/templates', [TemplateController::class, 'index'])->name('templates.index');
 Route::get('/pricing', [PricingController::class, 'index'])->name('pricing');
 Route::get('/about', [AboutController::class, 'index'])->name('about');
-Route::post('/subscribe', [SubscriberController::class, 'subscribe'])->name('newsletter.subscribe');
+Route::post('/subscribe', [SubscriberController::class, 'subscribe'])->name('newsletter.subscribe')->middleware('throttle:5,1');
 
 // Blog
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
@@ -42,16 +42,16 @@ Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
 // Contact & Legal
 Route::get('/contact', [ContactController::class, 'show'])->name('contact.show');
-Route::post('/contact', [ContactController::class, 'send'])->name('contact.send');
+Route::post('/contact', [ContactController::class, 'send'])->name('contact.send')->middleware('throttle:5,1');
 Route::get('/privacy', [LegalController::class, 'privacy'])->name('privacy');
 Route::get('/terms', [LegalController::class, 'terms'])->name('terms');
 
 // Authentication
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1');
 
     // Social OAuth
     Route::get('/auth/google', [SocialAuthController::class, 'redirectToGoogle'])->name('auth.google');
@@ -61,9 +61,9 @@ Route::middleware('guest')->group(function () {
 
     // Password Reset
     Route::get('/forgot-password', [PasswordResetController::class, 'showForgotForm'])->name('password.request');
-    Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink'])->name('password.email');
+    Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink'])->name('password.email')->middleware('throttle:10,1');
     Route::get('/reset-password/{token}', [PasswordResetController::class, 'showResetForm'])->name('password.reset');
-    Route::post('/reset-password', [PasswordResetController::class, 'resetPassword'])->name('password.update');
+    Route::post('/reset-password', [PasswordResetController::class, 'resetPassword'])->name('password.update')->middleware('throttle:10,1');
 });
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
@@ -132,7 +132,7 @@ Route::get('/editor', [ResumeController::class, 'guestEditor'])->name('editor');
 Route::get('/editor/guest', [ResumeController::class, 'guestEditor'])->name('editor.guest');
 Route::post('/guest/save-draft', [ResumeController::class, 'saveGuestDraft'])->name('resumes.save-guest-draft');
 Route::get('/cover-letter', [CoverLetterController::class, 'guest'])->name('cover-letters.guest');
-Route::post('/cover-letter/export-pdf', [CoverLetterController::class, 'exportGuestPdf'])->name('cover-letters.export-guest.pdf');
+Route::post('/cover-letter/export-pdf', [CoverLetterController::class, 'exportGuestPdf'])->name('cover-letters.export-guest.pdf')->middleware('throttle:10,1');
 Route::get('/resumes/create', [ResumeController::class, 'create'])->name('resumes.create');
 
 // Authenticated App Routes
@@ -170,7 +170,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/account', [AccountController::class, 'destroy'])->name('account.destroy');
 
     // Reviews
-    Route::post('/reviews', [ReviewController::class, 'store'])->name('reviews.store');
+    Route::post('/reviews', [ReviewController::class, 'store'])->name('reviews.store')->middleware('throttle:5,1');
 
     // Dodo Payments Checkout & Subscriptions
     Route::get('/checkout/{plan?}', [BillingController::class, 'checkout'])->name('checkout');

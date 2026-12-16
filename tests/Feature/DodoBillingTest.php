@@ -74,7 +74,7 @@ class DodoBillingTest extends TestCase
         ]);
     }
 
-    public function test_checkout_success_activates_sprint_and_lifetime_plans(): void
+    public function test_checkout_success_does_not_grant_unverified_entitlements(): void
     {
         $user = User::factory()->create([
             'is_pro' => false,
@@ -83,34 +83,18 @@ class DodoBillingTest extends TestCase
             'pro_expires_at' => null,
         ]);
 
-        $this->assertFalse($user->isPro());
-
-        $responseSprint = $this->actingAs($user)->get(route('checkout.success', [
-            'plan' => 'sprint',
-            'payment_id' => 'pay_test_sprint_123',
-        ]));
-        $responseSprint->assertRedirect(route('resumes.index'));
-        $responseSprint->assertSessionHas('success');
-
-        $user->refresh();
-        $this->assertTrue($user->isPro());
-        $this->assertTrue($user->hasActiveSprint());
-        $this->assertEquals('sprint', $user->subscription_plan);
-        $this->assertEquals('pay_test_sprint_123', $user->dodo_payment_id);
-        $this->assertEquals(53, $user->ai_credits);
-
-        $responseLifetime = $this->actingAs($user)->get(route('checkout.success', [
+        $response = $this->actingAs($user)->get(route('checkout.success', [
             'plan' => 'lifetime',
-            'payment_id' => 'pay_test_life_456',
+            'payment_id' => 'pay_forged_123',
         ]));
-        $responseLifetime->assertRedirect(route('resumes.index'));
+        $response->assertRedirect(route('resumes.index'));
+        $response->assertSessionHas('success');
 
         $user->refresh();
-        $this->assertTrue($user->isPro());
-        $this->assertTrue($user->has_lifetime_access);
-        $this->assertEquals('lifetime', $user->subscription_plan);
-        $this->assertNull($user->pro_expires_at);
-        $this->assertEquals(203, $user->ai_credits);
+        $this->assertFalse($user->isPro());
+        $this->assertFalse((bool) $user->has_lifetime_access);
+        $this->assertNull($user->subscription_plan);
+        $this->assertEquals(3, $user->ai_credits);
     }
 
     public function test_checkout_cancel_redirects_to_pricing(): void
@@ -122,10 +106,23 @@ class DodoBillingTest extends TestCase
         $response->assertSessionHas('info');
     }
 
+    public function test_dodo_webhook_rejects_requests_when_secret_is_empty(): void
+    {
+        config(['services.dodo.webhook_secret' => null]);
+
+        $response = $this->postJson(route('webhook.dodo'), [
+            'type' => 'payment.succeeded',
+            'data' => ['metadata' => ['user_id' => '1', 'plan' => 'lifetime']],
+        ]);
+
+        $response->assertStatus(400);
+    }
+
     public function test_dodo_webhook_payment_succeeded_activates_pro(): void
     {
+        $rawSecret = 'test_webhook_secret_key_32bytes_1';
         config([
-            'services.dodo.webhook_secret' => null,
+            'services.dodo.webhook_secret' => 'whsec_'.base64_encode($rawSecret),
             'services.dodo.products.sprint' => 'pdt_sprint_1',
         ]);
 
@@ -154,7 +151,17 @@ class DodoBillingTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson(route('webhook.dodo'), $payload);
+        $rawBody = json_encode($payload);
+        $msgId = 'msg_activate_01';
+        $ts = (string) time();
+        $sig = base64_encode(hash_hmac('sha256', "{$msgId}.{$ts}.{$rawBody}", $rawSecret, true));
+
+        $response = $this->call('POST', route('webhook.dodo'), [], [], [], [
+            'CONTENT_TYPE' => 'application/json',
+            'HTTP_webhook-id' => $msgId,
+            'HTTP_webhook-timestamp' => $ts,
+            'HTTP_webhook-signature' => "v1,{$sig}",
+        ], $rawBody);
         $response->assertStatus(200);
         $response->assertJson(['received' => true]);
 
@@ -168,7 +175,8 @@ class DodoBillingTest extends TestCase
 
     public function test_dodo_webhook_subscription_cancelled_revokes_pro(): void
     {
-        config(['services.dodo.webhook_secret' => null]);
+        $rawSecret = 'test_webhook_secret_key_32bytes_2';
+        config(['services.dodo.webhook_secret' => 'whsec_'.base64_encode($rawSecret)]);
 
         $user = User::factory()->create([
             'is_pro' => true,
@@ -185,7 +193,17 @@ class DodoBillingTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson(route('webhook.dodo'), $payload);
+        $rawBody = json_encode($payload);
+        $msgId = 'msg_cancel_01';
+        $ts = (string) time();
+        $sig = base64_encode(hash_hmac('sha256', "{$msgId}.{$ts}.{$rawBody}", $rawSecret, true));
+
+        $response = $this->call('POST', route('webhook.dodo'), [], [], [], [
+            'CONTENT_TYPE' => 'application/json',
+            'HTTP_webhook-id' => $msgId,
+            'HTTP_webhook-timestamp' => $ts,
+            'HTTP_webhook-signature' => "v1,{$sig}",
+        ], $rawBody);
         $response->assertStatus(200);
 
         $user->refresh();

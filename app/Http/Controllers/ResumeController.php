@@ -16,13 +16,14 @@ class ResumeController extends Controller
     {
         $user = Auth::user();
         $resumes = $user ? $user->resumes()->latest()->get() : collect();
+
         return view('pages.resumes', compact('resumes'));
     }
 
     public function create(Request $request)
     {
         $template = $request->query('template', 'classic');
-        if ($template !== 'classic' && Auth::check() && !Auth::user()->isPro() && !Auth::user()->isAdmin()) {
+        if (Auth::check() && ! Auth::user()->canUseTemplate($template)) {
             $template = 'classic';
         }
         $color = $request->query('color', '#3b82f6');
@@ -58,7 +59,7 @@ class ResumeController extends Controller
                 'data' => $defaultData,
             ]);
 
-            app(\App\Services\ResumeSyncService::class)->syncToRelational($resume);
+            app(ResumeSyncService::class)->syncToRelational($resume);
 
             return redirect()->route('resumes.edit', $resume);
         }
@@ -68,9 +69,7 @@ class ResumeController extends Controller
 
     public function edit(Resume $resume)
     {
-        if ($resume->user_id && $resume->user_id !== Auth::id()) {
-            abort(403);
-        }
+        $this->authorizeResume($resume);
 
         return view('pages.editor', compact('resume'));
     }
@@ -79,6 +78,7 @@ class ResumeController extends Controller
     {
         $template = $request->query('template', 'classic');
         $color = $request->query('color', '#3b82f6');
+
         return view('pages.editor-guest', compact('template', 'color'));
     }
 
@@ -102,9 +102,7 @@ class ResumeController extends Controller
 
     public function update(Request $request, Resume $resume)
     {
-        if ($resume->user_id && $resume->user_id !== Auth::id()) {
-            return response()->json(['error' => 'Unauthorized'], 403);
-        }
+        $this->authorizeResume($resume);
 
         $validated = $request->validate([
             'title' => 'sometimes|string|max:255',
@@ -112,7 +110,6 @@ class ResumeController extends Controller
             'template' => 'sometimes|string|max:64',
             'color' => 'sometimes|string|max:32',
             'data' => 'sometimes|array',
-            'photo_path' => 'nullable|string',
             'section_order' => 'sometimes|nullable|array',
             'typography' => 'sometimes|nullable|array',
             'public_profile_enabled' => 'sometimes|boolean',
@@ -123,17 +120,17 @@ class ResumeController extends Controller
             $validated['name'] = $validated['title'];
         }
 
-        // Classic is default; other templates are available only in PRO mode
-        if (isset($validated['template']) && $validated['template'] !== 'classic') {
+        // Classic is default; paid templates require Pro or Single Template unlock
+        if (isset($validated['template'])) {
             $user = Auth::user();
-            if ($user && !$user->isPro() && !$user->isAdmin()) {
+            if ($user && ! $user->canUseTemplate($validated['template'])) {
                 $validated['template'] = 'classic';
             }
         }
 
         $resume->update($validated);
 
-        app(\App\Services\ResumeSyncService::class)->syncToRelational($resume);
+        app(ResumeSyncService::class)->syncToRelational($resume);
 
         return response()->json([
             'success' => true,
@@ -144,13 +141,18 @@ class ResumeController extends Controller
 
     public function uploadPhoto(Request $request, Resume $resume)
     {
-        if ($resume->user_id && $resume->user_id !== Auth::id()) {
-            return response()->json(['error' => 'Unauthorized'], 403);
-        }
+        $this->authorizeResume($resume);
 
         $request->validate([
-            'photo' => 'required|image|max:4096',
+            'photo' => 'required|image|mimes:jpeg,png,jpg,webp|max:4096',
         ]);
+
+        if ($resume->photo_path && ! Str::startsWith($resume->photo_path, ['http://', 'https://'])) {
+            $oldPath = ltrim(str_replace('/storage/', '', $resume->photo_path), '/');
+            if ($oldPath !== '') {
+                Storage::disk('public')->delete($oldPath);
+            }
+        }
 
         $path = $request->file('photo')->store('photos', 'public');
         $url = Storage::url($path);
@@ -171,12 +173,10 @@ class ResumeController extends Controller
 
     public function duplicate(Resume $resume)
     {
-        if ($resume->user_id && $resume->user_id !== Auth::id()) {
-            abort(403);
-        }
+        $this->authorizeResume($resume);
 
         $clone = $resume->replicate();
-        $clone->title = $resume->title . ' (Copy)';
+        $clone->title = $resume->title.' (Copy)';
         $clone->save();
 
         return redirect()->route('resumes.index')->with('success', 'Resume duplicated successfully.');
@@ -184,12 +184,7 @@ class ResumeController extends Controller
 
     public function destroy(Resume $resume)
     {
-        if ($resume->user_id && $resume->user_id !== Auth::id()) {
-            if (request()->wantsJson()) {
-                return response()->json(['error' => 'Unauthorized'], 403);
-            }
-            abort(403);
-        }
+        $this->authorizeResume($resume);
 
         $resume->delete();
 
@@ -202,12 +197,10 @@ class ResumeController extends Controller
 
     public function exportJson(Resume $resume, ResumeExportImportService $exporter)
     {
-        if ($resume->user_id && $resume->user_id !== Auth::id()) {
-            abort(403);
-        }
+        $this->authorizeResume($resume);
 
         $payload = $exporter->exportJson($resume);
-        $filename = Str::slug($resume->title ?: 'resume') . '.json';
+        $filename = Str::slug($resume->title ?: 'resume').'.json';
 
         return response()->streamDownload(function () use ($payload) {
             echo json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
@@ -219,12 +212,10 @@ class ResumeController extends Controller
 
     public function exportTxt(Resume $resume, ResumeExportImportService $exporter)
     {
-        if ($resume->user_id && $resume->user_id !== Auth::id()) {
-            abort(403);
-        }
+        $this->authorizeResume($resume);
 
         $content = $exporter->exportTxt($resume);
-        $filename = Str::slug($resume->title ?: 'resume') . '-ats.txt';
+        $filename = Str::slug($resume->title ?: 'resume').'-ats.txt';
 
         return response()->streamDownload(function () use ($content) {
             echo $content;
@@ -252,10 +243,11 @@ class ResumeController extends Controller
             }
         }
 
-        if (!is_array($raw)) {
+        if (! is_array($raw)) {
             if ($request->wantsJson()) {
                 return response()->json(['error' => 'Invalid JSON resume file format.'], 422);
             }
+
             return redirect()->back()->with('error', 'Could not read the uploaded JSON file. Please ensure it is a valid JSON document.');
         }
 
@@ -297,5 +289,13 @@ class ResumeController extends Controller
             'template' => $normalized['template'] ?? 'classic',
             'color' => $normalized['color'] ?? '#3b82f6',
         ])->with('imported_data', $normalized['data']);
+    }
+
+    protected function authorizeResume(Resume $resume): void
+    {
+        $user = Auth::user();
+        if (! $user || (! $resume->user_id || (int) $resume->user_id !== (int) $user->id) && ! $user->isAdmin()) {
+            abort(403, 'Unauthorized');
+        }
     }
 }

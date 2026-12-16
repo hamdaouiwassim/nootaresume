@@ -71,7 +71,12 @@ class BillingController extends Controller
         }
 
         // Sandbox / local testing mode when Dodo Payments API key is not configured
-        return view('pages.checkout-sandbox', compact('user', 'plan', 'templateSlug'));
+        if (app()->environment('local', 'testing')) {
+            return view('pages.checkout-sandbox', compact('user', 'plan', 'templateSlug'));
+        }
+
+        return redirect()->route('pricing')
+            ->with('error', 'Checkout is temporarily unavailable. Please try again shortly.');
     }
 
     /**
@@ -131,71 +136,13 @@ class BillingController extends Controller
     }
 
     /**
-     * Handle successful checkout return.
+     * Handle checkout return.
+     * Entitlements are provisioned exclusively by the signed Dodo webhook.
      */
     public function success(Request $request)
     {
-        /** @var User $user */
-        $user = Auth::user();
-        $plan = $request->query('plan', 'sprint');
-        $validPlans = ['single', 'sprint', 'lifetime', 'monthly', 'annual'];
-        if (! in_array($plan, $validPlans, true)) {
-            $plan = 'sprint';
-        }
-
-        $paymentId = $request->query('payment_id') ?: $request->query('transaction_id');
-        $subscriptionId = $request->query('subscription_id');
-        $customerId = $request->query('customer_id');
-        $templateSlug = $request->query('template_slug');
-
-        if (! empty($paymentId)) {
-            $user->dodo_payment_id = (string) $paymentId;
-        }
-        if (! empty($subscriptionId)) {
-            $user->dodo_subscription_id = (string) $subscriptionId;
-        }
-        if (! empty($customerId)) {
-            $user->dodo_customer_id = (string) $customerId;
-        }
-
-        $user->subscription_plan = $plan;
-
-        if ($plan === 'single') {
-            if ($templateSlug) {
-                $unlocked = $user->unlocked_template_slugs ?? [];
-                if (! in_array($templateSlug, $unlocked, true)) {
-                    $unlocked[] = $templateSlug;
-                    $user->unlocked_template_slugs = $unlocked;
-                }
-            }
-        } elseif ($plan === 'sprint') {
-            $baseTime = ($user->sprint_expires_at && now()->lt($user->sprint_expires_at))
-                ? $user->sprint_expires_at
-                : now();
-            $user->sprint_expires_at = $baseTime->addDays(14);
-            $user->ai_credits = (int) $user->ai_credits + 50;
-            $user->is_pro = true;
-        } elseif ($plan === 'lifetime') {
-            $user->has_lifetime_access = true;
-            $user->ai_credits = (int) $user->ai_credits + 150;
-            $user->is_pro = true;
-            $user->pro_expires_at = null;
-        } elseif ($plan === 'annual') {
-            $baseTime = ($user->pro_expires_at && now()->lt($user->pro_expires_at))
-                ? $user->pro_expires_at
-                : now();
-            $user->pro_expires_at = $baseTime->addYear();
-            $user->ai_credits = (int) $user->ai_credits + 150;
-            $user->is_pro = true;
-        } else {
-            $user->is_pro = true;
-            $user->pro_expires_at = now()->addMonth();
-        }
-
-        $user->save();
-
         return redirect()->route('resumes.index')
-            ->with('success', '🎉 Payment confirmed! Your NootaResume pass and templates are now unlocked.');
+            ->with('success', '🎉 Payment received! Your NootaResume pass and templates will unlock automatically once confirmed.');
     }
 
     /**
@@ -347,6 +294,9 @@ class BillingController extends Controller
             $user->dodo_subscription_id = (string) $data['subscription_id'];
         }
         if (! empty($data['payment_id'])) {
+            if ($user->dodo_payment_id === (string) $data['payment_id']) {
+                return;
+            }
             $user->dodo_payment_id = (string) $data['payment_id'];
         }
 

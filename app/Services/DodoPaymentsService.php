@@ -59,7 +59,7 @@ class DodoPaymentsService
      */
     public function isConfigured(): bool
     {
-        return !empty($this->getApiKey());
+        return ! empty($this->getApiKey());
     }
 
     /**
@@ -81,7 +81,7 @@ class DodoPaymentsService
 
         $products = config('services.dodo.products', []);
         foreach ($products as $plan => $configuredId) {
-            if (!empty($configuredId) && $configuredId === $productId) {
+            if (! empty($configuredId) && $configuredId === $productId) {
                 return (string) $plan;
             }
         }
@@ -102,17 +102,20 @@ class DodoPaymentsService
         $secret = $this->getWebhookSecret();
 
         if (empty($secret)) {
-            Log::info('Dodo webhook signature verification skipped: DODO_PAYMENTS_WEBHOOK_SECRET is empty.');
-            return true;
+            Log::warning('Dodo webhook rejected: DODO_PAYMENTS_WEBHOOK_SECRET is not configured.');
+
+            return false;
         }
 
         if (empty($webhookId) || empty($webhookTimestamp) || empty($signatureHeader)) {
             Log::warning('Dodo webhook rejected: missing Standard Webhooks headers.');
+
             return false;
         }
 
-        if (!is_numeric($webhookTimestamp)) {
+        if (! is_numeric($webhookTimestamp)) {
             Log::warning('Dodo webhook rejected: non-numeric webhook-timestamp header.');
+
             return false;
         }
 
@@ -122,6 +125,7 @@ class DodoPaymentsService
                 'current' => time(),
                 'timestamp' => $timestamp,
             ]);
+
             return false;
         }
 
@@ -194,7 +198,7 @@ class DodoPaymentsService
                 'response' => $response->json(),
             ]);
         } catch (\Throwable $e) {
-            Log::error('Dodo Payments createCheckoutSession exception: ' . $e->getMessage());
+            Log::error('Dodo Payments createCheckoutSession exception: '.$e->getMessage());
         }
 
         return null;
@@ -220,7 +224,7 @@ class DodoPaymentsService
                 return $response->json();
             }
         } catch (\Throwable $e) {
-            Log::warning('Dodo Payments getCheckoutSession error: ' . $e->getMessage());
+            Log::warning('Dodo Payments getCheckoutSession error: '.$e->getMessage());
         }
 
         return null;
@@ -246,7 +250,7 @@ class DodoPaymentsService
                 return $response->json('link');
             }
         } catch (\Throwable $e) {
-            Log::warning('Dodo Payments getCustomerPortalUrl error: ' . $e->getMessage());
+            Log::warning('Dodo Payments getCustomerPortalUrl error: '.$e->getMessage());
         }
 
         return null;
@@ -272,7 +276,7 @@ class DodoPaymentsService
 
             return $response->successful();
         } catch (\Throwable $e) {
-            Log::error('Dodo Payments cancelSubscription error: ' . $e->getMessage());
+            Log::error('Dodo Payments cancelSubscription error: '.$e->getMessage());
         }
 
         return false;
@@ -290,4 +294,3 @@ class DodoPaymentsService
         return $secret;
     }
 }
-
