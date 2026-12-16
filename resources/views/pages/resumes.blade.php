@@ -15,10 +15,6 @@
           <x-icon name="mail" size="16" />
           <span>Cover Letters</span>
         </a>
-        <a href="{{ route('work-certificates.index') }}" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 6px;">
-          <x-icon name="badge-check" size="16" />
-          <span>Work Certificates</span>
-        </a>
         <button class="btn btn-secondary" id="openImportResumeModal" style="display: inline-flex; align-items: center; gap: 6px;">
           <x-icon name="upload" size="16" />
           <span>Import JSON</span>

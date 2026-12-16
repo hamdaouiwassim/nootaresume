@@ -42,13 +42,10 @@
 {!! $documentsJs !!}
 
     (function () {
-      const kind = @json($kind);
       const payload = @json($docPayload);
       const stage = document.getElementById('docPdfStage');
 
-      stage.innerHTML = kind === 'work-certificate'
-        ? window.CVDocs.renderWorkCertificate(payload.data, payload.template, payload.color)
-        : window.CVDocs.renderCoverLetter(payload.data, payload.template, payload.color);
+      stage.innerHTML = window.CVDocs.renderCoverLetter(payload.data, payload.template, payload.color);
 
       const waitForFonts = (document.fonts && document.fonts.ready)
         ? Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 1200))])

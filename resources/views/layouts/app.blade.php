@@ -38,7 +38,7 @@
     </div>
   </div>
 
-  @if(auth()->check() && request()->routeIs(['resumes.index', 'dashboard', 'account.index', 'cover-letters.index', 'work-certificates.index']))
+  @if(auth()->check() && request()->routeIs(['resumes.index', 'dashboard', 'account.index', 'cover-letters.index']))
     <!-- App Header for authenticated dashboard/account pages -->
     <header class="app-header" id="appHeader">
       <div class="container app-header-inner">
@@ -48,7 +48,6 @@
         <nav class="app-nav" aria-label="Dashboard navigation">
           <a href="{{ route('resumes.index') }}" class="{{ request()->routeIs('resumes.index') ? 'is-active' : '' }}">Resumes</a>
           <a href="{{ route('cover-letters.index') }}" class="{{ request()->routeIs('cover-letters.*') ? 'is-active' : '' }}">Cover Letters</a>
-          <a href="{{ route('work-certificates.index') }}" class="{{ request()->routeIs('work-certificates.*') ? 'is-active' : '' }}">Work Certificates</a>
           <a href="{{ route('templates.index') }}" class="{{ request()->routeIs('templates.index') ? 'is-active' : '' }}">Templates</a>
           <a href="{{ route('blog.index') }}" class="{{ request()->routeIs('blog.*') ? 'is-active' : '' }}">Blog</a>
         </nav>
@@ -93,7 +92,6 @@
           <nav class="app-mobile-nav" aria-label="Mobile dashboard navigation">
             <a href="{{ route('resumes.index') }}" class="{{ request()->routeIs('resumes.index') ? 'is-active' : '' }}">Resumes</a>
             <a href="{{ route('cover-letters.index') }}" class="{{ request()->routeIs('cover-letters.*') ? 'is-active' : '' }}">Cover Letters</a>
-            <a href="{{ route('work-certificates.index') }}" class="{{ request()->routeIs('work-certificates.*') ? 'is-active' : '' }}">Work Certificates</a>
             <a href="{{ route('templates.index') }}" class="{{ request()->routeIs('templates.index') ? 'is-active' : '' }}">Templates</a>
             <a href="{{ route('blog.index') }}" class="{{ request()->routeIs('blog.*') ? 'is-active' : '' }}">Blog</a>
             <a href="{{ route('account.index') }}" class="{{ request()->routeIs('account.*') ? 'is-active' : '' }}">Account Settings</a>
@@ -122,7 +120,6 @@
           <a href="{{ route('home') }}#how" class="{{ request()->is('/') ? 'is-active' : '' }}">How it works</a>
           <a href="{{ route('templates.index') }}" class="{{ request()->routeIs('templates.index') ? 'is-active' : '' }}">Templates</a>
           <a href="{{ auth()->check() ? route('cover-letters.index') : route('cover-letters.guest') }}" class="{{ request()->routeIs('cover-letters.*') ? 'is-active' : '' }}">Cover Letters</a>
-          <a href="{{ auth()->check() ? route('work-certificates.index') : route('work-certificates.guest') }}" class="{{ request()->routeIs('work-certificates.*') ? 'is-active' : '' }}">Work Certificates</a>
           <a href="{{ route('pricing') }}" class="{{ request()->routeIs('pricing') ? 'is-active' : '' }}">Pricing</a>
           <a href="{{ route('blog.index') }}" class="{{ request()->routeIs('blog.*') ? 'is-active' : '' }}">Blog</a>
         </nav>
@@ -147,7 +144,6 @@
             <a href="{{ route('home') }}#how">How it works</a>
             <a href="{{ route('templates.index') }}">Templates</a>
             <a href="{{ auth()->check() ? route('cover-letters.index') : route('cover-letters.guest') }}">Cover Letters</a>
-            <a href="{{ auth()->check() ? route('work-certificates.index') : route('work-certificates.guest') }}">Work Certificates</a>
             <a href="{{ route('pricing') }}">Pricing</a>
             <a href="{{ route('about') }}">About</a>
             <a href="{{ route('blog.index') }}">Blog</a>
@@ -203,7 +199,6 @@
             <li><a href="{{ route('home') }}#how">How it works</a></li>
             <li><a href="{{ route('templates.index') }}">Templates</a></li>
             <li><a href="{{ auth()->check() ? route('cover-letters.index') : route('cover-letters.guest') }}">Cover Letters</a></li>
-            <li><a href="{{ auth()->check() ? route('work-certificates.index') : route('work-certificates.guest') }}">Work Certificates</a></li>
             <li><a href="{{ route('pricing') }}">Pricing</a></li>
             <li><a href="{{ auth()->check() ? route('resumes.index') : route('register') }}">Create a resume</a></li>
           </ul>

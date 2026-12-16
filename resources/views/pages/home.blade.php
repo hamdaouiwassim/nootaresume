@@ -286,7 +286,7 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <h2>Questions</h2>
-          <p class="muted">Everything you need to know about building resumes, cover letters, and work certificates.</p>
+          <p class="muted">Everything you need to know about building resumes and cover letters.</p>
         </div>
         <div class="faq" data-reveal>
           <details open>
@@ -298,8 +298,8 @@
             <p>Every PDF is rendered server-side as a crisp vector A4 document—no browser print dialog quirks or rasterized screenshots. Text stays cleanly selectable with proper heading hierarchy for ATS parsers like Greenhouse, Lever, and Workday, and you can check your live <strong>ATS Readiness Score</strong> right inside the editor.</p>
           </details>
           <details>
-            <summary>Can I create Cover Letters and Work Certificates too?</summary>
-            <p>Yes. Alongside the resume editor, NootaResume includes a dedicated <strong>Cover Letter Builder</strong> (which can auto-fill sender details from your existing resume) and a <strong>Work Certificate Generator</strong> supporting company logos, reference numbers, tenure verification, signatories, and official seals—all exportable as A4 PDFs.</p>
+            <summary>Can I create Cover Letters too?</summary>
+            <p>Yes. Alongside the resume editor, NootaResume includes a dedicated <strong>Cover Letter Builder</strong> (which can auto-fill sender details from your existing resume), exportable as a crisp A4 PDF.</p>
           </details>
           <details>
             <summary>Can I customize headings, colors, and fixed resume terms?</summary>
@@ -307,7 +307,7 @@
           </details>
           <details>
             <summary>Can I tailor multiple versions or import an existing resume?</summary>
-            <p>Yes. Duplicate any resume, cover letter, or certificate in one click to tailor it for specific roles, import an existing JSON Resume file, or download JSON backups and ATS plain-text (<code>.txt</code>) copies anytime.</p>
+            <p>Yes. Duplicate any resume or cover letter in one click to tailor it for specific roles, import an existing JSON Resume file, or download JSON backups and ATS plain-text (<code>.txt</code>) copies anytime.</p>
           </details>
           <details>
             <summary>Are there any recurring subscriptions or auto-renewals?</summary>

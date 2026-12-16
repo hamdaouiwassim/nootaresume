@@ -82,11 +82,6 @@ class User extends Authenticatable
         return $this->hasMany(CoverLetter::class);
     }
 
-    public function workCertificates()
-    {
-        return $this->hasMany(WorkCertificate::class);
-    }
-
     public function adminProfile()
     {
         return $this->hasOne(Admin::class);
