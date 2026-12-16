@@ -17,14 +17,14 @@ class ResumeExportController extends Controller
         $user = $request->user();
 
         // 0. Ensure user owns resume or is administrator
-        if ($resume->user_id && $resume->user_id !== $user->id && !$user->isAdmin()) {
+        if ($resume->user_id && $resume->user_id !== $user->id && ! $user->isAdmin()) {
             abort(403);
         }
 
         $templateSlug = $resume->template_slug;
 
         // 1. Authorize Template Access
-        if (!$user->canDownloadTemplate($templateSlug)) {
+        if (! $user->canDownloadTemplate($templateSlug)) {
             if ($request->wantsJson() || $request->ajax()) {
                 return response()->json([
                     'error' => 'paywall_required',
@@ -39,7 +39,7 @@ class ResumeExportController extends Controller
                 ->with('error', 'Please unlock this template or activate your pass to export.');
         }
 
-        $filename = (Str::slug($resume->title ?: 'resume') ?: 'resume') . '-ATS.pdf';
+        $filename = (Str::slug($resume->title ?: 'resume') ?: 'resume').'-ATS.pdf';
 
         // Preflight JSON entitlement check (used by frontend/API callers expecting JSON)
         if ($request->wantsJson()) {
@@ -55,7 +55,7 @@ class ResumeExportController extends Controller
         $pdfBinary = $pdfService->generate($resume, $pageBreaks);
 
         // 2. Consume Free Allowance only after PDF renders successfully
-        if (!$user->has_lifetime_access && !$user->hasActiveSprint() && !$user->isAdmin()) {
+        if (! $user->has_lifetime_access && ! $user->hasActiveSprint() && ! $user->hasActiveProPeriod() && ! $user->isAdmin()) {
             if (in_array($templateSlug, ['classic-minimal', 'classic'], true) && (int) $user->free_downloads_used < 1) {
                 $user->increment('free_downloads_used');
             }
@@ -63,7 +63,7 @@ class ResumeExportController extends Controller
 
         return response($pdfBinary, 200, [
             'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+            'Content-Disposition' => 'attachment; filename="'.$filename.'"',
             'Cache-Control' => 'no-store, no-cache, must-revalidate',
         ]);
     }
@@ -82,12 +82,12 @@ class ResumeExportController extends Controller
             'data' => 'nullable|array',
         ]);
 
-        $filename = (Str::slug($validated['title'] ?? 'resume') ?: 'resume') . '-ATS.pdf';
+        $filename = (Str::slug($validated['title'] ?? 'resume') ?: 'resume').'-ATS.pdf';
         $pdfBinary = $pdfService->generateFromPayload($validated);
 
         return response($pdfBinary, 200, [
             'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+            'Content-Disposition' => 'attachment; filename="'.$filename.'"',
             'Cache-Control' => 'no-store, no-cache, must-revalidate',
         ]);
     }

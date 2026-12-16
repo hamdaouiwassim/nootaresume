@@ -195,7 +195,7 @@ class DodoBillingTest extends TestCase
     public function test_dodo_webhook_standard_webhooks_signature_verification(): void
     {
         $rawSecret = 'super_secret_dodo_signing_key_32bytes!';
-        $secret = 'whsec_' . base64_encode($rawSecret);
+        $secret = 'whsec_'.base64_encode($rawSecret);
         config(['services.dodo.webhook_secret' => $secret]);
 
         $payload = [
@@ -278,7 +278,7 @@ class DodoBillingTest extends TestCase
         config([
             'services.dodo.products.single' => 'pdt_test_single',
             'services.dodo.products.sprint' => 'pdt_test_sprint',
-            'services.dodo.products.lifetime' => 'pdt_test_lifetime',
+            'services.dodo.products.annual' => 'pdt_test_annual',
         ]);
 
         $response = $this->get(route('pricing'));
@@ -291,12 +291,25 @@ class DodoBillingTest extends TestCase
         $response->assertSee('$2.99');
         $response->assertSee('14-Day Career Sprint');
         $response->assertSee('$6.99');
-        $response->assertSee('Lifetime Career Pass');
+        $response->assertSee('Annual Career Pass');
         $response->assertSee('$29');
         $response->assertSee('data-product-id="pdt_test_single"', false);
         $response->assertSee('data-product-id="pdt_test_sprint"', false);
-        $response->assertSee('data-product-id="pdt_test_lifetime"', false);
+        $response->assertSee('data-product-id="pdt_test_annual"', false);
         $response->assertSee('onclick="startPlanCheckout(this)"', false);
     }
-}
 
+    public function test_annual_pass_grants_pro_templates_and_ats_access(): void
+    {
+        $user = User::factory()->create([
+            'is_pro' => true,
+            'subscription_plan' => 'annual',
+            'pro_expires_at' => now()->addYear(),
+        ]);
+
+        $this->assertTrue($user->isPro());
+        $this->assertTrue($user->hasActiveProPeriod());
+        $this->assertTrue($user->hasAtsAccess());
+        $this->assertTrue($user->canDownloadTemplate('executive'));
+    }
+}

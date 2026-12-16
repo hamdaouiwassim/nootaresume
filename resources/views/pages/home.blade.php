@@ -291,7 +291,7 @@
         <div class="faq" data-reveal>
           <details open>
             <summary>Is NootaResume free, and how do paid passes work?</summary>
-            <p>You can build, customize, and preview your resume across 35+ templates for free, plus download 1 free ATS PDF on the Classic template and export JSON/plain-text anytime. When you're ready to unlock more designs or features, choose a one-time pass powered by Dodo Payments: a <strong>Single Template Pass ($2.99)</strong>, a non-renewing <strong>14-Day Career Sprint ($6.99)</strong>, or the <strong>Lifetime Career Pass ($29)</strong>.</p>
+            <p>You can build, customize, and preview your resume across 35+ templates for free, plus download 1 free ATS PDF on the Classic template and export JSON/plain-text anytime. When you're ready to unlock more designs or features, choose a one-time pass powered by Dodo Payments: a <strong>Single Template Pass ($2.99)</strong>, a non-renewing <strong>14-Day Career Sprint ($6.99)</strong>, or the <strong>Annual Career Pass ($29/year)</strong>.</p>
           </details>
           <details>
             <summary>How are PDFs generated, and are they ATS-compliant?</summary>
@@ -311,7 +311,7 @@
           </details>
           <details>
             <summary>Are there any recurring subscriptions or auto-renewals?</summary>
-            <p>No. Our Single Template Pass ($2.99), 14-Day Career Sprint ($6.99), and Lifetime Pass ($29) are all one-time purchases with zero auto-renewals or surprise charges.</p>
+            <p>No. Our Single Template Pass ($2.99), 14-Day Career Sprint ($6.99), and Annual Career Pass ($29/year) are all one-time purchases with zero auto-renewals or surprise charges.</p>
           </details>
         </div>
       </div>

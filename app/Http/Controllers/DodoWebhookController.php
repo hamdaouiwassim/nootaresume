@@ -11,19 +11,20 @@ use Illuminate\Support\Facades\Log;
 class DodoWebhookController extends Controller
 {
     public function __construct(
-        protected DodoPaymentsService $dodoService = new DodoPaymentsService()
+        protected DodoPaymentsService $dodoService = new DodoPaymentsService
     ) {}
 
     public function handle(Request $request)
     {
         $secret = config('services.dodo.webhook_secret');
-        if (empty($secret) || !$this->dodoService->verifyWebhookSignature(
+        if (empty($secret) || ! $this->dodoService->verifyWebhookSignature(
             $request->getContent(),
             $request->header('webhook-id'),
             $request->header('webhook-timestamp'),
             $request->header('webhook-signature')
         )) {
             Log::warning('Dodo webhook: Invalid Standard Webhooks signature rejected.');
+
             return response()->json(['error' => 'Invalid signature'], 403);
         }
 
@@ -37,11 +38,13 @@ class DodoWebhookController extends Controller
 
         if (in_array($eventType, ['subscription.active', 'subscription.renewed'], true)) {
             $this->handleSubscriptionActive($data);
+
             return response()->json(['status' => 'success'], 200);
         }
 
         if (in_array($eventType, ['subscription.cancelled', 'subscription.expired'], true)) {
             $this->handleSubscriptionCancelled($data);
+
             return response()->json(['status' => 'success'], 200);
         }
 
@@ -64,18 +67,20 @@ class DodoWebhookController extends Controller
             $user = User::where('email', $customerEmail)->first();
         }
 
-        if (!$userId && !$user) {
+        if (! $userId && ! $user) {
             Log::warning('Dodo webhook: Missing user_id in metadata', $payload);
+
             return response()->json(['status' => 'missing_user_id'], 200);
         }
 
-        if (!$user) {
+        if (! $user) {
             Log::warning("Dodo webhook: User ID {$userId} not found.");
+
             return response()->json(['status' => 'user_not_found'], 404);
         }
 
         $cartItems = $data['product_cart'] ?? [];
-        if (empty($cartItems) && !empty($data['product_id'])) {
+        if (empty($cartItems) && ! empty($data['product_id'])) {
             $cartItems = [['product_id' => $data['product_id'], 'quantity' => 1]];
         }
 
@@ -90,17 +95,17 @@ class DodoWebhookController extends Controller
             }
         }
 
-        if (!$provisioned && !empty($metadata['plan'])) {
+        if (! $provisioned && ! empty($metadata['plan'])) {
             $this->applyPlanEntitlements($user, (string) $metadata['plan'], $metadata['template_slug'] ?? null);
         }
 
-        if (!empty($customerId)) {
+        if (! empty($customerId)) {
             $user->dodo_customer_id = (string) $customerId;
         }
-        if (!empty($data['payment_id'])) {
+        if (! empty($data['payment_id'])) {
             $user->dodo_payment_id = (string) $data['payment_id'];
         }
-        if (!empty($data['subscription_id'])) {
+        if (! empty($data['subscription_id'])) {
             $user->dodo_subscription_id = (string) $data['subscription_id'];
         }
 
@@ -116,7 +121,7 @@ class DodoWebhookController extends Controller
         if ($plan === 'single') {
             if ($templateSlug) {
                 $unlocked = $user->unlocked_template_slugs ?? [];
-                if (!in_array($templateSlug, $unlocked, true)) {
+                if (! in_array($templateSlug, $unlocked, true)) {
                     $unlocked[] = $templateSlug;
                     $user->unlocked_template_slugs = $unlocked;
                 }
@@ -137,9 +142,13 @@ class DodoWebhookController extends Controller
             $user->pro_expires_at = null;
             $user->subscription_plan = 'lifetime';
         } elseif ($plan === 'annual') {
+            $baseTime = ($user->pro_expires_at && now()->lt($user->pro_expires_at))
+                ? $user->pro_expires_at
+                : now();
             $user->is_pro = true;
             $user->subscription_plan = 'annual';
-            $user->pro_expires_at = now()->addYear();
+            $user->pro_expires_at = $baseTime->addYear();
+            $user->ai_credits = (int) $user->ai_credits + 150;
         } elseif ($plan === 'monthly') {
             $user->is_pro = true;
             $user->subscription_plan = 'monthly';
@@ -155,14 +164,14 @@ class DodoWebhookController extends Controller
         $subscriptionId = $data['subscription_id'] ?? $data['id'] ?? null;
 
         $user = $userId ? User::find($userId) : null;
-        if (!$user && $subscriptionId) {
+        if (! $user && $subscriptionId) {
             $user = User::where('dodo_subscription_id', $subscriptionId)->first();
         }
-        if (!$user && $customerId) {
+        if (! $user && $customerId) {
             $user = User::where('dodo_customer_id', $customerId)->first();
         }
 
-        if (!$user) {
+        if (! $user) {
             return;
         }
 
@@ -179,7 +188,7 @@ class DodoWebhookController extends Controller
             $user->dodo_customer_id = (string) $customerId;
         }
 
-        if (!empty($data['next_billing_date'])) {
+        if (! empty($data['next_billing_date'])) {
             $user->pro_expires_at = Carbon::parse($data['next_billing_date']);
         } elseif ($plan !== 'lifetime' && empty($user->pro_expires_at)) {
             $user->pro_expires_at = $plan === 'annual' ? now()->addYear() : now()->addMonth();
@@ -194,13 +203,13 @@ class DodoWebhookController extends Controller
         $customerId = $data['customer']['customer_id'] ?? $data['customer_id'] ?? null;
 
         $user = $subscriptionId ? User::where('dodo_subscription_id', $subscriptionId)->first() : null;
-        if (!$user && $customerId) {
+        if (! $user && $customerId) {
             $user = User::where('dodo_customer_id', $customerId)->first();
         }
 
         if ($user && $user->subscription_plan !== 'lifetime') {
             $nextBilling = $data['next_billing_date'] ?? $data['expires_at'] ?? null;
-            if (!empty($nextBilling)) {
+            if (! empty($nextBilling)) {
                 $endsAt = Carbon::parse($nextBilling);
                 if ($endsAt->isPast()) {
                     $user->is_pro = false;
@@ -215,4 +224,3 @@ class DodoWebhookController extends Controller
         }
     }
 }
-

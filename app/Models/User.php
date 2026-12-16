@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -119,15 +118,11 @@ class User extends Authenticatable
             return true;
         }
 
-        if ($this->has_lifetime_access || $this->hasActiveSprint()) {
+        if ($this->has_lifetime_access || $this->hasActiveSprint() || $this->hasActiveProPeriod()) {
             return true;
         }
 
-        if ($this->is_pro) {
-            return true;
-        }
-
-        if ($this->pro_expires_at && $this->pro_expires_at->isFuture()) {
+        if ($this->is_pro && ! $this->pro_expires_at) {
             return true;
         }
 
@@ -143,11 +138,19 @@ class User extends Authenticatable
     }
 
     /**
+     * Check if user has an active timed Pro pass (e.g. Annual or Monthly).
+     */
+    public function hasActiveProPeriod(): bool
+    {
+        return $this->pro_expires_at && now()->lt($this->pro_expires_at);
+    }
+
+    /**
      * Check if user has full ATS scanner and AI optimization access.
      */
     public function hasAtsAccess(): bool
     {
-        return $this->isAdmin() || $this->has_lifetime_access || $this->hasActiveSprint();
+        return $this->isAdmin() || $this->has_lifetime_access || $this->hasActiveSprint() || $this->hasActiveProPeriod();
     }
 
     /**
@@ -173,8 +176,8 @@ class User extends Authenticatable
             return true;
         }
 
-        // 2. Active 14-day sprint grants all templates
-        if ($this->hasActiveSprint()) {
+        // 2. Active 14-day sprint or timed Pro pass (e.g. Annual) grants all templates
+        if ($this->hasActiveSprint() || $this->hasActiveProPeriod()) {
             return true;
         }
 
@@ -194,6 +197,6 @@ class User extends Authenticatable
 
     public function hasDodoSubscription(): bool
     {
-        return !empty($this->dodo_subscription_id);
+        return ! empty($this->dodo_subscription_id);
     }
 }

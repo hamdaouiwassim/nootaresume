@@ -56,7 +56,7 @@
     'single' => ['name' => 'Single Template Pass', 'price' => '$2.99'],
     'sprint' => ['name' => '14-Day Career Sprint', 'price' => '$6.99'],
     'lifetime' => ['name' => 'Lifetime Career Pass', 'price' => '$29.00'],
-    'annual' => ['name' => 'Annual Subscription', 'price' => '$65.00'],
+    'annual' => ['name' => 'Annual Career Pass (1 Year)', 'price' => '$29.00'],
     'monthly' => ['name' => 'Monthly Subscription', 'price' => '$9.00'],
   ];
   $currentPlan = $labels[$plan] ?? $labels['sprint'];

@@ -23,7 +23,7 @@
             </p>
         </div>
 
-        <!-- 2 Primary Offers (Sprint vs Lifetime) -->
+        <!-- 2 Primary Offers (Sprint vs Annual) -->
         <div class="grid md:grid-cols-2 gap-6 items-stretch" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: stretch;">
             
             <!-- 14-Day Career Sprint (Hero) -->
@@ -73,18 +73,18 @@
                 </button>
             </div>
 
-            <!-- Lifetime Career Pass (Value Anchor) -->
+            <!-- Annual Career Pass (Value Anchor) -->
             <div class="flex flex-col justify-between rounded-xl border border-gray-200 bg-gray-50/50 p-6 hover:border-gray-300 transition-all" style="display: flex; flex-direction: column; justify-content: space-between; border-radius: 14px; border: 1px solid #e2e8f0; background: #f8fafc; padding: 24px;">
                 <div>
                     <span class="inline-block text-xs font-semibold uppercase tracking-wider text-gray-600 bg-gray-200/60 px-2.5 py-1 rounded-md" style="display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; background: #e2e8f0; padding: 4px 10px; border-radius: 6px;">
-                        Perpetual Pass
+                        1-Year Pass
                     </span>
-                    <h3 class="text-xl font-bold text-gray-900 mt-3" style="font-size: 20px; font-weight: 700; color: #0f172a; margin: 12px 0 0;">Lifetime All-Access</h3>
+                    <h3 class="text-xl font-bold text-gray-900 mt-3" style="font-size: 20px; font-weight: 700; color: #0f172a; margin: 12px 0 0;">Annual All-Access</h3>
                     <div class="mt-2 mb-4" style="margin: 8px 0 16px;">
                         <span class="text-4xl font-extrabold text-gray-900" style="font-size: 36px; font-weight: 800; color: #0f172a;">$29.00</span>
-                        <span class="text-sm text-gray-500 font-medium ml-1" style="font-size: 14px; color: #64748b; font-weight: 500;">pay once forever</span>
+                        <span class="text-sm text-gray-500 font-medium ml-1" style="font-size: 14px; color: #64748b; font-weight: 500;">for 1 full year</span>
                     </div>
-                    <p class="text-xs text-gray-500 mb-6" style="font-size: 12px; color: #64748b; margin: 0 0 20px;">Lifetime access for your entire career journey.</p>
+                    <p class="text-xs text-gray-500 mb-6" style="font-size: 12px; color: #64748b; margin: 0 0 20px;">One-time payment. Never auto-renews.</p>
 
                     <ul class="space-y-3 text-sm text-gray-700" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 13.5px; color: #334155;">
                         <li class="flex items-start gap-2" style="display: flex; gap: 8px; align-items: flex-start;">
@@ -93,7 +93,7 @@
                         </li>
                         <li class="flex items-start gap-2" style="display: flex; gap: 8px; align-items: flex-start;">
                             <span class="text-emerald-600 font-bold" style="color: #059669; font-weight: 800;">✓</span>
-                            <span>Unlimited PDF exports for life</span>
+                            <span>Unlimited PDF exports for 12 months</span>
                         </li>
                         <li class="flex items-start gap-2" style="display: flex; gap: 8px; align-items: flex-start;">
                             <span class="text-emerald-600 font-bold" style="color: #059669; font-weight: 800;">✓</span>
@@ -101,18 +101,18 @@
                         </li>
                         <li class="flex items-start gap-2" style="display: flex; gap: 8px; align-items: flex-start;">
                             <span class="text-emerald-600 font-bold" style="color: #059669; font-weight: 800;">✓</span>
-                            <span>Hosted portfolio web link</span>
+                            <span>Full ATS Match Scanner &amp; Keyword Reveal</span>
                         </li>
                     </ul>
                 </div>
 
                 <button
                     type="button"
-                    onclick="openDodoCheckout('lifetime')"
+                    onclick="openDodoCheckout('annual')"
                     class="mt-8 w-full py-3.5 px-4 rounded-lg font-semibold text-sm border border-gray-300 bg-white text-gray-800 hover:bg-gray-100 transition-all shadow-sm cursor-pointer"
                     style="margin-top: 28px; width: 100%; padding: 14px 18px; border-radius: 8px; border: 1px solid #cbd5e1; font-weight: 700; font-size: 14.5px; background: #ffffff; color: #1e293b; cursor: pointer; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);"
                 >
-                    Get Lifetime Pass — $29.00
+                    Get Annual Pass — $29.00
                 </button>
             </div>
 

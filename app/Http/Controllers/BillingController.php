@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Log;
 class BillingController extends Controller
 {
     public function __construct(
-        protected DodoPaymentsService $dodoService = new DodoPaymentsService()
+        protected DodoPaymentsService $dodoService = new DodoPaymentsService
     ) {}
 
     /**
@@ -21,7 +21,7 @@ class BillingController extends Controller
     public function checkout(Request $request, string $plan = 'sprint')
     {
         $validPlans = ['single', 'sprint', 'lifetime', 'monthly', 'annual'];
-        if (!in_array($plan, $validPlans, true)) {
+        if (! in_array($plan, $validPlans, true)) {
             $plan = 'sprint';
         }
 
@@ -53,9 +53,9 @@ class BillingController extends Controller
                     'interval' => 'Billed monthly, cancel anytime',
                 ],
                 'annual' => [
-                    'name' => 'NootaResume Pro — Annual Subscription (Save 40%)',
-                    'price' => '$65.00',
-                    'interval' => 'Billed annually, save 40%',
+                    'name' => 'NootaResume Annual Career Pass',
+                    'price' => '$29.00',
+                    'interval' => '1-year flat access, never auto-renews',
                 ],
             ];
 
@@ -90,7 +90,7 @@ class BillingController extends Controller
         $plan = $validated['plan'] ?? $this->dodoService->resolvePlanByProductId($validated['product_id'] ?? null) ?? 'sprint';
         $templateSlug = $validated['template_slug'] ?? null;
 
-        if (!$this->dodoService->isConfigured()) {
+        if (! $this->dodoService->isConfigured()) {
             return response()->json([
                 'fallback_url' => route('checkout', array_filter([
                     'plan' => $plan,
@@ -133,7 +133,7 @@ class BillingController extends Controller
         $user = Auth::user();
         $plan = $request->query('plan', 'sprint');
         $validPlans = ['single', 'sprint', 'lifetime', 'monthly', 'annual'];
-        if (!in_array($plan, $validPlans, true)) {
+        if (! in_array($plan, $validPlans, true)) {
             $plan = 'sprint';
         }
 
@@ -142,13 +142,13 @@ class BillingController extends Controller
         $customerId = $request->query('customer_id');
         $templateSlug = $request->query('template_slug');
 
-        if (!empty($paymentId)) {
+        if (! empty($paymentId)) {
             $user->dodo_payment_id = (string) $paymentId;
         }
-        if (!empty($subscriptionId)) {
+        if (! empty($subscriptionId)) {
             $user->dodo_subscription_id = (string) $subscriptionId;
         }
-        if (!empty($customerId)) {
+        if (! empty($customerId)) {
             $user->dodo_customer_id = (string) $customerId;
         }
 
@@ -157,7 +157,7 @@ class BillingController extends Controller
         if ($plan === 'single') {
             if ($templateSlug) {
                 $unlocked = $user->unlocked_template_slugs ?? [];
-                if (!in_array($templateSlug, $unlocked, true)) {
+                if (! in_array($templateSlug, $unlocked, true)) {
                     $unlocked[] = $templateSlug;
                     $user->unlocked_template_slugs = $unlocked;
                 }
@@ -175,8 +175,12 @@ class BillingController extends Controller
             $user->is_pro = true;
             $user->pro_expires_at = null;
         } elseif ($plan === 'annual') {
+            $baseTime = ($user->pro_expires_at && now()->lt($user->pro_expires_at))
+                ? $user->pro_expires_at
+                : now();
+            $user->pro_expires_at = $baseTime->addYear();
+            $user->ai_credits = (int) $user->ai_credits + 150;
             $user->is_pro = true;
-            $user->pro_expires_at = now()->addYear();
         } else {
             $user->is_pro = true;
             $user->pro_expires_at = now()->addMonth();
@@ -205,9 +209,9 @@ class BillingController extends Controller
         /** @var User $user */
         $user = Auth::user();
 
-        if (!empty($user->dodo_customer_id)) {
+        if (! empty($user->dodo_customer_id)) {
             $portalUrl = $this->dodoService->getCustomerPortalUrl($user->dodo_customer_id);
-            if (!empty($portalUrl)) {
+            if (! empty($portalUrl)) {
                 return redirect()->away($portalUrl);
             }
         }
@@ -229,7 +233,7 @@ class BillingController extends Controller
                 ->with('info', 'Lifetime Pass does not have a recurring subscription to cancel.');
         }
 
-        if (!empty($user->dodo_subscription_id)) {
+        if (! empty($user->dodo_subscription_id)) {
             $cancelled = $this->dodoService->cancelSubscription($user->dodo_subscription_id);
             if ($cancelled) {
                 Log::info("Dodo subscription {$user->dodo_subscription_id} cancelled for user {$user->id}");
@@ -238,7 +242,7 @@ class BillingController extends Controller
 
         if ($user->pro_expires_at && $user->pro_expires_at->isFuture()) {
             return redirect()->route('account.index')
-                ->with('success', 'Your subscription cancellation is confirmed. You will retain Pro access until ' . $user->pro_expires_at->format('F j, Y') . '.');
+                ->with('success', 'Your subscription cancellation is confirmed. You will retain Pro access until '.$user->pro_expires_at->format('F j, Y').'.');
         }
 
         $user->is_pro = false;
@@ -258,13 +262,14 @@ class BillingController extends Controller
         $webhookTimestamp = $request->header('webhook-timestamp');
         $signatureHeader = $request->header('webhook-signature');
 
-        if (!$this->dodoService->verifyWebhookSignature($rawPayload, $webhookId, $webhookTimestamp, $signatureHeader)) {
+        if (! $this->dodoService->verifyWebhookSignature($rawPayload, $webhookId, $webhookTimestamp, $signatureHeader)) {
             Log::error('Dodo webhook signature verification failed.');
+
             return response()->json(['error' => 'Invalid Dodo webhook signature'], 400);
         }
 
         $payload = json_decode($rawPayload, true);
-        if (!$payload) {
+        if (! $payload) {
             return response()->json(['error' => 'Invalid JSON payload'], 400);
         }
 
@@ -309,19 +314,19 @@ class BillingController extends Controller
         $customerEmail = $data['customer']['email'] ?? null;
 
         $user = $userId ? User::find($userId) : null;
-        if (!$user && $customerId) {
+        if (! $user && $customerId) {
             $user = User::where('dodo_customer_id', $customerId)->first();
         }
-        if (!$user && $customerEmail) {
+        if (! $user && $customerEmail) {
             $user = User::where('email', $customerEmail)->first();
         }
 
-        if (!$user) {
+        if (! $user) {
             return;
         }
 
         $plan = $metadata['plan'] ?? null;
-        if (!$plan && !empty($data['product_cart'][0]['product_id'])) {
+        if (! $plan && ! empty($data['product_cart'][0]['product_id'])) {
             $plan = $this->dodoService->resolvePlanByProductId($data['product_cart'][0]['product_id']);
         }
         $plan = $plan ?: 'sprint';
@@ -329,13 +334,13 @@ class BillingController extends Controller
         $user->is_pro = true;
         $user->subscription_plan = $plan;
 
-        if (!empty($customerId)) {
+        if (! empty($customerId)) {
             $user->dodo_customer_id = (string) $customerId;
         }
-        if (!empty($data['subscription_id'])) {
+        if (! empty($data['subscription_id'])) {
             $user->dodo_subscription_id = (string) $data['subscription_id'];
         }
-        if (!empty($data['payment_id'])) {
+        if (! empty($data['payment_id'])) {
             $user->dodo_payment_id = (string) $data['payment_id'];
         }
 
@@ -343,7 +348,7 @@ class BillingController extends Controller
             $slug = $metadata['template_slug'] ?? null;
             if ($slug) {
                 $unlocked = $user->unlocked_template_slugs ?? [];
-                if (!in_array($slug, $unlocked, true)) {
+                if (! in_array($slug, $unlocked, true)) {
                     $unlocked[] = $slug;
                     $user->unlocked_template_slugs = $unlocked;
                 }
@@ -359,7 +364,11 @@ class BillingController extends Controller
             $user->ai_credits = (int) $user->ai_credits + 150;
             $user->pro_expires_at = null;
         } elseif ($plan === 'annual') {
-            $user->pro_expires_at = now()->addYear();
+            $baseTime = ($user->pro_expires_at && now()->lt($user->pro_expires_at))
+                ? $user->pro_expires_at
+                : now();
+            $user->pro_expires_at = $baseTime->addYear();
+            $user->ai_credits = (int) $user->ai_credits + 150;
         } else {
             $user->pro_expires_at = now()->addMonth();
         }
@@ -376,10 +385,10 @@ class BillingController extends Controller
         $subscriptionId = $data['subscription_id'] ?? $data['id'] ?? null;
 
         $user = $userId ? User::find($userId) : null;
-        if (!$user && $customerId) {
+        if (! $user && $customerId) {
             $user = User::where('dodo_customer_id', $customerId)->first();
         }
-        if (!$user && $subscriptionId) {
+        if (! $user && $subscriptionId) {
             $user = User::where('dodo_subscription_id', $subscriptionId)->first();
         }
 
@@ -393,7 +402,7 @@ class BillingController extends Controller
             if ($customerId) {
                 $user->dodo_customer_id = (string) $customerId;
             }
-            if (!empty($data['next_billing_date'])) {
+            if (! empty($data['next_billing_date'])) {
                 $user->pro_expires_at = Carbon::parse($data['next_billing_date']);
             } elseif ($plan !== 'lifetime' && empty($user->pro_expires_at)) {
                 $user->pro_expires_at = $plan === 'annual' ? now()->addYear() : now()->addMonth();
@@ -408,7 +417,7 @@ class BillingController extends Controller
         $customerId = $data['customer']['customer_id'] ?? $data['customer_id'] ?? null;
 
         $user = $subscriptionId ? User::where('dodo_subscription_id', $subscriptionId)->first() : null;
-        if (!$user && $customerId) {
+        if (! $user && $customerId) {
             $user = User::where('dodo_customer_id', $customerId)->first();
         }
 
@@ -416,11 +425,11 @@ class BillingController extends Controller
             $status = $data['status'] ?? 'active';
             if (in_array($status, ['active', 'trialing'], true)) {
                 $user->is_pro = true;
-                if (!empty($data['next_billing_date'])) {
+                if (! empty($data['next_billing_date'])) {
                     $user->pro_expires_at = Carbon::parse($data['next_billing_date']);
                 }
             } elseif (in_array($status, ['cancelled', 'canceled', 'expired', 'on_hold'], true)) {
-                if (!empty($data['next_billing_date'])) {
+                if (! empty($data['next_billing_date'])) {
                     $endsAt = Carbon::parse($data['next_billing_date']);
                     if ($endsAt->isPast()) {
                         $user->is_pro = false;
@@ -440,13 +449,13 @@ class BillingController extends Controller
         $customerId = $data['customer']['customer_id'] ?? $data['customer_id'] ?? null;
 
         $user = $subscriptionId ? User::where('dodo_subscription_id', $subscriptionId)->first() : null;
-        if (!$user && $customerId) {
+        if (! $user && $customerId) {
             $user = User::where('dodo_customer_id', $customerId)->first();
         }
 
         if ($user && $user->subscription_plan !== 'lifetime') {
             $nextBilling = $data['next_billing_date'] ?? $data['expires_at'] ?? null;
-            if (!empty($nextBilling)) {
+            if (! empty($nextBilling)) {
                 $endsAt = Carbon::parse($nextBilling);
                 if ($endsAt->isPast()) {
                     $user->is_pro = false;

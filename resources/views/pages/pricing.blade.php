@@ -554,7 +554,7 @@
     <div class="container">
       <p class="eyebrow eyebrow--pill"><span class="pulse-dot"></span>Pricing Plans</p>
       <h1>Pay only <span class="text-gradient">when you're ready to apply</span></h1>
-      <p class="subtitle">Zero recurring subscriptions. Build and preview your resume for free, then pick the pass that matches your job search—from a single template download to lifetime access.</p>
+      <p class="subtitle">Zero recurring subscriptions. Build and preview your resume for free, then pick the pass that matches your job search—from a single template download to a full year of access.</p>
 
       <div class="no-sub-pill">
         <x-icon name="shield-check" size="16" />
@@ -615,7 +615,7 @@
             <li><span class="check-icon"><x-icon name="check" size="12" /></span><span>Lifetime access to <strong>1 chosen template</strong></span></li>
             <li><span class="check-icon"><x-icon name="check" size="12" /></span><span><strong>Unlimited</strong> PDF downloads for that design</span></li>
             <li><span class="check-icon"><x-icon name="check" size="12" /></span><span>Custom accent colors, margins &amp; typography</span></li>
-            <li><span class="check-icon"><x-icon name="check" size="12" /></span><span>100% upgrade credit toward Sprint or Lifetime</span></li>
+            <li><span class="check-icon"><x-icon name="check" size="12" /></span><span>100% upgrade credit toward Sprint or Annual Pass</span></li>
             <li><span class="check-icon"><x-icon name="check" size="12" /></span><span>Unbranded high-res vector PDF</span></li>
             <li class="feature-muted"><span class="cross-icon"><x-icon name="xmark" size="12" /></span><span>ATS Keyword Scanner &amp; 50 AI credits</span></li>
           </ul>
@@ -653,33 +653,33 @@
           </ul>
         </article>
 
-        <!-- Tier 4: Lifetime Career Pass -->
+        <!-- Tier 4: Annual Career Pass -->
         <article class="price-card">
           <span class="plan-tag">Best Long-Term Value</span>
-          <h2>Lifetime Career Pass</h2>
-          <p class="plan-desc">Own every template, future release, and ATS tool forever with one payment.</p>
+          <h2>Annual Career Pass</h2>
+          <p class="plan-desc">Unlock every template, future release, and ATS tool for a full year with one payment.</p>
           <div class="price-row">
             <span class="price-amount">$29</span>
-            <span class="price-period">one-time</span>
+            <span class="price-period">/ year (one-time)</span>
           </div>
-          <div class="price-sub">Includes +150 AI credits</div>
+          <div class="price-sub">Includes +150 AI credits &middot; Never auto-renews</div>
 
           <button
             type="button"
             class="plan-cta plan-cta--soft-dark"
-            data-plan="lifetime"
-            data-product-id="{{ config('services.dodo.products.lifetime') }}"
+            data-plan="annual"
+            data-product-id="{{ config('services.dodo.products.annual') }}"
             onclick="startPlanCheckout(this)"
           >
-            Get Lifetime Access ($29)
+            Get Annual Pass ($29)
           </button>
 
           <ul class="plan-features">
-            <li><span class="check-icon"><x-icon name="check" size="12" /></span><span><strong>Perpetual access</strong> to all 35+ &amp; future templates</span></li>
-            <li><span class="check-icon"><x-icon name="check" size="12" /></span><span><strong>Unlimited</strong> PDF exports for life</span></li>
+            <li><span class="check-icon"><x-icon name="check" size="12" /></span><span><strong>1 full year of access</strong> to all 35+ &amp; future templates</span></li>
+            <li><span class="check-icon"><x-icon name="check" size="12" /></span><span><strong>Unlimited</strong> PDF exports for 12 months</span></li>
             <li><span class="check-icon"><x-icon name="check" size="12" /></span><span><strong>+150 AI Generation Credits</strong></span></li>
             <li><span class="check-icon"><x-icon name="check" size="12" /></span><span>Full <strong>ATS Match Scanner</strong> &amp; Keyword Reveal</span></li>
-            <li><span class="check-icon"><x-icon name="check" size="12" /></span><span>Hosted portfolio web link &amp; priority updates</span></li>
+            <li><span class="check-icon"><x-icon name="check" size="12" /></span><span>Automatic expiry after 1 year (zero billing surprises)</span></li>
           </ul>
         </article>
       </div>
@@ -713,7 +713,7 @@
                 <th>Free Forever</th>
                 <th>Single Template ($2.99)</th>
                 <th class="col-highlight">14-Day Sprint ($6.99)</th>
-                <th>Lifetime Pass ($29)</th>
+                <th>Annual Pass ($29)</th>
               </tr>
             </thead>
             <tbody>
@@ -730,7 +730,7 @@
                 <td>1 free download</td>
                 <td>Unlimited (for chosen)</td>
                 <td class="col-highlight">Unlimited (14 days)</td>
-                <td>Unlimited forever</td>
+                <td>Unlimited (1 year)</td>
               </tr>
               <tr>
                 <td>JSON backup &amp; plain-text export</td>
@@ -767,7 +767,7 @@
                 <td>Free</td>
                 <td>One-time</td>
                 <td class="col-highlight">One-time (14 days)</td>
-                <td>One-time (Lifetime)</td>
+                <td>One-time (1 year)</td>
               </tr>
               <tr>
                 <td>Auto-renewal</td>
@@ -803,7 +803,7 @@
           </details>
           <details class="faq-item">
             <summary>What if I'm not satisfied after upgrading?</summary>
-            <p>Every paid pass (Single Template, 14-Day Sprint, and Lifetime) is covered by a 30-day money-back guarantee. Reach out to support with your Dodo Payments receipt ID and we'll issue a full refund.</p>
+            <p>Every paid pass (Single Template, 14-Day Sprint, and Annual Pass) is covered by a 30-day money-back guarantee. Reach out to support with your Dodo Payments receipt ID and we'll issue a full refund.</p>
           </details>
         </div>
       </section>

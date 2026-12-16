@@ -111,7 +111,7 @@
                 @elseif($user->hasActiveSprint())
                   14-Day Career Sprint (Active)
                 @elseif($user->subscription_plan === 'annual')
-                  Professional Annual Plan ($65/year)
+                  Annual Career Pass (Active)
                 @elseif($user->subscription_plan === 'monthly')
                   Professional Monthly Plan ($9/month)
                 @elseif(!empty($user->unlocked_template_slugs))
@@ -154,13 +154,13 @@
                 <button type="submit" class="btn btn-secondary btn-sm" style="color: #ef4444; border-color: #fca5a5;">Cancel Subscription</button>
               </form>
             @endif
-            <button type="button" onclick="openPaywallModal()" class="btn btn-primary btn-sm" style="background: #4f46e5; color: #ffffff;">Add Sprint or Lifetime</button>
+            <button type="button" onclick="openPaywallModal()" class="btn btn-primary btn-sm" style="background: #4f46e5; color: #ffffff;">Add Sprint or Annual Pass</button>
             <a href="{{ route('pricing') }}" class="btn btn-ghost btn-sm">View All Passes</a>
           </div>
         @else
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; margin-bottom: 20px;">
             <p style="font-size: 14px; color: #334155; margin: 0; line-height: 1.5;">
-              You are currently on the <strong>Free Plan</strong> with the standard Classic Minimal template ({{ 1 - min(1, $user->free_downloads_used) }} free export remaining) and <strong>{{ $user->ai_credits ?? 3 }} AI credits</strong>. Unlock a single template, a 14-day sprint, or lifetime all-access.
+              You are currently on the <strong>Free Plan</strong> with the standard Classic Minimal template ({{ 1 - min(1, $user->free_downloads_used) }} free export remaining) and <strong>{{ $user->ai_credits ?? 3 }} AI credits</strong>. Unlock a single template, a 14-day sprint, or an annual all-access pass.
             </p>
           </div>
 
