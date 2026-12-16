@@ -247,37 +247,76 @@
             <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('reviewDialog').showModal()">Share your feedback</button>
           </div>
 
-          <dialog id="reviewDialog" style="border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; max-width: 480px; width: 90%; margin: auto; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-              <h3 style="margin: 0; font-size: 18px;">Share your experience</h3>
-              <button type="button" onclick="document.getElementById('reviewDialog').close()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #6b7280;">&times;</button>
+          <dialog id="reviewDialog" onclick="if (event.target === this) this.close()" style="border: 1px solid var(--border, #e5e7eb); border-radius: 16px; padding: 0; max-width: 480px; width: min(480px, calc(100vw - 24px)); margin: auto; box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25); background: #ffffff; color: #0f172a; overflow: hidden;">
+            <div style="padding: 20px 24px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+              <div>
+                <h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #0f172a;">Share your experience</h3>
+                <p style="margin: 4px 0 0; font-size: 13px; color: #64748b;">Your feedback helps other job seekers discover NootaResume.</p>
+              </div>
+              <button type="button" onclick="document.getElementById('reviewDialog').close()" aria-label="Close" style="background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 20px; line-height: 1; cursor: pointer; color: #475569; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;">&times;</button>
             </div>
-            <form action="{{ route('reviews.store') }}" method="POST">
+            <form action="{{ route('reviews.store') }}" method="POST" style="padding: 22px 24px 24px;">
               @csrf
-              <div style="margin-bottom: 14px;">
-                <label style="display: block; font-weight: 500; font-size: 14px; margin-bottom: 4px;">Rating</label>
-                <select name="rating" style="width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px;">
-                  <option value="5">★★★★★ (5 Stars - Excellent)</option>
-                  <option value="4">★★★★☆ (4 Stars - Very Good)</option>
-                  <option value="3">★★★☆☆ (3 Stars - Average)</option>
-                  <option value="2">★★☆☆☆ (2 Stars - Needs Improvement)</option>
-                  <option value="1">★☆☆☆☆ (1 Star - Poor)</option>
-                </select>
+              <div style="margin-bottom: 16px;">
+                <label style="display: block; font-weight: 600; font-size: 13.5px; color: #1e293b; margin-bottom: 8px;">Rating</label>
+                <input type="hidden" name="rating" id="reviewRatingInput" value="5">
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                  <div id="reviewStars" role="radiogroup" aria-label="Rating" style="display: inline-flex; gap: 4px;">
+                    @for($s = 1; $s <= 5; $s++)
+                      <button type="button" class="review-star-btn" data-value="{{ $s }}" aria-label="{{ $s }} {{ Str::plural('star', $s) }}" style="background: none; border: none; padding: 2px; font-size: 26px; line-height: 1; cursor: pointer; color: #f59e0b; transition: transform 0.12s ease, color 0.12s ease;">★</button>
+                    @endfor
+                  </div>
+                  <span id="reviewRatingLabel" style="font-size: 13px; font-weight: 600; color: #475569;">5 / 5 — Excellent</span>
+                </div>
               </div>
-              <div style="margin-bottom: 14px;">
-                <label style="display: block; font-weight: 500; font-size: 14px; margin-bottom: 4px;">Headline / Role</label>
-                <input type="text" name="title" placeholder="e.g. ATS Resume, or Software Developer" required style="width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px;">
+              <div class="field" style="margin-bottom: 16px;">
+                <label for="reviewTitle" style="display: block; font-weight: 600; font-size: 13.5px; color: #1e293b; margin-bottom: 6px;">Headline / Role</label>
+                <input id="reviewTitle" type="text" name="title" placeholder="e.g. Product Designer, or Landed 3 interviews" required style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; font-size: 14px; color: #0f172a; background: #ffffff;">
               </div>
-              <div style="margin-bottom: 18px;">
-                <label style="display: block; font-weight: 500; font-size: 14px; margin-bottom: 4px;">Your Review</label>
-                <textarea name="comment" rows="3" placeholder="How did NootaResume help your job search?" required style="width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px;"></textarea>
+              <div class="field" style="margin-bottom: 20px;">
+                <label for="reviewComment" style="display: block; font-weight: 600; font-size: 13.5px; color: #1e293b; margin-bottom: 6px;">Your Review</label>
+                <textarea id="reviewComment" name="comment" rows="3" placeholder="How did NootaResume help your job search?" required style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; font-size: 14px; color: #0f172a; background: #ffffff; resize: vertical;"></textarea>
               </div>
-              <div style="display: flex; gap: 8px; justify-content: flex-end;">
+              <div style="display: flex; gap: 10px; justify-content: flex-end; align-items: center; padding-top: 14px; border-top: 1px solid #f1f5f9;">
                 <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('reviewDialog').close()">Cancel</button>
                 <button type="submit" class="btn btn-primary btn-sm">Submit Review</button>
               </div>
             </form>
           </dialog>
+          <script>
+            (function () {
+              const starsWrap = document.getElementById('reviewStars');
+              const input = document.getElementById('reviewRatingInput');
+              const label = document.getElementById('reviewRatingLabel');
+              if (!starsWrap || !input || !label) return;
+              const labels = {
+                1: '1 / 5 — Poor',
+                2: '2 / 5 — Needs Improvement',
+                3: '3 / 5 — Average',
+                4: '4 / 5 — Very Good',
+                5: '5 / 5 — Excellent'
+              };
+              const paint = (val) => {
+                starsWrap.querySelectorAll('.review-star-btn').forEach((btn) => {
+                  const active = Number(btn.dataset.value) <= val;
+                  btn.style.color = active ? '#f59e0b' : '#cbd5e1';
+                });
+              };
+              starsWrap.addEventListener('mouseover', (e) => {
+                const btn = e.target.closest('.review-star-btn');
+                if (btn) paint(Number(btn.dataset.value));
+              });
+              starsWrap.addEventListener('mouseleave', () => paint(Number(input.value || 5)));
+              starsWrap.addEventListener('click', (e) => {
+                const btn = e.target.closest('.review-star-btn');
+                if (!btn) return;
+                const val = Number(btn.dataset.value);
+                input.value = String(val);
+                label.textContent = labels[val] || '';
+                paint(val);
+              });
+            })();
+          </script>
         @endauth
       </div>
     </section>
