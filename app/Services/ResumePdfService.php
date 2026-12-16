@@ -14,7 +14,7 @@ class ResumePdfService
     public function generate(Resume $resume, array $pageBreaks = []): string
     {
         $data = is_array($resume->data) ? $resume->data : [];
-        $breaks = !empty($pageBreaks)
+        $breaks = ! empty($pageBreaks)
             ? $pageBreaks
             : (is_array($data['pageBreaks'] ?? null) ? $data['pageBreaks'] : []);
 
@@ -46,6 +46,12 @@ class ResumePdfService
     {
         $browsershot = Browsershot::html($html)
             ->noSandbox()
+            ->userDataDir(sys_get_temp_dir().'/browsershot-chrome')
+            ->addChromiumArguments([
+                'disable-setuid-sandbox',
+                'disable-dev-shm-usage',
+                'disable-gpu',
+            ])
             ->format('A4')
             ->margins(0, 0, 0, 0)
             ->showBackground()
@@ -120,7 +126,7 @@ class ResumePdfService
     protected function inlineLocalPhoto(array $data): array
     {
         $photo = $data['personal']['photo'] ?? null;
-        if (!is_string($photo) || $photo === '' || str_starts_with($photo, 'data:image/')) {
+        if (! is_string($photo) || $photo === '' || str_starts_with($photo, 'data:image/')) {
             return $data;
         }
 
@@ -130,7 +136,7 @@ class ResumePdfService
         ];
 
         if (str_starts_with($relative, 'storage/')) {
-            $candidates[] = storage_path('app/public/' . substr($relative, strlen('storage/')));
+            $candidates[] = storage_path('app/public/'.substr($relative, strlen('storage/')));
         }
 
         foreach ($candidates as $filePath) {
@@ -144,7 +150,7 @@ class ResumePdfService
                 };
 
                 if ($mime) {
-                    $data['personal']['photo'] = 'data:' . $mime . ';base64,' . base64_encode((string) file_get_contents($filePath));
+                    $data['personal']['photo'] = 'data:'.$mime.';base64,'.base64_encode((string) file_get_contents($filePath));
                 }
                 break;
             }
@@ -175,4 +181,3 @@ class ResumePdfService
         return null;
     }
 }
-
