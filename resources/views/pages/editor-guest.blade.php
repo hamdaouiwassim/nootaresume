@@ -293,12 +293,17 @@
       <div id="atsSuggestionsList" style="display: flex; flex-direction: column; gap: 8px;"></div>
     </div>
   </dialog>
+
+  <!-- Checkout Paywall Modal -->
+  <x-checkout-modal currentTemplate="classic-minimal" />
 @endsection
 
 @push('scripts')
   <script>
     window.GUEST_EXPORT_PDF_URL = "{{ route('editor.export.pdf') }}";
     window.CSRF_TOKEN = "{{ csrf_token() }}";
+    window.IS_USER_PRO = false;
+    window.UNLOCKED_TEMPLATES = [];
   </script>
   <script src="{{ asset('js/editor.js') }}"></script>
   <script>

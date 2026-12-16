@@ -15,7 +15,7 @@ class PdfExportTest extends TestCase
 
     public function test_pdf_service_builds_self_contained_html_with_render_and_pagination(): void
     {
-        $service = new ResumePdfService();
+        $service = new ResumePdfService;
 
         $html = $service->buildHtml([
             'title' => 'Senior Engineer Resume',
@@ -96,28 +96,67 @@ class PdfExportTest extends TestCase
         ]);
     }
 
-    public function test_guest_pdf_export_endpoint_streams_pdf_binary(): void
+    public function test_guest_pdf_export_requires_authentication(): void
     {
+        $jsonResponse = $this->postJson(route('editor.export.pdf'), [
+            'title' => 'Guest Product Designer',
+            'template' => 'classic',
+            'data' => ['personal' => ['fullName' => 'Guest User']],
+        ]);
+        $jsonResponse->assertStatus(401);
+
+        $redirectResponse = $this->post(route('editor.export.pdf'), [
+            'title' => 'Guest Product Designer',
+            'template' => 'classic',
+        ]);
+        $redirectResponse->assertRedirect(route('login'));
+    }
+
+    public function test_authenticated_payload_export_enforces_entitlement_and_streams_pdf(): void
+    {
+        $user = User::factory()->create(['free_downloads_used' => 0]);
+
+        $proResponse = $this->actingAs($user)->postJson(route('editor.export.pdf'), [
+            'title' => 'Pro Resume',
+            'template' => 'executive',
+            'data' => ['personal' => ['fullName' => 'Auth User']],
+        ]);
+
+        $proResponse->assertStatus(403)->assertJson([
+            'error' => 'paywall_required',
+            'open_paywall' => true,
+            'template' => 'executive',
+        ]);
+
         $mockService = Mockery::mock(ResumePdfService::class);
         $mockService->shouldReceive('generateFromPayload')
             ->once()
-            ->andReturn("%PDF-1.4\n%Guest PDF");
+            ->andReturn("%PDF-1.4\n%Auth Payload PDF");
         $this->app->instance(ResumePdfService::class, $mockService);
 
-        $response = $this->post(route('editor.export.pdf'), [
+        $firstFree = $this->actingAs($user)->post(route('editor.export.pdf'), [
             'title' => 'Guest Product Designer',
             'template' => 'classic',
             'color' => '#3b82f6',
             'data' => ['personal' => ['fullName' => 'Guest User']],
         ], ['Accept' => 'application/pdf']);
 
-        $response->assertStatus(200);
-        $response->assertHeader('Content-Type', 'application/pdf');
+        $firstFree->assertStatus(200);
+        $firstFree->assertHeader('Content-Type', 'application/pdf');
         $this->assertStringContainsString(
             'attachment; filename="guest-product-designer-ATS.pdf"',
-            (string) $response->headers->get('Content-Disposition')
+            (string) $firstFree->headers->get('Content-Disposition')
         );
-        $this->assertStringStartsWith('%PDF-', $response->getContent());
+        $this->assertStringStartsWith('%PDF-', $firstFree->getContent());
+
+        $secondFree = $this->actingAs($user->fresh())->postJson(route('editor.export.pdf'), [
+            'title' => 'Free Resume 2',
+            'template' => 'classic',
+        ]);
+        $secondFree->assertStatus(403)->assertJson([
+            'error' => 'paywall_required',
+            'open_paywall' => true,
+        ]);
     }
 
     public function test_editor_views_expose_pdf_export_endpoints(): void
@@ -139,4 +178,3 @@ class PdfExportTest extends TestCase
         $guestEditor->assertSee('window.GUEST_EXPORT_PDF_URL', false);
     }
 }
-

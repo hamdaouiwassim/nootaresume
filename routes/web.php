@@ -131,7 +131,6 @@ Route::get('/register.html', function () {
 Route::get('/editor', [ResumeController::class, 'guestEditor'])->name('editor');
 Route::get('/editor/guest', [ResumeController::class, 'guestEditor'])->name('editor.guest');
 Route::post('/guest/save-draft', [ResumeController::class, 'saveGuestDraft'])->name('resumes.save-guest-draft');
-Route::post('/editor/export-pdf', [ResumeExportController::class, 'exportGuest'])->name('editor.export.pdf');
 Route::get('/cover-letter', [CoverLetterController::class, 'guest'])->name('cover-letters.guest');
 Route::post('/cover-letter/export-pdf', [CoverLetterController::class, 'exportGuestPdf'])->name('cover-letters.export-guest.pdf');
 Route::get('/resumes/create', [ResumeController::class, 'create'])->name('resumes.create');
@@ -143,6 +142,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [ResumeController::class, 'index'])->name('dashboard');
 
     // Editor & Resume Operations
+    Route::post('/editor/export-pdf', [ResumeExportController::class, 'exportGuest'])->name('editor.export.pdf');
     Route::post('/resumes/import', [ResumeController::class, 'import'])->name('resumes.import');
     Route::get('/resumes/{resume}/edit', [ResumeController::class, 'edit'])->name('resumes.edit');
     Route::put('/resumes/{resume}', [ResumeController::class, 'update'])->name('resumes.update');

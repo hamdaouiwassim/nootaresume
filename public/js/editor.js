@@ -743,6 +743,20 @@
         throw new Error('PDF export endpoint is not configured.');
       }
 
+      if (response.status === 401) {
+        try {
+          localStorage.setItem('nootaresume_guest_draft', JSON.stringify({
+            title: resume.title,
+            template: resume.template,
+            color: resume.color,
+            section_order: resume.section_order,
+            data: resume.data,
+          }));
+        } catch {}
+        window.location.href = '/login?redirect=' + encodeURIComponent(window.location.href);
+        return;
+      }
+
       if (response.status === 403) {
         let payload = {};
         try { payload = await response.json(); } catch {}

@@ -82,8 +82,33 @@ class ResumeExportController extends Controller
             'data' => 'nullable|array',
         ]);
 
+        $templateSlug = trim((string) ($validated['template'] ?? 'classic')) ?: 'classic';
+        $user = $request->user();
+
+        if (! $user) {
+            return response()->json([
+                'error' => 'unauthenticated',
+                'message' => 'Please sign in to export your resume.',
+            ], 401);
+        }
+
+        if (! $user->canDownloadTemplate($templateSlug)) {
+            return response()->json([
+                'error' => 'paywall_required',
+                'message' => 'Please unlock this template or activate your pass to export.',
+                'open_paywall' => true,
+                'template' => $templateSlug,
+            ], 403);
+        }
+
         $filename = (Str::slug($validated['title'] ?? 'resume') ?: 'resume').'-ATS.pdf';
         $pdfBinary = $pdfService->generateFromPayload($validated);
+
+        if (! $user->has_lifetime_access && ! $user->hasActiveSprint() && ! $user->hasActiveProPeriod() && ! $user->isAdmin()) {
+            if (in_array($templateSlug, ['classic-minimal', 'classic'], true) && (int) $user->free_downloads_used < 1) {
+                $user->increment('free_downloads_used');
+            }
+        }
 
         return response($pdfBinary, 200, [
             'Content-Type' => 'application/pdf',
