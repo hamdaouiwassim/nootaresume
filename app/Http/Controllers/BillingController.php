@@ -90,6 +90,12 @@ class BillingController extends Controller
         $plan = $validated['plan'] ?? $this->dodoService->resolvePlanByProductId($validated['product_id'] ?? null) ?? 'sprint';
         $templateSlug = $validated['template_slug'] ?? null;
 
+        if ($plan === 'single' && (empty($templateSlug) || in_array($templateSlug, ['classic', 'classic-minimal'], true))) {
+            return response()->json([
+                'error' => 'Please choose a premium template before purchasing a Single Template Pass.',
+            ], 422);
+        }
+
         if (! $this->dodoService->isConfigured()) {
             return response()->json([
                 'fallback_url' => route('checkout', array_filter([

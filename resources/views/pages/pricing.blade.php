@@ -605,8 +605,7 @@
             class="plan-cta plan-cta--outline"
             data-plan="single"
             data-product-id="{{ config('services.dodo.products.single') }}"
-            data-template="classic-minimal"
-            onclick="startPlanCheckout(this)"
+            onclick="openSingleTemplatePicker(this)"
           >
             Unlock 1 Template ($2.99)
           </button>
@@ -821,11 +820,118 @@
       </section>
     </div>
   </section>
+
+  <!-- Single Template Picker Modal -->
+  <dialog id="singleTemplatePickerModal" style="max-width: 780px; width: min(780px, calc(100vw - 24px)); border: none; border-radius: 16px; padding: 0; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.28); background: #ffffff; color: #0f172a; max-height: 88dvh; overflow: hidden;">
+    <div style="display: flex; flex-direction: column; max-height: 88dvh;">
+      <div style="padding: 20px 24px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
+        <div>
+          <h3 style="margin: 0; font-size: 19px; font-weight: 700; color: #0f172a;">Choose a template to unlock ($2.99)</h3>
+          <p style="margin: 4px 0 0; font-size: 13.5px; color: #64748b;">Pick any premium design for permanent access and unlimited PDF exports.</p>
+        </div>
+        <button type="button" id="closeSingleTemplateModal" aria-label="Close" style="background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 20px; line-height: 1; cursor: pointer; color: #475569; flex-shrink: 0;">&times;</button>
+      </div>
+      <div id="singleTemplateGrid" style="padding: 20px 24px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; background: #f8fafc;"></div>
+      <div style="padding: 14px 24px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #ffffff;">
+        <span id="selectedTemplateLabel" style="font-size: 13.5px; color: #475569;">Select a template above</span>
+        <div style="display: flex; gap: 8px; margin-left: auto;">
+          <button type="button" id="cancelSingleTemplateBtn" class="btn btn-secondary btn-sm">Cancel</button>
+          <button type="button" id="confirmSingleTemplateBtn" class="btn btn-primary btn-sm" disabled>Continue to Checkout ($2.99)</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 </main>
 @endsection
 
 @push('scripts')
+<script src="{{ asset('js/render.js?v=atelier') }}"></script>
 <script>
+  let pendingSingleProductId = '';
+  let selectedSingleTemplate = '';
+
+  function openSingleTemplatePicker(btn) {
+    pendingSingleProductId = (btn && btn.dataset && btn.dataset.productId) ? btn.dataset.productId : '';
+    const modal = document.getElementById('singleTemplatePickerModal');
+    const grid = document.getElementById('singleTemplateGrid');
+    const confirmBtn = document.getElementById('confirmSingleTemplateBtn');
+    const label = document.getElementById('selectedTemplateLabel');
+    if (!modal || !grid) return;
+
+    if (!grid.dataset.populated && window.CVRender && Array.isArray(window.CVRender.TEMPLATES)) {
+      const paidTemplates = window.CVRender.TEMPLATES.filter((t) => t.id !== 'classic' && t.id !== 'classic-minimal');
+      paidTemplates.forEach((tpl) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.dataset.templateId = tpl.id;
+        card.dataset.templateName = tpl.name;
+        card.style.cssText = 'text-align: left; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 10px; padding: 10px; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; display: flex; flex-direction: column; gap: 8px;';
+
+        const thumbWrap = document.createElement('div');
+        thumbWrap.className = 'thumb';
+        thumbWrap.style.cssText = 'width: 100%; border-radius: 6px; overflow: hidden; border: 1px solid #e2e8f0; pointer-events: none;';
+        if (typeof window.CVRender.mountThumb === 'function') {
+          window.CVRender.mountThumb(thumbWrap, tpl.id, tpl.color);
+        }
+
+        const title = document.createElement('div');
+        title.style.cssText = 'font-size: 13px; font-weight: 600; color: #0f172a;';
+        title.textContent = tpl.name;
+
+        card.appendChild(thumbWrap);
+        card.appendChild(title);
+
+        card.addEventListener('click', () => {
+          grid.querySelectorAll('button[data-template-id]').forEach((el) => {
+            el.style.borderColor = '#e2e8f0';
+            el.style.boxShadow = 'none';
+          });
+          card.style.borderColor = '#2563eb';
+          card.style.boxShadow = '0 0 0 3px rgba(37, 99, 235, 0.15)';
+          selectedSingleTemplate = tpl.id;
+          if (label) label.innerHTML = 'Selected: <strong>' + tpl.name + '</strong>';
+          if (confirmBtn) confirmBtn.disabled = false;
+        });
+
+        grid.appendChild(card);
+      });
+      grid.dataset.populated = '1';
+    }
+
+    selectedSingleTemplate = '';
+    if (confirmBtn) confirmBtn.disabled = true;
+    if (label) label.textContent = 'Select a template above';
+    grid.querySelectorAll('button[data-template-id]').forEach((el) => {
+      el.style.borderColor = '#e2e8f0';
+      el.style.boxShadow = 'none';
+    });
+
+    modal.showModal();
+  }
+
+  (function () {
+    const modal = document.getElementById('singleTemplatePickerModal');
+    const closeBtn = document.getElementById('closeSingleTemplateModal');
+    const cancelBtn = document.getElementById('cancelSingleTemplateBtn');
+    const confirmBtn = document.getElementById('confirmSingleTemplateBtn');
+
+    [closeBtn, cancelBtn].forEach((b) => {
+      if (b && modal) b.addEventListener('click', () => modal.close());
+    });
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.close();
+      });
+    }
+    if (confirmBtn && modal) {
+      confirmBtn.addEventListener('click', () => {
+        if (!selectedSingleTemplate) return;
+        modal.close();
+        startPlanCheckout('single', pendingSingleProductId, selectedSingleTemplate);
+      });
+    }
+  })();
+
   function startPlanCheckout(planOrEl, productId = '', templateSlug = '') {
     let planKey = planOrEl;
     if (planOrEl && typeof planOrEl === 'object' && planOrEl.dataset) {

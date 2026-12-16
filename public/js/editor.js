@@ -443,11 +443,15 @@
 
   /* ---------- Design ---------- */
 
-  function renderDesign() {
+  function isTemplateUnlocked(templateId) {
     const isPro = typeof window.IS_USER_PRO !== 'undefined' ? window.IS_USER_PRO : true;
+    const unlocked = Array.isArray(window.UNLOCKED_TEMPLATES) ? window.UNLOCKED_TEMPLATES : [];
+    return isPro || templateId === 'classic' || templateId === 'classic-minimal' || unlocked.includes(templateId);
+  }
 
+  function renderDesign() {
     el.picker.innerHTML = TEMPLATES.map((t) => {
-      const isLocked = !isPro && t.id !== 'classic';
+      const isLocked = !isTemplateUnlocked(t.id);
       return `
       <label class="template-option ${isLocked ? 'is-pro-locked' : ''}" style="position:relative;">
         <input type="radio" name="template" value="${t.id}" ${t.id === resume.template ? 'checked' : ''} ${isLocked ? 'data-locked="true"' : ''}>
@@ -585,9 +589,8 @@
   }
 
   el.picker.addEventListener('change', (event) => {
-    const isPro = typeof window.IS_USER_PRO !== 'undefined' ? window.IS_USER_PRO : true;
     const targetVal = event.target.value;
-    if (!isPro && targetVal !== 'classic') {
+    if (!isTemplateUnlocked(targetVal)) {
       const modal = document.getElementById('proUpgradeModal');
       const nameEl = document.getElementById('proModalTemplateName');
       const closeBtn = document.getElementById('closeProUpgradeModal');

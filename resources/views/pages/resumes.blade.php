@@ -30,6 +30,33 @@
       </div>
     </div>
 
+    @php
+      $currentUser = auth()->user();
+      $isUserPro = $currentUser && ($currentUser->isPro() || $currentUser->isAdmin());
+      $unlockedTemplates = $currentUser?->unlocked_template_slugs ?? [];
+    @endphp
+
+    @if(! $isUserPro)
+      <div style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px 18px; margin-bottom: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;">
+          <span style="font-size: 13px; font-weight: 600; color: #334155;">Your Templates:</span>
+          <a href="{{ route('resumes.create', ['template' => 'classic']) }}" data-hloader="Opening editor..." style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; border: 1px solid #e2e8f0; font-size: 12.5px; font-weight: 600; color: #1e293b; text-decoration: none;">
+            <span>Classic</span>
+            <span style="font-size: 11px; color: #64748b; font-weight: 500;">Free</span>
+          </a>
+          @foreach($unlockedTemplates as $slug)
+            @if(!in_array($slug, ['classic', 'classic-minimal'], true))
+              <a href="{{ route('resumes.create', ['template' => $slug]) }}" data-hloader="Opening editor..." style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #eef2ff; border: 1px solid #c7d2fe; font-size: 12.5px; font-weight: 600; color: #3730a3; text-decoration: none;">
+                <span>{{ ucwords(str_replace('-', ' ', $slug)) }}</span>
+                <span style="font-size: 11px; color: #4f46e5; font-weight: 600;">Unlocked</span>
+              </a>
+            @endif
+          @endforeach
+        </div>
+        <a href="{{ route('pricing') }}" style="font-size: 12.5px; font-weight: 600; color: #4f46e5; text-decoration: none;">Unlock all templates &rarr;</a>
+      </div>
+    @endif
+
     @if($resumes->isEmpty())
       <div class="empty-state" style="text-align: center; padding: 64px 20px; background: #ffffff; border: 1px dashed #d1d5db; border-radius: 12px; margin-top: 20px;">
         <div style="margin-bottom: 12px; color: #64748b; display: flex; justify-content: center;">
@@ -217,6 +244,7 @@
       const modalGrid = document.getElementById('modalTemplateGrid');
       const createUrl = "{{ route('resumes.create') }}";
       window.IS_USER_PRO = @json(auth()->user()?->isPro() || auth()->user()?->isAdmin() ? true : false);
+      window.UNLOCKED_TEMPLATES = @json(auth()->user()?->unlocked_template_slugs ?? []);
 
       function renderModalTemplates(filter = 'all') {
         if (!modalGrid || !window.CVRender || !window.CVRender.TEMPLATES) return;
@@ -226,15 +254,21 @@
           if (filter === 'two') return t.layout === 'two';
           if (filter === 'photo') return t.photo;
           return true;
+        }).sort((a, b) => {
+          const aFreeOrBought = window.IS_USER_PRO || a.id === 'classic' || window.UNLOCKED_TEMPLATES.includes(a.id);
+          const bFreeOrBought = window.IS_USER_PRO || b.id === 'classic' || window.UNLOCKED_TEMPLATES.includes(b.id);
+          if (aFreeOrBought !== bFreeOrBought) return aFreeOrBought ? -1 : 1;
+          return 0;
         });
 
         modalGrid.innerHTML = templates.map(t => {
-          const isLocked = !window.IS_USER_PRO && t.id !== 'classic';
+          const isBought = window.UNLOCKED_TEMPLATES.includes(t.id);
+          const isLocked = !window.IS_USER_PRO && t.id !== 'classic' && !isBought;
           return `
           <a href="${isLocked ? '{{ route('pricing') }}' : `${createUrl}?template=${encodeURIComponent(t.id)}`}" class="modal-template-card" data-template="${t.id}" ${isLocked ? 'target="_blank"' : 'data-hloader="Opening editor..."'} style="border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: all 0.2s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.04); position: relative;">
             <div style="height: 220px; background: #f8fafc; padding: 12px 14px 0; overflow: hidden; position: relative; border-bottom: 1px solid #f1f5f9;">
               <div class="modal-card-thumb" id="modal-thumb-${t.id}" style="width: 100%; border-radius: 4px 4px 0 0; box-shadow: 0 4px 10px rgba(0,0,0,0.08); background: #ffffff;"></div>
-              ${isLocked ? '<span style="position: absolute; top: 10px; right: 10px; background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; border: 1px solid #fde68a; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">PRO</span>' : ''}
+              ${isLocked ? '<span style="position: absolute; top: 10px; right: 10px; background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; border: 1px solid #fde68a; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">PRO</span>' : (isBought && !window.IS_USER_PRO ? '<span style="position: absolute; top: 10px; right: 10px; background: #eef2ff; color: #3730a3; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; border: 1px solid #c7d2fe; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">UNLOCKED</span>' : '')}
             </div>
             <div style="padding: 12px 14px; display: flex; justify-content: space-between; align-items: center;">
               <div>

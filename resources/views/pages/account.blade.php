@@ -139,10 +139,15 @@
                 Active access managed securely via Dodo Payments.
               @endif
             </p>
-            <div style="font-size: 12.5px; color: #475569; display: flex; gap: 16px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0;">
+            <div style="font-size: 12.5px; color: #475569; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0;">
               <span><strong>AI Credits:</strong> {{ $user->ai_credits ?? 3 }} remaining</span>
               @if(!empty($user->unlocked_template_slugs))
-                <span><strong>Unlocked:</strong> {{ implode(', ', $user->unlocked_template_slugs) }}</span>
+                <span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+                  <strong>Unlocked:</strong>
+                  @foreach($user->unlocked_template_slugs as $slug)
+                    <span style="display: inline-block; padding: 2px 8px; border-radius: 999px; background: #e0e7ff; color: #3730a3; font-size: 11.5px; font-weight: 600;">{{ ucwords(str_replace('-', ' ', $slug)) }}</span>
+                  @endforeach
+                </span>
               @endif
             </div>
           </div>
