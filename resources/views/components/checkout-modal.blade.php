@@ -1,30 +1,29 @@
 @props(['currentTemplate' => 'classic-minimal'])
 
-<div id="checkoutModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm p-4 overflow-y-auto flex items-center justify-center" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="paywallTitle">
-    <div class="relative w-full max-w-4xl rounded-2xl bg-white p-6 md:p-8 shadow-2xl border border-gray-100 my-auto text-left" style="background: #ffffff; color: #111827; border-radius: 16px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
+<div id="checkoutModal" onclick="if (event.target === this) closePaywallModal()" style="display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); padding: 16px; overflow-y: auto; align-items: center; justify-content: center;" role="dialog" aria-modal="true" aria-labelledby="paywallTitle">
+    <div style="position: relative; width: 100%; max-width: 820px; margin: auto; padding: 28px 22px; background: #ffffff; color: #111827; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); text-align: left;">
         
         <!-- Close Button -->
         <button 
             type="button" 
             onclick="closePaywallModal()" 
-            class="absolute right-4 top-4 text-gray-400 hover:text-gray-600 text-2xl font-bold leading-none cursor-pointer"
-            style="position: absolute; right: 16px; top: 16px; font-size: 28px; line-height: 1; border: none; background: none; color: #9ca3af; cursor: pointer;"
+            style="position: absolute; right: 14px; top: 14px; width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; border: none; background: #f1f5f9; color: #475569; cursor: pointer;"
             aria-label="Close"
         >
             &times;
         </button>
 
-        <div class="text-center mb-8" style="text-align: center; margin-bottom: 28px;">
-            <h2 id="paywallTitle" class="text-2xl md:text-3xl font-extrabold text-gray-900 tracking-tight" style="font-size: 26px; font-weight: 800; color: #0f172a; margin: 0 0 8px;">
+        <div style="text-align: center; margin-bottom: 24px; padding-right: 24px; padding-left: 24px;">
+            <h2 id="paywallTitle" style="font-size: 24px; font-weight: 800; color: #0f172a; margin: 0 0 8px; line-height: 1.25;">
                 Your Resume is Ready to Download
             </h2>
-            <p class="text-sm md:text-base text-gray-600 mt-2" style="font-size: 14px; color: #64748b; margin: 0;">
+            <p style="font-size: 14px; color: #64748b; margin: 0;">
                 No hidden subscriptions. Choose the pass that fits your career search.
             </p>
         </div>
 
         <!-- 2 Primary Offers (Sprint vs Annual) -->
-        <div class="grid md:grid-cols-2 gap-6 items-stretch" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: stretch;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; align-items: stretch;">
             
             <!-- 14-Day Career Sprint (Hero) -->
             <div class="relative flex flex-col justify-between rounded-xl border-2 border-indigo-600 bg-white p-6 shadow-lg shadow-indigo-100" style="position: relative; display: flex; flex-direction: column; justify-content: space-between; border-radius: 14px; border: 2px solid #4f46e5; background: #ffffff; padding: 24px; box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.15);">
@@ -145,6 +144,7 @@
         if (modal) {
             modal.classList.remove('hidden');
             modal.style.display = 'flex';
+            document.documentElement.style.overflow = 'hidden';
             if (templateSlug) {
                 // If caller provided template slug dynamically, pass it
                 window.__currentPaywallTemplate = templateSlug;
@@ -157,8 +157,18 @@
         if (modal) {
             modal.classList.add('hidden');
             modal.style.display = 'none';
+            document.documentElement.style.overflow = '';
         }
     }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            const modal = document.getElementById('checkoutModal');
+            if (modal && modal.style.display === 'flex') {
+                closePaywallModal();
+            }
+        }
+    });
 
     // Auto-open if session flash has open_paywall
     document.addEventListener("DOMContentLoaded", function () {
