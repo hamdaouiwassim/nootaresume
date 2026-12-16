@@ -276,7 +276,6 @@ class DodoBillingTest extends TestCase
     public function test_pricing_page_displays_all_four_hybrid_tiers_for_dodo(): void
     {
         config([
-            'services.dodo.products.single' => 'pdt_test_single',
             'services.dodo.products.sprint' => 'pdt_test_sprint',
             'services.dodo.products.annual' => 'pdt_test_annual',
         ]);
@@ -287,13 +286,11 @@ class DodoBillingTest extends TestCase
         $response->assertSee('Pricing Plans');
         $response->assertSee('Dodo Payments');
         $response->assertSee('Free Forever');
-        $response->assertSee('Single Template Pass');
-        $response->assertSee('$2.99');
+        $response->assertDontSee('Single Template Pass');
         $response->assertSee('14-Day Career Sprint');
         $response->assertSee('$6.99');
         $response->assertSee('Annual Career Pass');
         $response->assertSee('$29');
-        $response->assertSee('data-product-id="pdt_test_single"', false);
         $response->assertSee('data-product-id="pdt_test_sprint"', false);
         $response->assertSee('data-product-id="pdt_test_annual"', false);
         $response->assertSee('onclick="startPlanCheckout(this)"', false);

@@ -89,16 +89,17 @@
   /* Pricing Cards Grid */
   .pricing-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1060px;
     align-items: stretch;
-    margin-bottom: 52px;
+    margin: 0 auto 52px;
     text-align: left;
   }
-  @media (max-width: 1120px) {
+  @media (max-width: 960px) {
     .pricing-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      gap: 20px;
     }
   }
   @media (max-width: 640px) {
@@ -554,7 +555,7 @@
     <div class="container">
       <p class="eyebrow eyebrow--pill"><span class="pulse-dot"></span>Pricing Plans</p>
       <h1>Pay only <span class="text-gradient">when you're ready to apply</span></h1>
-      <p class="subtitle">Zero recurring subscriptions. Build and preview your resume for free, then pick the pass that matches your job search—from a single template download to a full year of access.</p>
+      <p class="subtitle">Zero recurring subscriptions. Build and preview your resume for free, then pick the pass that matches your job search—from a 14-day sprint to a full year of access.</p>
 
       <div class="no-sub-pill">
         <x-icon name="shield-check" size="16" />
@@ -589,38 +590,7 @@
           </ul>
         </article>
 
-        <!-- Tier 2: Single Template Pass -->
-        <article class="price-card">
-          <span class="plan-tag">Pay Once</span>
-          <h2>Single Template Pass</h2>
-          <p class="plan-desc">Unlock your favorite design permanently for one fast, clean export.</p>
-          <div class="price-row">
-            <span class="price-amount">$2.99</span>
-            <span class="price-period">one-time</span>
-          </div>
-          <div class="price-sub">Permanent unlock for 1 template</div>
-
-          <button
-            type="button"
-            class="plan-cta plan-cta--outline"
-            data-plan="single"
-            data-product-id="{{ config('services.dodo.products.single') }}"
-            onclick="openSingleTemplatePicker(this)"
-          >
-            Unlock 1 Template ($2.99)
-          </button>
-
-          <ul class="plan-features">
-            <li><span class="check-icon"><x-icon name="check" size="12" /></span><span>Lifetime access to <strong>1 chosen template</strong></span></li>
-            <li><span class="check-icon"><x-icon name="check" size="12" /></span><span><strong>Unlimited</strong> PDF downloads for that design</span></li>
-            <li><span class="check-icon"><x-icon name="check" size="12" /></span><span>Custom accent colors, margins &amp; typography</span></li>
-            <li><span class="check-icon"><x-icon name="check" size="12" /></span><span>100% upgrade credit toward Sprint or Annual Pass</span></li>
-            <li><span class="check-icon"><x-icon name="check" size="12" /></span><span>Unbranded high-res vector PDF</span></li>
-            <li class="feature-muted"><span class="cross-icon"><x-icon name="xmark" size="12" /></span><span>ATS Keyword Scanner &amp; 50 AI credits</span></li>
-          </ul>
-        </article>
-
-        <!-- Tier 3: 14-Day Career Sprint (Featured) -->
+        <!-- Tier 2: 14-Day Career Sprint (Featured) -->
         <article class="price-card price-card--featured">
           <span class="popular-badge">&starf; Most Popular</span>
           <span class="plan-tag">Job Search Mode</span>
@@ -710,30 +680,26 @@
               <tr>
                 <th>Feature</th>
                 <th>Free Forever</th>
-                <th>Single Template ($2.99)</th>
                 <th class="col-highlight">14-Day Sprint ($6.99)</th>
                 <th>Annual Pass ($29)</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="cat-row"><td colspan="5">Templates &amp; Downloads</td></tr>
+              <tr class="cat-row"><td colspan="4">Templates &amp; Downloads</td></tr>
               <tr>
                 <td>Unlocked templates</td>
                 <td>1 (<code>classic-minimal</code>)</td>
-                <td>1 chosen template</td>
                 <td class="col-highlight">All 35+ templates</td>
                 <td>All 35+ &amp; future</td>
               </tr>
               <tr>
                 <td>ATS-compliant vector PDF downloads</td>
                 <td>1 free download</td>
-                <td>Unlimited (for chosen)</td>
                 <td class="col-highlight">Unlimited (14 days)</td>
                 <td>Unlimited (1 year)</td>
               </tr>
               <tr>
                 <td>JSON backup &amp; plain-text export</td>
-                <td><span class="pill-yes" aria-label="Included"><x-icon name="check" size="15" /></span></td>
                 <td><span class="pill-yes" aria-label="Included"><x-icon name="check" size="15" /></span></td>
                 <td class="col-highlight"><span class="pill-yes" aria-label="Included"><x-icon name="check" size="15" /></span></td>
                 <td><span class="pill-yes" aria-label="Included"><x-icon name="check" size="15" /></span></td>
@@ -741,14 +707,12 @@
               <tr>
                 <td>Custom section labels &amp; accent colors</td>
                 <td><span class="pill-yes" aria-label="Included"><x-icon name="check" size="15" /></span></td>
-                <td><span class="pill-yes" aria-label="Included"><x-icon name="check" size="15" /></span></td>
                 <td class="col-highlight"><span class="pill-yes" aria-label="Included"><x-icon name="check" size="15" /></span></td>
                 <td><span class="pill-yes" aria-label="Included"><x-icon name="check" size="15" /></span></td>
               </tr>
-              <tr class="cat-row"><td colspan="5">AI &amp; ATS Optimization</td></tr>
+              <tr class="cat-row"><td colspan="4">AI &amp; ATS Optimization</td></tr>
               <tr>
                 <td>AI Bullet Enhancer credits</td>
-                <td>3 starter credits</td>
                 <td>3 starter credits</td>
                 <td class="col-highlight">+50 credits</td>
                 <td>+150 credits</td>
@@ -756,21 +720,18 @@
               <tr>
                 <td>ATS Match Scanner &amp; Keyword Reveal</td>
                 <td><span class="pill-no" aria-label="Not included"><x-icon name="xmark" size="15" /></span></td>
-                <td><span class="pill-no" aria-label="Not included"><x-icon name="xmark" size="15" /></span></td>
                 <td class="col-highlight"><span class="pill-yes" aria-label="Included"><x-icon name="check" size="15" /></span></td>
                 <td><span class="pill-yes" aria-label="Included"><x-icon name="check" size="15" /></span></td>
               </tr>
-              <tr class="cat-row"><td colspan="5">Billing &amp; Access</td></tr>
+              <tr class="cat-row"><td colspan="4">Billing &amp; Access</td></tr>
               <tr>
                 <td>Billing type</td>
                 <td>Free</td>
-                <td>One-time</td>
                 <td class="col-highlight">One-time (14 days)</td>
                 <td>One-time (1 year)</td>
               </tr>
               <tr>
                 <td>Auto-renewal</td>
-                <td>None</td>
                 <td>None</td>
                 <td class="col-highlight"><strong>Never</strong></td>
                 <td>None</td>
@@ -793,16 +754,12 @@
             <p>You can create an account, preview your resume in any of our 35+ templates, customize section labels, use 3 starter AI credits, export JSON backups, and download 1 clean ATS PDF using the <code>classic-minimal</code> template completely free.</p>
           </details>
           <details class="faq-item">
-            <summary>How does the $2.99 Single Template Pass work?</summary>
-            <p>Pick any premium template right from the template gallery or editor paywall and unlock it permanently for $2.99. You can edit and re-export PDFs with that template as many times as you want, forever—plus your $2.99 counts toward an upgrade if you later want all templates.</p>
-          </details>
-          <details class="faq-item">
             <summary>Are exported PDFs truly ATS-compatible?</summary>
             <p>Yes. Every PDF is generated server-side as a true vector document preserving selectable text layers, clean heading hierarchy, and standard UTF-8 reading order so systems like Greenhouse, Lever, Workday, and Taleo parse your resume accurately.</p>
           </details>
           <details class="faq-item">
             <summary>What if I'm not satisfied after upgrading?</summary>
-            <p>Every paid pass (Single Template, 14-Day Sprint, and Annual Pass) is covered by a 30-day money-back guarantee. Reach out to support with your Dodo Payments receipt ID and we'll issue a full refund.</p>
+            <p>Every paid pass (14-Day Sprint and Annual Pass) is covered by a 30-day money-back guarantee. Reach out to support with your Dodo Payments receipt ID and we'll issue a full refund.</p>
           </details>
         </div>
       </section>
@@ -820,118 +777,11 @@
       </section>
     </div>
   </section>
-
-  <!-- Single Template Picker Modal -->
-  <dialog id="singleTemplatePickerModal" style="max-width: 780px; width: min(780px, calc(100vw - 24px)); border: none; border-radius: 16px; padding: 0; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.28); background: #ffffff; color: #0f172a; max-height: 88dvh; overflow: hidden;">
-    <div style="display: flex; flex-direction: column; max-height: 88dvh;">
-      <div style="padding: 20px 24px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
-        <div>
-          <h3 style="margin: 0; font-size: 19px; font-weight: 700; color: #0f172a;">Choose a template to unlock ($2.99)</h3>
-          <p style="margin: 4px 0 0; font-size: 13.5px; color: #64748b;">Pick any premium design for permanent access and unlimited PDF exports.</p>
-        </div>
-        <button type="button" id="closeSingleTemplateModal" aria-label="Close" style="background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 20px; line-height: 1; cursor: pointer; color: #475569; flex-shrink: 0;">&times;</button>
-      </div>
-      <div id="singleTemplateGrid" style="padding: 20px 24px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; background: #f8fafc;"></div>
-      <div style="padding: 14px 24px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #ffffff;">
-        <span id="selectedTemplateLabel" style="font-size: 13.5px; color: #475569;">Select a template above</span>
-        <div style="display: flex; gap: 8px; margin-left: auto;">
-          <button type="button" id="cancelSingleTemplateBtn" class="btn btn-secondary btn-sm">Cancel</button>
-          <button type="button" id="confirmSingleTemplateBtn" class="btn btn-primary btn-sm" disabled>Continue to Checkout ($2.99)</button>
-        </div>
-      </div>
-    </div>
-  </dialog>
 </main>
 @endsection
 
 @push('scripts')
-<script src="{{ asset('js/render.js?v=atelier') }}"></script>
 <script>
-  let pendingSingleProductId = '';
-  let selectedSingleTemplate = '';
-
-  function openSingleTemplatePicker(btn) {
-    pendingSingleProductId = (btn && btn.dataset && btn.dataset.productId) ? btn.dataset.productId : '';
-    const modal = document.getElementById('singleTemplatePickerModal');
-    const grid = document.getElementById('singleTemplateGrid');
-    const confirmBtn = document.getElementById('confirmSingleTemplateBtn');
-    const label = document.getElementById('selectedTemplateLabel');
-    if (!modal || !grid) return;
-
-    if (!grid.dataset.populated && window.CVRender && Array.isArray(window.CVRender.TEMPLATES)) {
-      const paidTemplates = window.CVRender.TEMPLATES.filter((t) => t.id !== 'classic' && t.id !== 'classic-minimal');
-      paidTemplates.forEach((tpl) => {
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.dataset.templateId = tpl.id;
-        card.dataset.templateName = tpl.name;
-        card.style.cssText = 'text-align: left; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 10px; padding: 10px; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; display: flex; flex-direction: column; gap: 8px;';
-
-        const thumbWrap = document.createElement('div');
-        thumbWrap.className = 'thumb';
-        thumbWrap.style.cssText = 'width: 100%; border-radius: 6px; overflow: hidden; border: 1px solid #e2e8f0; pointer-events: none;';
-        if (typeof window.CVRender.mountThumb === 'function') {
-          window.CVRender.mountThumb(thumbWrap, tpl.id, tpl.color);
-        }
-
-        const title = document.createElement('div');
-        title.style.cssText = 'font-size: 13px; font-weight: 600; color: #0f172a;';
-        title.textContent = tpl.name;
-
-        card.appendChild(thumbWrap);
-        card.appendChild(title);
-
-        card.addEventListener('click', () => {
-          grid.querySelectorAll('button[data-template-id]').forEach((el) => {
-            el.style.borderColor = '#e2e8f0';
-            el.style.boxShadow = 'none';
-          });
-          card.style.borderColor = '#2563eb';
-          card.style.boxShadow = '0 0 0 3px rgba(37, 99, 235, 0.15)';
-          selectedSingleTemplate = tpl.id;
-          if (label) label.innerHTML = 'Selected: <strong>' + tpl.name + '</strong>';
-          if (confirmBtn) confirmBtn.disabled = false;
-        });
-
-        grid.appendChild(card);
-      });
-      grid.dataset.populated = '1';
-    }
-
-    selectedSingleTemplate = '';
-    if (confirmBtn) confirmBtn.disabled = true;
-    if (label) label.textContent = 'Select a template above';
-    grid.querySelectorAll('button[data-template-id]').forEach((el) => {
-      el.style.borderColor = '#e2e8f0';
-      el.style.boxShadow = 'none';
-    });
-
-    modal.showModal();
-  }
-
-  (function () {
-    const modal = document.getElementById('singleTemplatePickerModal');
-    const closeBtn = document.getElementById('closeSingleTemplateModal');
-    const cancelBtn = document.getElementById('cancelSingleTemplateBtn');
-    const confirmBtn = document.getElementById('confirmSingleTemplateBtn');
-
-    [closeBtn, cancelBtn].forEach((b) => {
-      if (b && modal) b.addEventListener('click', () => modal.close());
-    });
-    if (modal) {
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.close();
-      });
-    }
-    if (confirmBtn && modal) {
-      confirmBtn.addEventListener('click', () => {
-        if (!selectedSingleTemplate) return;
-        modal.close();
-        startPlanCheckout('single', pendingSingleProductId, selectedSingleTemplate);
-      });
-    }
-  })();
-
   function startPlanCheckout(planOrEl, productId = '', templateSlug = '') {
     let planKey = planOrEl;
     if (planOrEl && typeof planOrEl === 'object' && planOrEl.dataset) {
