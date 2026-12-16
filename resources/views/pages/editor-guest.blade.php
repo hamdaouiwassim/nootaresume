@@ -17,50 +17,53 @@
     </button>
 
     <div class="spacer"></div>
-    <a href="{{ route('register') }}" class="btn btn-secondary btn-sm" id="saveToAccountBtn" style="margin-right: 8px;">Save to account</a>
+    <div class="editor-topbar-actions">
+      <button type="button" class="btn btn-secondary btn-sm mobile-only" id="togglePreview">Preview</button>
+      <a href="{{ route('register') }}" class="btn btn-secondary btn-sm" id="saveToAccountBtn">Save to account</a>
 
-    <label class="btn btn-secondary btn-sm" id="importJsonBtn" title="Import resume data from JSON" style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px; margin-right: 8px;">
-      <x-icon name="upload" size="14" />
-      <span>Import</span>
-      <input type="file" id="importFileInput" accept=".json,application/json" hidden>
-    </label>
+      <label class="btn btn-secondary btn-sm" id="importJsonBtn" title="Import resume data from JSON" style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+        <x-icon name="upload" size="14" />
+        <span>Import</span>
+        <input type="file" id="importFileInput" accept=".json,application/json" hidden>
+      </label>
 
-    <div class="dropdown" id="exportDropdown" style="position: relative; display: inline-block;">
-      <button type="button" class="btn btn-primary btn-sm" id="exportMenuTrigger" style="display: inline-flex; align-items: center; gap: 6px;">
-        <x-icon name="download" size="14" />
-        <span>Export</span>
-        <x-icon name="nav-arrow-down" size="12" />
-      </button>
-      <div class="dropdown-menu" id="exportDropdownMenu" style="display: none; position: absolute; right: 0; top: calc(100% + 6px); background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.15), 0 8px 10px -6px rgba(0,0,0,0.1); min-width: 220px; z-index: 1000; padding: 6px;">
-        <button type="button" class="export-option" id="exportPdfBtn" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; background: none; border: none; font-size: 13.5px; color: #1f2937; text-align: left; border-radius: 6px; cursor: pointer;">
-          <x-icon name="page" size="16" style="color: #ef4444;" />
-          <div>
-            <div style="font-weight: 500;">Download PDF</div>
-            <div style="font-size: 11px; color: #6b7280;">ATS vector PDF, pixel-perfect</div>
-          </div>
+      <div class="dropdown" id="exportDropdown" style="position: relative; display: inline-block;">
+        <button type="button" class="btn btn-primary btn-sm" id="exportMenuTrigger" style="display: inline-flex; align-items: center; gap: 6px;">
+          <x-icon name="download" size="14" />
+          <span>Export</span>
+          <x-icon name="nav-arrow-down" size="12" />
         </button>
-        <button type="button" class="export-option" id="exportTxtBtn" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; background: none; border: none; font-size: 13.5px; color: #1f2937; text-align: left; border-radius: 6px; cursor: pointer;">
-          <x-icon name="text-box" size="16" style="color: #10b981;" />
-          <div>
-            <div style="font-weight: 500;">Export Plain Text (.txt)</div>
-            <div style="font-size: 11px; color: #6b7280;">ATS optimized format</div>
-          </div>
-        </button>
-        <button type="button" class="export-option" id="copyTxtBtn" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; background: none; border: none; font-size: 13.5px; color: #1f2937; text-align: left; border-radius: 6px; cursor: pointer;">
-          <x-icon name="copy" size="16" style="color: #8b5cf6;" />
-          <div>
-            <div style="font-weight: 500;">Copy ATS Text</div>
-            <div style="font-size: 11px; color: #6b7280;">Copy to clipboard</div>
-          </div>
-        </button>
-        <div style="border-top: 1px solid #f3f4f6; margin: 4px 0;"></div>
-        <button type="button" class="export-option" id="exportJsonBtn" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; background: none; border: none; font-size: 13.5px; color: #1f2937; text-align: left; border-radius: 6px; cursor: pointer;">
-          <x-icon name="code" size="16" style="color: #3b82f6;" />
-          <div>
-            <div style="font-weight: 500;">Export JSON Backup</div>
-            <div style="font-size: 11px; color: #6b7280;">Full resume data</div>
-          </div>
-        </button>
+        <div class="dropdown-menu" id="exportDropdownMenu" style="display: none; position: absolute; right: 0; top: calc(100% + 6px); background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.15), 0 8px 10px -6px rgba(0,0,0,0.1); min-width: 220px; z-index: 1000; padding: 6px;">
+          <button type="button" class="export-option" id="exportPdfBtn" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; background: none; border: none; font-size: 13.5px; color: #1f2937; text-align: left; border-radius: 6px; cursor: pointer;">
+            <x-icon name="page" size="16" style="color: #ef4444;" />
+            <div>
+              <div style="font-weight: 500;">Download PDF</div>
+              <div style="font-size: 11px; color: #6b7280;">ATS vector PDF, pixel-perfect</div>
+            </div>
+          </button>
+          <button type="button" class="export-option" id="exportTxtBtn" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; background: none; border: none; font-size: 13.5px; color: #1f2937; text-align: left; border-radius: 6px; cursor: pointer;">
+            <x-icon name="text-box" size="16" style="color: #10b981;" />
+            <div>
+              <div style="font-weight: 500;">Export Plain Text (.txt)</div>
+              <div style="font-size: 11px; color: #6b7280;">ATS optimized format</div>
+            </div>
+          </button>
+          <button type="button" class="export-option" id="copyTxtBtn" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; background: none; border: none; font-size: 13.5px; color: #1f2937; text-align: left; border-radius: 6px; cursor: pointer;">
+            <x-icon name="copy" size="16" style="color: #8b5cf6;" />
+            <div>
+              <div style="font-weight: 500;">Copy ATS Text</div>
+              <div style="font-size: 11px; color: #6b7280;">Copy to clipboard</div>
+            </div>
+          </button>
+          <div style="border-top: 1px solid #f3f4f6; margin: 4px 0;"></div>
+          <button type="button" class="export-option" id="exportJsonBtn" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; background: none; border: none; font-size: 13.5px; color: #1f2937; text-align: left; border-radius: 6px; cursor: pointer;">
+            <x-icon name="code" size="16" style="color: #3b82f6;" />
+            <div>
+              <div style="font-weight: 500;">Export JSON Backup</div>
+              <div style="font-size: 11px; color: #6b7280;">Full resume data</div>
+            </div>
+          </button>
+        </div>
       </div>
     </div>
   </header>

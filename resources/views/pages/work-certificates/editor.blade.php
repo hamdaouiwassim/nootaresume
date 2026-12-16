@@ -12,16 +12,18 @@
     <span class="save-status" id="docSaveStatus">{{ $certificate ? 'Saved' : 'Draft' }}</span>
 
     <div class="spacer"></div>
-    <button class="btn btn-secondary btn-sm mobile-only" id="toggleDocPreview">Preview</button>
+    <div class="editor-topbar-actions">
+      <button type="button" class="btn btn-secondary btn-sm mobile-only" id="toggleDocPreview">Preview</button>
 
-    @guest
-      <a href="{{ route('register') }}" class="btn btn-secondary btn-sm" style="margin-right: 8px;">Save to account</a>
-    @endguest
+      @guest
+        <a href="{{ route('register') }}" class="btn btn-secondary btn-sm">Save to account</a>
+      @endguest
 
-    <button type="button" class="btn btn-primary btn-sm" id="downloadDocPdfBtn" style="display: inline-flex; align-items: center; gap: 6px;">
-      <x-icon name="download" size="14" />
-      <span>Download PDF</span>
-    </button>
+      <button type="button" class="btn btn-primary btn-sm" id="downloadDocPdfBtn" style="display: inline-flex; align-items: center; gap: 6px;">
+        <x-icon name="download" size="14" />
+        <span>Download PDF</span>
+      </button>
+    </div>
   </header>
 
   <div class="editor">
@@ -420,8 +422,9 @@
 
       if (togglePreviewBtn) {
         togglePreviewBtn.addEventListener('click', () => {
-          document.body.classList.toggle('is-previewing');
-          setTimeout(fitPreview, 50);
+          const showing = document.body.classList.toggle('is-previewing');
+          togglePreviewBtn.textContent = showing ? 'Edit' : 'Preview';
+          requestAnimationFrame(fitPreview);
         });
       }
 
