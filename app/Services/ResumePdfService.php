@@ -44,13 +44,24 @@ class ResumePdfService
      */
     public function renderHtmlToPdf(string $html): string
     {
+        $chromeDataDir = storage_path('app/browsershot-chrome');
+        File::ensureDirectoryExists($chromeDataDir);
+        File::ensureDirectoryExists($chromeDataDir.'/.config');
+        File::ensureDirectoryExists($chromeDataDir.'/.cache');
+
         $browsershot = Browsershot::html($html)
             ->noSandbox()
-            ->userDataDir(sys_get_temp_dir().'/browsershot-chrome')
+            ->userDataDir($chromeDataDir)
+            ->setNodeEnv([
+                'HOME' => $chromeDataDir,
+                'XDG_CONFIG_HOME' => $chromeDataDir.'/.config',
+                'XDG_CACHE_HOME' => $chromeDataDir.'/.cache',
+            ])
             ->addChromiumArguments([
                 'disable-setuid-sandbox',
                 'disable-dev-shm-usage',
                 'disable-gpu',
+                'no-zygote',
             ])
             ->format('A4')
             ->margins(0, 0, 0, 0)
