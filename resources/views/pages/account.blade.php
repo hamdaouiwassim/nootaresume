@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Account Settings — NootaResume')
+@section('robots', 'noindex, nofollow')
 @section('page_name', 'account')
 
 @section('content')

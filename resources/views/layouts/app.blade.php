@@ -12,7 +12,21 @@
   <link rel="manifest" href="{{ asset('site.webmanifest') }}">
   <meta name="theme-color" content="#ffffff">
   <title>@yield('title', 'NootaResume — Free Professional Resume Builder')</title>
-  <meta name="description" content="@yield('meta_description', 'Build a professional resume in minutes. Pick from 33 polished templates, customise with live preview, and download as PDF.')">
+  <meta name="description" content="@yield('meta_description', 'Build an ATS-friendly resume in minutes. Pick from 35+ polished templates, customize with live preview, and download as vector PDF.')">
+  <meta name="robots" content="@yield('robots', 'index, follow')">
+  <link rel="canonical" href="@yield('canonical', url()->current())">
+
+  <!-- Open Graph & Twitter Card -->
+  <meta property="og:site_name" content="NootaResume">
+  <meta property="og:type" content="@yield('og_type', 'website')">
+  <meta property="og:title" content="@yield('og_title', View::yieldContent('title', 'NootaResume — Free Professional Resume Builder'))">
+  <meta property="og:description" content="@yield('og_description', View::yieldContent('meta_description', 'Build an ATS-friendly resume in minutes. Pick from 35+ polished templates, customize with live preview, and download as vector PDF.'))">
+  <meta property="og:url" content="@yield('canonical', url()->current())">
+  <meta property="og:image" content="@yield('og_image', asset('images/logos/apple-touch-icon.png'))">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="@yield('og_title', View::yieldContent('title', 'NootaResume — Free Professional Resume Builder'))">
+  <meta name="twitter:description" content="@yield('og_description', View::yieldContent('meta_description', 'Build an ATS-friendly resume in minutes. Pick from 35+ polished templates, customize with live preview, and download as vector PDF.'))">
+  <meta name="twitter:image" content="@yield('og_image', asset('images/logos/apple-touch-icon.png'))">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,14 +36,15 @@
   <link rel="stylesheet" href="{{ asset('css/resume.css?v=atelier') }}">
 
   <!-- Dodo Payments Checkout SDK CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/dodopayments-checkout@latest/dist/index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dodopayments-checkout@latest/dist/index.js" defer></script>
 
   @stack('styles')
+  @stack('head')
 </head>
 <body data-page="@yield('page_name', 'home')">
 
   <!-- NootaResume Brand Page Preloader -->
-  <div id="hPreloader" class="h-loader-overlay is-active" style="position: fixed; inset: 0; z-index: 99999; transition: opacity 0.35s ease, visibility 0.35s ease;">
+  <div id="hPreloader" class="h-loader-overlay" style="position: fixed; inset: 0; z-index: 99999; transition: opacity 0.35s ease, visibility 0.35s ease;">
     <div class="h-loader">
       <div class="h-loader-icon">
         <img src="{{ asset('images/logos/nootaresume-loader.svg') }}" alt="NootaResume" class="h-loader-img">

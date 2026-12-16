@@ -2,7 +2,39 @@
 
 @section('title', $post->title . ' — NootaResume')
 @section('meta_description', $post->excerpt)
+@section('og_type', 'article')
+@if($post->featured_image)
+  @section('og_image', Str::startsWith($post->featured_image, ['http://', 'https://']) ? $post->featured_image : asset($post->featured_image))
+@endif
 @section('page_name', 'post')
+
+@push('head')
+<script type="application/ld+json">
+{!! json_encode(array_filter([
+    '@context' => 'https://schema.org',
+    '@type' => 'BlogPosting',
+    'headline' => $post->title,
+    'description' => $post->excerpt,
+    'datePublished' => ($post->published_at ?? $post->created_at)?->toIso8601String(),
+    'dateModified' => $post->updated_at?->toIso8601String(),
+    'image' => $post->featured_image
+        ? (Str::startsWith($post->featured_image, ['http://', 'https://']) ? $post->featured_image : asset($post->featured_image))
+        : asset('images/logos/apple-touch-icon.png'),
+    'author' => [
+        '@type' => 'Organization',
+        'name' => 'NootaResume',
+    ],
+    'publisher' => [
+        '@type' => 'Organization',
+        'name' => 'NootaResume',
+        'logo' => [
+            '@type' => 'ImageObject',
+            'url' => asset('images/logos/apple-touch-icon.png'),
+        ],
+    ],
+]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+</script>
+@endpush
 
 @section('content')
   @php

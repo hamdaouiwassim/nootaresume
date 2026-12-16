@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Complete Your Order — NootaResume Pro')
+@section('robots', 'noindex, nofollow')
 @section('page_name', 'checkout')
 
 @push('styles')

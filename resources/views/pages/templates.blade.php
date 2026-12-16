@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Resume templates — NootaResume')
-@section('meta_description', 'Browse 33 professional resume templates. Preview each design in different colors and start your resume in one click.')
+@section('meta_description', 'Browse 35+ professional ATS-friendly resume templates. Preview each design in different accent colors and start your resume in one click.')
 @section('page_name', 'templates')
 
 @section('content')

@@ -1,7 +1,43 @@
 @extends('layouts.app')
 
 @section('title', 'Pricing Plans — NootaResume')
+@section('meta_description', 'Transparent, zero-subscription pricing. Start free, or choose a one-time 14-Day Career Sprint ($6.99) or Annual Career Pass ($29/year) with zero auto-renewals.')
 @section('page_name', 'pricing')
+
+@push('head')
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'FAQPage',
+    'mainEntity' => [
+        [
+            '@type' => 'Question',
+            'name' => 'Does the 14-Day Career Sprint auto-renew?',
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => 'Never. You pay $6.99 once for 14 full days of unlimited templates, unlimited PDF exports, the ATS Match Scanner, and +50 AI credits.',
+            ],
+        ],
+        [
+            '@type' => 'Question',
+            'name' => 'What do I get on the Free Forever tier?',
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => 'Preview your resume across 35+ templates, customize section labels, use 3 starter AI credits, export JSON backups, and download 1 clean ATS PDF on the classic-minimal template free.',
+            ],
+        ],
+        [
+            '@type' => 'Question',
+            'name' => 'Are exported PDFs truly ATS-compatible?',
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => 'Yes. Every PDF is generated server-side as a true vector document preserving selectable text layers and clean heading hierarchy.',
+            ],
+        ],
+    ],
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+</script>
+@endpush
 
 @section('content')
 <style>

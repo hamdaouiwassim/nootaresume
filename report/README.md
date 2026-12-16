@@ -25,6 +25,7 @@ NootaResume has a clean Laravel 13 architecture with solid escaping in its core 
 1. [01-security-vulnerabilities.md](./01-security-vulnerabilities.md) — Security findings, affected files/lines, impact, and remediations.
 2. [02-endpoints-and-logic.md](./02-endpoints-and-logic.md) — Complete route map (107 routes) and business-logic bugs.
 3. [03-frontend-and-ux.md](./03-frontend-and-ux.md) — Frontend XSS/DOM sink review, CSS/Tailwind split, and UX notes.
+4. [04-seo-audit.md](./04-seo-audit.md) — SEO best practices audit (crawlability, canonicals, OG/Twitter tags, structured data, and LCP).
 
 ---
 

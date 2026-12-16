@@ -11,6 +11,7 @@
   <link rel="apple-touch-icon" href="{{ asset('images/logos/apple-touch-icon.png') }}">
   <link rel="manifest" href="{{ asset('site.webmanifest') }}">
   <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex, nofollow">
   <title>@yield('title', 'Editor — NootaResume')</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Set New Password — NootaResume')
+@section('robots', 'noindex, nofollow')
 @section('page_name', 'reset-password')
 
 @section('content')

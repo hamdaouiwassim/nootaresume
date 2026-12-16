@@ -1,2 +1,10 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /account
+Disallow: /resumes
+Disallow: /cover-letters
+Disallow: /checkout
+Disallow: /billing
+Disallow: /api/
+
+Sitemap: https://nootaresume.com/sitemap.xml

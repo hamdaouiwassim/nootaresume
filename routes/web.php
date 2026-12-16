@@ -22,6 +22,7 @@ use App\Http\Controllers\PricingController;
 use App\Http\Controllers\ResumeController;
 use App\Http\Controllers\ResumeExportController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SocialAuthController;
 use App\Http\Controllers\SubscriberController;
 use App\Http\Controllers\TemplateController;
@@ -31,6 +32,7 @@ use Illuminate\Support\Facades\Route;
 
 // Public Pages
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('/templates', [TemplateController::class, 'index'])->name('templates.index');
 Route::get('/pricing', [PricingController::class, 'index'])->name('pricing');
 Route::get('/about', [AboutController::class, 'index'])->name('about');

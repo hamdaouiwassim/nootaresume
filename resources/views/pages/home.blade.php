@@ -1,7 +1,65 @@
 @extends('layouts.app')
 
 @section('title', 'NootaResume — Free Professional Resume Builder')
+@section('meta_description', 'Build an ATS-friendly resume in minutes with 35+ templates, live preview, cover letter builder, and vector PDF export. Zero hidden subscriptions.')
 @section('page_name', 'home')
+
+@push('head')
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@graph' => [
+        [
+            '@type' => 'Organization',
+            'name' => 'NootaResume',
+            'url' => route('home'),
+            'logo' => asset('images/logos/apple-touch-icon.png'),
+        ],
+        [
+            '@type' => 'SoftwareApplication',
+            'name' => 'NootaResume',
+            'applicationCategory' => 'BusinessApplication',
+            'operatingSystem' => 'Web',
+            'url' => route('home'),
+            'offers' => [
+                '@type' => 'Offer',
+                'price' => '0',
+                'priceCurrency' => 'USD',
+            ],
+        ],
+        [
+            '@type' => 'FAQPage',
+            'mainEntity' => [
+                [
+                    '@type' => 'Question',
+                    'name' => 'Is NootaResume free, and how do paid passes work?',
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text' => 'You can build, customize, and preview your resume across 35+ templates for free, download 1 free ATS PDF on the Classic template, and export JSON/plain-text anytime. Paid passes (14-Day Career Sprint at $6.99 or Annual Career Pass at $29/year) are one-time purchases with zero auto-renewals.',
+                    ],
+                ],
+                [
+                    '@type' => 'Question',
+                    'name' => 'How are PDFs generated, and are they ATS-compliant?',
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text' => 'Every PDF is rendered server-side as a true vector A4 document with selectable text layers and clean heading hierarchy for ATS parsers like Greenhouse, Lever, and Workday.',
+                    ],
+                ],
+                [
+                    '@type' => 'Question',
+                    'name' => 'Are there any recurring subscriptions or auto-renewals?',
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text' => 'No. Paid passes are one-time purchases with zero auto-renewals or surprise charges.',
+                    ],
+                ],
+            ],
+        ],
+    ],
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+</script>
+@endpush
 
 @section('content')
   <main>

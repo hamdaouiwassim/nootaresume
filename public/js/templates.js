@@ -72,8 +72,25 @@
 
   /* ---------- Large preview ---------- */
 
+  function createPreviewDialog() {
+    if (window.App && typeof window.App.createDialog === 'function') {
+      return window.App.createDialog('<div class="preview-dialog"></div>', 'dialog-xl dialog-preview');
+    }
+
+    const dialog = document.createElement('dialog');
+    dialog.className = 'dialog-xl dialog-preview';
+    dialog.innerHTML = '<div class="preview-dialog"></div>';
+    document.body.appendChild(dialog);
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => dialog.remove(), { once: true });
+    dialog.showModal();
+    return dialog;
+  }
+
   function openPreview(id) {
-    const dialog = window.App.createDialog('<div class="preview-dialog"></div>', 'dialog-xl dialog-preview');
+    const dialog = createPreviewDialog();
     const root = dialog.querySelector('.preview-dialog');
 
     function show(templateId) {
