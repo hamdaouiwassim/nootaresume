@@ -48,26 +48,67 @@ class AccountController extends Controller
     {
         $user = Auth::user();
 
-        $request->validate([
-            'current_password' => 'required|current_password',
+        $hasExistingPassword = !empty($user->password);
+
+        $rules = [
             'password' => ['required', 'confirmed', Password::min(6)],
-        ]);
+        ];
+
+        if ($hasExistingPassword) {
+            $rules['current_password'] = 'required|current_password';
+        }
+
+        $request->validate($rules);
 
         $user->update([
             'password' => Hash::make($request->password),
         ]);
 
-        return back()->with('success', 'Password updated successfully.');
+        $message = $hasExistingPassword 
+            ? 'Password updated successfully.' 
+            : 'Password created successfully. You can now also log in using your email and password.';
+
+        return back()->with('success', $message);
     }
 
     public function destroy(Request $request)
     {
         $user = Auth::user();
+
         Auth::logout();
-        $user->delete();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('home')->with('success', 'Your account has been deleted.');
+        if ($user) {
+            \Illuminate\Support\Facades\DB::transaction(function () use ($user) {
+                // Delete all user resumes and associated relational records & uploaded photos
+                foreach ($user->resumes()->withTrashed()->get() as $resume) {
+                    if ($resume->photo_path && !\Illuminate\Support\Str::startsWith($resume->photo_path, ['http://', 'https://'])) {
+                        $cleanPath = str_replace('/storage/', '', $resume->photo_path);
+                        \Illuminate\Support\Facades\Storage::disk('public')->delete($cleanPath);
+                    }
+
+                    $resume->basicInfo()->delete();
+                    $resume->experiences()->delete();
+                    $resume->education()->delete();
+                    $resume->skills()->delete();
+                    $resume->projects()->delete();
+                    $resume->certificates()->delete();
+                    $resume->languages()->delete();
+                    $resume->hobbies()->delete();
+
+                    $resume->forceDelete();
+                }
+
+                // Delete candidate profile and user review
+                $user->candidate()?->delete();
+                $user->review()?->delete();
+
+                // Finally delete the user
+                $user->delete();
+            });
+        }
+
+        return redirect()->route('home')->with('success', 'Your account and all associated resumes have been permanently deleted.');
     }
 }

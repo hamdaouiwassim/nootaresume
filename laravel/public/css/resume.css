@@ -4135,4 +4135,465 @@
   margin-left: 8px;
 }
 
+/* ==========================================================================
+   Template 34 — Milan (Bento Card Grid with Mint Tints & Soft Gray Blocks)
+   ========================================================================== */
+.cv--milan {
+  background: #ffffff;
+  color: #1f2937;
+  padding: 26px 26px 34px;
+}
+
+.cv--milan .cv-cols {
+  display: grid;
+  grid-template-columns: 236px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.cv--milan .cv-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cv--milan .cv-photo {
+  width: 100%;
+  height: 240px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.cv--milan .cv-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cv--milan .cv-card {
+  border-radius: 6px;
+  padding: 18px 20px;
+  margin: 0;
+}
+
+.cv--milan .cv-card--tint {
+  background: color-mix(in srgb, var(--cv-accent) 13%, #ffffff);
+}
+
+.cv--milan .cv-card--gray {
+  background: #e8e9ea;
+}
+
+.cv--milan .cv-h {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 13px;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  border: none;
+  padding: 0;
+}
+
+.cv--milan .cv-milan-profile {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.cv--milan .cv-milan-profile li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.cv--milan .cv-milan-profile .cv-icon {
+  width: 14px;
+  height: 14px;
+  color: #1f2937;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cv--milan .cv-milan-profile strong {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.25;
+}
+
+.cv--milan .cv-milan-profile span {
+  display: block;
+  font-size: 11.5px;
+  color: #374151;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.cv--milan .cv-milan-profile a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cv--milan .cv-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cv--milan .cv-header {
+  padding: 2px 4px 4px;
+  margin: 0;
+  border: none;
+  background: transparent;
+}
+
+.cv--milan .cv-name {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.cv--milan .cv-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--cv-accent);
+  margin: 4px 0 0;
+  line-height: 1.25;
+}
+
+.cv--milan .cv-milan-summary {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #374151;
+  line-height: 1.5;
+}
+
+.cv--milan .cv-entry {
+  margin: 0;
+}
+
+.cv--milan .cv-entry + .cv-entry {
+  margin-top: 16px;
+}
+
+.cv--milan .cv-entry-date {
+  font-size: 11.5px;
+  color: #4b5563;
+  margin: 0 0 2px;
+  line-height: 1.3;
+}
+
+.cv--milan .cv-entry-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.cv--milan .cv-entry-sub {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+
+.cv--milan .cv-body p {
+  font-size: 12px;
+  color: #374151;
+  line-height: 1.5;
+  margin: 0 0 6px;
+}
+
+.cv--milan .cv-bullets {
+  margin: 4px 0 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: #2d3748;
+  line-height: 1.48;
+}
+
+.cv--milan .cv-bullets li::marker {
+  color: #111827;
+}
+
+/* ==========================================================================
+   Template 35 — Atelier (Editorial Ivory, Sunburst Frame & Diamond Divider)
+   ========================================================================== */
+.cv--atelier {
+  --cv-display: 'Cinzel', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  background: #fbfaf5;
+  color: #24302b;
+  padding: 38px 36px 42px;
+}
+
+.cv--atelier .cv-cols {
+  display: grid;
+  grid-template-columns: 235px 18px 1fr;
+  gap: 0 20px;
+  align-items: stretch;
+}
+
+.cv--atelier .cv-aside {
+  display: flex;
+  flex-direction: column;
+}
+
+.cv--atelier .cv-photo-wrap {
+  position: relative;
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.cv--atelier .cv-photo-box {
+  border: 1px solid #374151;
+  background: #ffffff;
+  padding: 12px;
+}
+
+.cv--atelier .cv-photo {
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+}
+
+.cv--atelier .cv-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cv--atelier .cv-sunburst {
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  width: 44px;
+  height: 44px;
+  z-index: 3;
+}
+
+.cv--atelier .cv-atelier-contacts {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: grid;
+  gap: 11px;
+}
+
+.cv--atelier .cv-atelier-contacts li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  color: #24302b;
+  word-break: break-word;
+}
+
+.cv--atelier .cv-atelier-contacts .cv-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--cv-accent);
+  flex-shrink: 0;
+}
+
+.cv--atelier .cv-atelier-contacts a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cv--atelier .cv-rule {
+  border: none;
+  border-top: 1px solid #374151;
+  margin: 18px 0;
+  width: 100%;
+}
+
+.cv--atelier .cv-h {
+  font-family: var(--cv-display);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--cv-accent);
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  border: none;
+  padding: 0;
+}
+
+.cv--atelier .cv-aside .cv-body p {
+  font-size: 12px;
+  color: #374151;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.cv--atelier .cv-aside .cv-bullets {
+  margin: 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  color: #24302b;
+  line-height: 1.45;
+}
+
+.cv--atelier .cv-atelier-langs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.cv--atelier .cv-atelier-langs li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.cv--atelier .cv-atelier-langs strong {
+  color: #111827;
+  font-weight: 700;
+}
+
+.cv--atelier .cv-atelier-langs span {
+  color: #4b5563;
+}
+
+.cv--atelier .cv-divider {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.cv--atelier .cv-divider-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: #374151;
+  transform: translateX(-50%);
+}
+
+.cv--atelier .cv-diamond {
+  position: relative;
+  z-index: 2;
+  width: 15px;
+  height: 15px;
+  color: var(--cv-accent);
+  background: #fbfaf5;
+  padding: 1px 0;
+}
+
+.cv--atelier .cv-header {
+  border-top: 1px solid #374151;
+  border-bottom: 1px solid #374151;
+  padding: 24px 0;
+  margin: 0 0 22px;
+  background: transparent;
+}
+
+.cv--atelier .cv-name {
+  font-family: var(--cv-display);
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  color: var(--cv-accent);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.cv--atelier .cv-title {
+  font-family: var(--cv-display);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #374151;
+  text-transform: uppercase;
+  margin: 8px 0 0;
+}
+
+.cv--atelier .cv-main .cv-entry + .cv-entry {
+  margin-top: 18px;
+}
+
+.cv--atelier .cv-main .cv-entry-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 3px;
+  line-height: 1.3;
+}
+
+.cv--atelier .cv-main .cv-dot {
+  color: var(--cv-accent);
+  margin-right: 3px;
+}
+
+.cv--atelier .cv-main .cv-entry-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 5px;
+}
+
+.cv--atelier .cv-main .cv-entry--bullet .cv-entry-row,
+.cv--atelier .cv-main .cv-entry--bullet p {
+  padding-left: 11px;
+}
+
+.cv--atelier .cv-main .cv-entry-place {
+  font-size: 12px;
+  color: #374151;
+  font-weight: 500;
+}
+
+.cv--atelier .cv-main .cv-entry-date {
+  font-size: 12px;
+  color: #374151;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cv--atelier .cv-main .cv-entry p {
+  font-size: 11.8px;
+  font-style: italic;
+  color: #4b5563;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.cv--atelier .cv-main .cv-entry .cv-bullets {
+  font-size: 11.8px;
+  font-style: italic;
+  color: #4b5563;
+  line-height: 1.5;
+  margin: 4px 0 0;
+  padding-left: 24px;
+  display: grid;
+  gap: 3px;
+}
+
+
+
 

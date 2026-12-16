@@ -1,18 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">
-  <!-- Editor Tab Icon: Educations (Light Mode) -->
-  <path d="M 14,8 L 38,8 L 48,18 L 48,56 A 4,4 0 0,1 44,60 L 14,60 A 4,4 0 0,1 10,56 L 10,12 A 4,4 0 0,1 14,8 Z" 
-        fill="#18181B" />
-  <polygon points="38,8 48,18 38,18" fill="#475569" />
-  <line x1="38" y1="8" x2="48" y2="18" stroke="#64748B" stroke-width="1" />
-
-  <rect x="17" y="22" width="14" height="2.5" rx="1.2" fill="#F8FAFC" opacity="0.8" />
-
-  <!-- Graduation Mortarboard / Academic Cap -->
-  <!-- Diamond Cap -->
-  <polygon points="29,28 42,34 29,40 16,34" fill="#475569" stroke="#F8FAFC" stroke-width="1.5" />
-  <!-- Cap Skull Base -->
-  <path d="M 21,37 L 21,44 C 21,47 37,47 37,44 L 37,37" fill="#475569" stroke="#F8FAFC" stroke-width="1.5" />
-  <!-- Tassel -->
-  <line x1="40" y1="34" x2="40" y2="44" stroke="#F8FAFC" stroke-width="1.8" />
-  <circle cx="40" cy="45" r="1.5" fill="#F8FAFC" />
+<svg width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.57331 8.46334L11.2317 4.13416C11.4006 4.04971 11.5994 4.04971 11.7683 4.13416L20.4267 8.46334C20.8689 8.68446 20.8689 9.31554 20.4267 9.53666L11.7683 13.8658C11.5994 13.9503 11.4006 13.9503 11.2317 13.8658L2.57331 9.53666C2.13108 9.31554 2.13108 8.68446 2.57331 8.46334Z" stroke="#18181B" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22.5 13L22.5 9.5L20.5 8.5" stroke="#18181B" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.5 10.5V15.9121C4.5 16.6843 4.94459 17.3876 5.6422 17.7188L10.6422 20.0928C11.185 20.3505 11.815 20.3505 12.3578 20.0928L17.3578 17.7188C18.0554 17.3876 18.5 16.6843 18.5 15.9121V10.5" stroke="#18181B" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

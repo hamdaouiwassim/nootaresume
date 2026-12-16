@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'User Management — Admin HResume')
+@section('title', 'User Management — Admin NootaResume')
 
 @section('content')
   <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px;">

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Log in — HResume')
+@section('title', 'Log in — NootaResume')
 @section('page_name', 'login')
 
 @section('content')
@@ -40,6 +40,7 @@
             <input type="checkbox" name="remember" value="1" checked style="accent-color: #18181b;">
             Remember me
           </label>
+          <a href="{{ route('password.request') }}" style="color: #2563eb; text-decoration: none; font-weight: 500;">Forgot password?</a>
         </div>
 
         <button type="submit" class="btn btn-primary btn-block btn-lg">Log in</button>

@@ -14,7 +14,14 @@ class SocialAuthController extends Controller
      */
     public function redirectToGoogle()
     {
-        return Socialite::driver('google')->redirect();
+        try {
+            if (empty(config('services.google.client_id')) || empty(config('services.google.client_secret'))) {
+                return redirect()->route('login')->with('error', 'Google sign-in is not configured yet. Please log in with your email and password.');
+            }
+            return Socialite::driver('google')->redirect();
+        } catch (\Throwable $e) {
+            return redirect()->route('login')->with('error', 'Unable to initiate Google sign-in: ' . $e->getMessage());
+        }
     }
 
     /**
@@ -56,6 +63,23 @@ class SocialAuthController extends Controller
 
         Auth::login($user, true);
 
+        // Convert guest resume draft if available
+        if ($draft = session()->pull('guest_resume')) {
+            if (is_array($draft) && !empty($draft['data'])) {
+                $resume = \App\Models\Resume::create([
+                    'user_id' => $user->id,
+                    'title' => $draft['title'] ?? 'My First Resume',
+                    'name' => $draft['title'] ?? 'My First Resume',
+                    'template' => $draft['template'] ?? 'classic',
+                    'color' => $draft['color'] ?? '#3b82f6',
+                    'section_order' => $draft['section_order'] ?? null,
+                    'data' => $draft['data'] ?? [],
+                ]);
+                app(\App\Services\ResumeSyncService::class)->syncToRelational($resume);
+                return redirect()->route('resumes.edit', $resume)->with('success', 'Your resume draft was saved to your account!');
+            }
+        }
+
         $target = $user->isAdmin() ? route('admin.dashboard') : route('resumes.index');
         return redirect()->intended($target);
     }
@@ -65,7 +89,14 @@ class SocialAuthController extends Controller
      */
     public function redirectToLinkedin()
     {
-        return Socialite::driver('linkedin-openid')->redirect();
+        try {
+            if (empty(config('services.linkedin-openid.client_id')) || empty(config('services.linkedin-openid.client_secret'))) {
+                return redirect()->route('login')->with('error', 'LinkedIn sign-in is not configured yet. Please log in with your email and password.');
+            }
+            return Socialite::driver('linkedin-openid')->redirect();
+        } catch (\Throwable $e) {
+            return redirect()->route('login')->with('error', 'Unable to initiate LinkedIn sign-in: ' . $e->getMessage());
+        }
     }
 
     /**
@@ -106,6 +137,23 @@ class SocialAuthController extends Controller
         }
 
         Auth::login($user, true);
+
+        // Convert guest resume draft if available
+        if ($draft = session()->pull('guest_resume')) {
+            if (is_array($draft) && !empty($draft['data'])) {
+                $resume = \App\Models\Resume::create([
+                    'user_id' => $user->id,
+                    'title' => $draft['title'] ?? 'My First Resume',
+                    'name' => $draft['title'] ?? 'My First Resume',
+                    'template' => $draft['template'] ?? 'classic',
+                    'color' => $draft['color'] ?? '#3b82f6',
+                    'section_order' => $draft['section_order'] ?? null,
+                    'data' => $draft['data'] ?? [],
+                ]);
+                app(\App\Services\ResumeSyncService::class)->syncToRelational($resume);
+                return redirect()->route('resumes.edit', $resume)->with('success', 'Your resume draft was saved to your account!');
+            }
+        }
 
         $target = $user->isAdmin() ? route('admin.dashboard') : route('resumes.index');
         return redirect()->intended($target);

@@ -1,19 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">
-  <!-- Editor Tab Icon: Experiences & Career History (Light Mode) -->
-  <path d="M 14,8 L 38,8 L 48,18 L 48,56 A 4,4 0 0,1 44,60 L 14,60 A 4,4 0 0,1 10,56 L 10,12 A 4,4 0 0,1 14,8 Z" 
-        fill="#18181B" />
-  <polygon points="38,8 48,18 38,18" fill="#475569" />
-  <line x1="38" y1="8" x2="48" y2="18" stroke="#64748B" stroke-width="1" />
-
-  <rect x="17" y="22" width="14" height="2.5" rx="1.2" fill="#F8FAFC" opacity="0.8" />
-
-  <!-- Professional Work Briefcase -->
-  <!-- Handle -->
-  <path d="M 25,31 L 25,28 A 2,2 0 0,1 27,26 L 31,26 A 2,2 0 0,1 33,28 L 33,31" 
-        stroke="#F8FAFC" stroke-width="1.8" fill="none" />
-  <!-- Briefcase Body -->
-  <rect x="16" y="31" width="26" height="20" rx="3" fill="#475569" stroke="#F8FAFC" stroke-width="1.5" />
-  <!-- Center Clasp & Straps -->
-  <line x1="16" y1="38" x2="42" y2="38" stroke="#F8FAFC" stroke-width="1.5" />
-  <rect x="27" y="36" width="4" height="4" rx="1" fill="#F8FAFC" />
+<svg width="24" height="24" stroke-width="1.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 7H4C2.89543 7 2 7.89543 2 9V19C2 20.1046 2.89543 21 4 21H20C21.1046 21 22 20.1046 22 19V9C22 7.89543 21.1046 7 20 7H16M8 7V3.6C8 3.26863 8.26863 3 8.6 3H15.4C15.7314 3 16 3.26863 16 3.6V7M8 7H16" stroke="#18181B" stroke-width="1.5"/>
 </svg>

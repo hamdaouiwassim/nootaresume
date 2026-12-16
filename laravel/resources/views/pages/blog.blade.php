@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Blog — HResume')
+@section('title', 'Blog — NootaResume')
 @section('meta_description', 'Practical advice on writing resumes, career guidance, and finding your next job.')
 @section('page_name', 'blog')
 

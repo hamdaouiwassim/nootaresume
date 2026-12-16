@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $post->title . ' — HResume')
+@section('title', $post->title . ' — NootaResume')
 @section('meta_description', $post->excerpt)
 @section('page_name', 'post')
 

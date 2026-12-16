@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Inquiry from ' . $contact->name . ' — Admin HResume')
+@section('title', 'Inquiry from ' . $contact->name . ' — Admin NootaResume')
 
 @section('content')
   <div style="margin-bottom: 24px;">
@@ -24,8 +24,8 @@
       </div>
 
       <div style="padding: 16px 24px; border-top: 1px solid #e2e8f0; background: #fafafa; display: flex; justify-content: space-between; align-items: center;">
-        <a href="mailto:{{ $contact->email }}?subject={{ urlencode('Re: ' . ($contact->subject ?? 'Your inquiry on HResume')) }}" class="btn btn-primary" style="background: #2563eb; color: #fff; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px;">
-          <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+        <a href="mailto:{{ $contact->email }}?subject={{ urlencode('Re: ' . ($contact->subject ?? 'Your inquiry on NootaResume')) }}" class="btn btn-primary" style="background: #2563eb; color: #fff; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px;">
+          <x-icon name="mail" size="16" />
           Reply via Email
         </a>
 

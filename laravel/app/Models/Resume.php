@@ -83,4 +83,9 @@ class Resume extends Model
     {
         return $this->hasMany(Hobby::class);
     }
+
+    public function getTemplateSlugAttribute(): string
+    {
+        return $this->template ?: 'classic-minimal';
+    }
 }

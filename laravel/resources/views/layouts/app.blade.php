@@ -4,77 +4,127 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <link rel="icon" type="image/svg+xml" href="{{ asset('images/logos/hresume-folded-h-light.svg') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ asset('images/logos/favicon.svg') }}">
   <link rel="icon" href="{{ asset('images/logos/favicon.ico') }}" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/logos/favicon-32x32.png') }}">
   <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('images/logos/favicon-16x16.png') }}">
   <link rel="apple-touch-icon" href="{{ asset('images/logos/apple-touch-icon.png') }}">
   <link rel="manifest" href="{{ asset('site.webmanifest') }}">
   <meta name="theme-color" content="#ffffff">
-  <title>@yield('title', 'HResume — Free Professional Resume Builder')</title>
+  <title>@yield('title', 'NootaResume — Free Professional Resume Builder')</title>
   <meta name="description" content="@yield('meta_description', 'Build a professional resume in minutes. Pick from 33 polished templates, customise with live preview, and download as PDF.')">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/resume.css?v=canadian') }}">
+  <link rel="stylesheet" href="{{ asset('css/resume.css?v=atelier') }}">
+
+  <!-- Dodo Payments Checkout SDK CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/dodopayments-checkout@latest/dist/index.js"></script>
 
   @stack('styles')
 </head>
 <body data-page="@yield('page_name', 'home')">
 
-  @if(auth()->check() && request()->routeIs(['resumes.index', 'dashboard', 'account.index']))
+  <!-- NootaResume Brand Page Preloader -->
+  <div id="hPreloader" class="h-loader-overlay is-active" style="position: fixed; inset: 0; z-index: 99999; transition: opacity 0.35s ease, visibility 0.35s ease;">
+    <div class="h-loader">
+      <div class="h-loader-icon">
+        <img src="{{ asset('images/logos/nootaresume-loader.svg') }}" alt="NootaResume" class="h-loader-img">
+      </div>
+      <div class="h-loader-text" style="font-size: 13.5px; font-weight: 600; color: #475569; letter-spacing: -0.01em;">Loading NootaResume...</div>
+    </div>
+  </div>
+
+  @if(auth()->check() && request()->routeIs(['resumes.index', 'dashboard', 'account.index', 'cover-letters.index', 'work-certificates.index']))
     <!-- App Header for authenticated dashboard/account pages -->
-    <header class="app-header">
+    <header class="app-header" id="appHeader">
       <div class="container app-header-inner">
         <a href="{{ route('home') }}" class="logo">
-          <img src="{{ asset('images/logos/hresume-logo-light.svg') }}" alt="HResume">
+          <img src="{{ asset('images/logos/nootaresume-logo-light.svg') }}" alt="NootaResume">
         </a>
-        <nav class="app-nav">
+        <nav class="app-nav" aria-label="Dashboard navigation">
           <a href="{{ route('resumes.index') }}" class="{{ request()->routeIs('resumes.index') ? 'is-active' : '' }}">Resumes</a>
+          <a href="{{ route('cover-letters.index') }}" class="{{ request()->routeIs('cover-letters.*') ? 'is-active' : '' }}">Cover Letters</a>
+          <a href="{{ route('work-certificates.index') }}" class="{{ request()->routeIs('work-certificates.*') ? 'is-active' : '' }}">Work Certificates</a>
           <a href="{{ route('templates.index') }}" class="{{ request()->routeIs('templates.index') ? 'is-active' : '' }}">Templates</a>
           <a href="{{ route('blog.index') }}" class="{{ request()->routeIs('blog.*') ? 'is-active' : '' }}">Blog</a>
         </nav>
-        <div class="user-menu" id="userMenu">
-          <button type="button" class="user-menu-button {{ request()->routeIs('account.*') ? 'is-active' : '' }}" id="userMenuButton" aria-haspopup="menu" aria-expanded="false">
-            <span class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 2)) }}</span>
-            <span class="user-menu-name">{{ auth()->user()->name }}</span>
-          </button>
-          <div class="user-menu-list" id="userMenuList" role="menu" hidden>
-            <div class="user-menu-head">
-              <strong>{{ auth()->user()->name }}</strong>
-              <span>{{ auth()->user()->email }}</span>
+        <div class="app-header-actions">
+          <div class="user-menu" id="userMenu">
+            <button type="button" class="user-menu-button {{ request()->routeIs('account.*') ? 'is-active' : '' }}" id="userMenuButton" aria-haspopup="menu" aria-expanded="false">
+              <span class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 2)) }}</span>
+              <span class="user-menu-name">{{ auth()->user()->name }}</span>
+            </button>
+            <div class="user-menu-list" id="userMenuList" role="menu" hidden>
+              <div class="user-menu-head">
+                <strong>{{ auth()->user()->name }}</strong>
+                <span>{{ auth()->user()->email }}</span>
+              </div>
+              @if(auth()->user()->isAdmin())
+                <a href="{{ route('admin.dashboard') }}" role="menuitem" style="display: flex; align-items: center; gap: 8px;">
+                  <x-icon name="shield-check" size="16" />
+                  <span>Admin</span>
+                </a>
+              @endif
+              <a href="{{ route('account.index') }}" role="menuitem" class="{{ request()->routeIs('account.*') ? 'is-active' : '' }}" style="display: flex; align-items: center; gap: 8px;">
+                <img src="{{ asset('images/icons/icon-account.svg') }}" alt="" width="16" height="16" aria-hidden="true">
+                <span>Account</span>
+              </a>
+              <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
+                @csrf
+                <button type="submit" role="menuitem" data-action="logout" style="width: 100%; text-align: left; background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                  <img src="{{ asset('images/icons/icon-logout.svg') }}" alt="" width="16" height="16" aria-hidden="true">
+                  <span>Log out</span>
+                </button>
+              </form>
             </div>
-            <a href="{{ route('account.index') }}" role="menuitem" class="{{ request()->routeIs('account.*') ? 'is-active' : '' }}" style="display: flex; align-items: center; gap: 8px;">
-              <img src="{{ asset('images/icons/icon-account.svg') }}" alt="" width="16" height="16" aria-hidden="true">
-              <span>Account</span>
-            </a>
+          </div>
+          <button type="button" class="nav-toggle app-nav-toggle" id="appNavToggle" aria-expanded="false" aria-controls="appMobileMenu" aria-label="Open navigation menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="app-mobile-menu" id="appMobileMenu" aria-hidden="true">
+        <div class="container">
+          <nav class="app-mobile-nav" aria-label="Mobile dashboard navigation">
+            <a href="{{ route('resumes.index') }}" class="{{ request()->routeIs('resumes.index') ? 'is-active' : '' }}">Resumes</a>
+            <a href="{{ route('cover-letters.index') }}" class="{{ request()->routeIs('cover-letters.*') ? 'is-active' : '' }}">Cover Letters</a>
+            <a href="{{ route('work-certificates.index') }}" class="{{ request()->routeIs('work-certificates.*') ? 'is-active' : '' }}">Work Certificates</a>
+            <a href="{{ route('templates.index') }}" class="{{ request()->routeIs('templates.index') ? 'is-active' : '' }}">Templates</a>
+            <a href="{{ route('blog.index') }}" class="{{ request()->routeIs('blog.*') ? 'is-active' : '' }}">Blog</a>
+            <a href="{{ route('account.index') }}" class="{{ request()->routeIs('account.*') ? 'is-active' : '' }}">Account Settings</a>
+            @if(auth()->user()->isAdmin())
+              <a href="{{ route('admin.dashboard') }}">Admin Backoffice</a>
+            @endif
+          </nav>
+          <div class="app-mobile-actions">
             <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
               @csrf
-              <button type="submit" role="menuitem" style="width: 100%; text-align: left; background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px;">
-                <img src="{{ asset('images/icons/icon-logout.svg') }}" alt="" width="16" height="16" aria-hidden="true">
-                <span>Log out</span>
-              </button>
+              <button type="submit" class="btn btn-secondary btn-lg btn-block">Log out</button>
             </form>
           </div>
         </div>
       </div>
+      <div class="app-menu-backdrop" id="appMenuBackdrop"></div>
     </header>
   @else
     <!-- Public Site Header -->
     <header class="site-header" id="siteHeader">
       <div class="container site-header-inner">
         <a href="{{ route('home') }}" class="logo">
-          <img src="{{ asset('images/logos/hresume-logo-light.svg') }}" alt="HResume">
+          <img src="{{ asset('images/logos/nootaresume-logo-light.svg') }}" alt="NootaResume">
         </a>
         <nav class="site-nav" aria-label="Main">
           <a href="{{ route('home') }}#how" class="{{ request()->is('/') ? 'is-active' : '' }}">How it works</a>
           <a href="{{ route('templates.index') }}" class="{{ request()->routeIs('templates.index') ? 'is-active' : '' }}">Templates</a>
-          <a href="{{ route('home') }}#testimonials">Testimonials</a>
+          <a href="{{ auth()->check() ? route('cover-letters.index') : route('cover-letters.guest') }}" class="{{ request()->routeIs('cover-letters.*') ? 'is-active' : '' }}">Cover Letters</a>
+          <a href="{{ auth()->check() ? route('work-certificates.index') : route('work-certificates.guest') }}" class="{{ request()->routeIs('work-certificates.*') ? 'is-active' : '' }}">Work Certificates</a>
+          <a href="{{ route('pricing') }}" class="{{ request()->routeIs('pricing') ? 'is-active' : '' }}">Pricing</a>
           <a href="{{ route('blog.index') }}" class="{{ request()->routeIs('blog.*') ? 'is-active' : '' }}">Blog</a>
-          <a href="{{ route('contact.show') }}" class="{{ request()->routeIs('contact.show') ? 'is-active' : '' }}">Contact</a>
         </nav>
         <div class="site-actions">
           @auth
@@ -96,7 +146,10 @@
           <nav class="site-menu-nav" aria-label="Main">
             <a href="{{ route('home') }}#how">How it works</a>
             <a href="{{ route('templates.index') }}">Templates</a>
-            <a href="{{ route('home') }}#testimonials">Testimonials</a>
+            <a href="{{ auth()->check() ? route('cover-letters.index') : route('cover-letters.guest') }}">Cover Letters</a>
+            <a href="{{ auth()->check() ? route('work-certificates.index') : route('work-certificates.guest') }}">Work Certificates</a>
+            <a href="{{ route('pricing') }}">Pricing</a>
+            <a href="{{ route('about') }}">About</a>
             <a href="{{ route('blog.index') }}">Blog</a>
             <a href="{{ route('contact.show') }}">Contact</a>
           </nav>
@@ -136,7 +189,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="{{ route('home') }}" class="logo"><img src="{{ asset('images/logos/hresume-logo-dark.svg') }}" alt="HResume"></a>
+          <a href="{{ route('home') }}" class="logo"><img src="{{ asset('images/logos/nootaresume-logo-dark.svg') }}" alt="NootaResume"></a>
           <p>Create a professional resume in minutes and download it as a PDF.</p>
           <form action="{{ route('newsletter.subscribe') }}" method="POST" style="margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
             @csrf
@@ -149,12 +202,16 @@
           <ul>
             <li><a href="{{ route('home') }}#how">How it works</a></li>
             <li><a href="{{ route('templates.index') }}">Templates</a></li>
+            <li><a href="{{ auth()->check() ? route('cover-letters.index') : route('cover-letters.guest') }}">Cover Letters</a></li>
+            <li><a href="{{ auth()->check() ? route('work-certificates.index') : route('work-certificates.guest') }}">Work Certificates</a></li>
+            <li><a href="{{ route('pricing') }}">Pricing</a></li>
             <li><a href="{{ auth()->check() ? route('resumes.index') : route('register') }}">Create a resume</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h3>Resources</h3>
+          <h3>Company</h3>
           <ul>
+            <li><a href="{{ route('about') }}">About us</a></li>
             <li><a href="{{ route('blog.index') }}">Blog</a></li>
             <li><a href="{{ route('home') }}#faq">FAQ</a></li>
             <li><a href="{{ route('contact.show') }}">Contact</a></li>
@@ -168,12 +225,13 @@
           </ul>
         </div>
       </div>
-      <div class="footer-bottom">© {{ date('Y') }} HResume. Built with Laravel 12.</div>
+      <div class="footer-bottom">© {{ date('Y') }} NootaResume. Built with Laravel 12.</div>
     </div>
   </footer>
 
+  <script src="{{ asset('js/h-loader.js') }}"></script>
   <script src="{{ asset('js/store.js') }}"></script>
-  <script src="{{ asset('js/render.js?v=canadian') }}"></script>
+  <script src="{{ asset('js/render.js?v=atelier') }}"></script>
   <script src="{{ asset('js/motion.js') }}"></script>
   <script>
     // Header scroll & mobile toggle
@@ -202,6 +260,40 @@
           });
         }
       }
+    }
+
+    // Authenticated app header responsive drawer
+    const appHeader = document.getElementById('appHeader');
+    const appNavToggle = document.getElementById('appNavToggle');
+    const appMobileMenu = document.getElementById('appMobileMenu');
+    const appMenuBackdrop = document.getElementById('appMenuBackdrop');
+    if (appHeader && appNavToggle && appMobileMenu) {
+      const setAppMenuOpen = (open) => {
+        appHeader.classList.toggle('is-menu-open', open);
+        appNavToggle.setAttribute('aria-expanded', String(open));
+        appMobileMenu.setAttribute('aria-hidden', String(!open));
+        document.documentElement.classList.toggle('menu-lock', open);
+      };
+
+      appNavToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = appHeader.classList.contains('is-menu-open');
+        setAppMenuOpen(!isOpen);
+      });
+
+      if (appMenuBackdrop) {
+        appMenuBackdrop.addEventListener('click', () => setAppMenuOpen(false));
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && appHeader.classList.contains('is-menu-open')) {
+          setAppMenuOpen(false);
+        }
+      });
+
+      appMobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setAppMenuOpen(false));
+      });
     }
 
     // User menu toggle
@@ -241,6 +333,70 @@
       d.addEventListener('cancel', syncDialogScroll);
     });
   </script>
+
+  <!-- Global Dodo Payments Checkout Driver -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const sdk = window.DodoPaymentsCheckout || window.DodoPayments;
+      if (sdk && typeof sdk.Initialize === 'function') {
+        sdk.Initialize({
+          mode: "{{ config('services.dodo.environment', 'test_mode') === 'live_mode' ? 'live' : 'test' }}",
+          displayType: "overlay",
+          onEvent: function (event) {
+            if (event && event.event_type === 'checkout.redirect') {
+              window.location.href = "{{ route('resumes.index', ['payment' => 'success']) }}";
+            }
+          }
+        });
+      }
+    });
+
+    async function openDodoCheckout(planOrProductId, templateSlug = '') {
+      @auth
+        const isProductId = typeof planOrProductId === 'string' && planOrProductId.startsWith('pdt_');
+        const payload = {
+          plan: isProductId ? '' : (planOrProductId || 'sprint'),
+          product_id: isProductId ? planOrProductId : '',
+          template_slug: templateSlug || window.__currentPaywallTemplate || ''
+        };
+
+        try {
+          const res = await fetch("{{ route('checkout.session') }}", {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+              'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || ''
+            },
+            body: JSON.stringify(payload)
+          });
+
+          const data = await res.json();
+          if (data.fallback_url) {
+            window.location.href = data.fallback_url;
+            return;
+          }
+          if (!res.ok || !data.checkout_url) {
+            alert(data.error || 'Could not start Dodo Payments checkout. Please try again.');
+            return;
+          }
+
+          const sdk = window.DodoPaymentsCheckout || window.DodoPayments;
+          if (sdk && sdk.Checkout && typeof sdk.Checkout.open === 'function') {
+            sdk.Checkout.open({ checkoutUrl: data.checkout_url });
+          } else {
+            window.location.href = data.checkout_url;
+          }
+        } catch (err) {
+          console.error('Dodo checkout error:', err);
+          alert('Unable to connect to checkout. Please try again.');
+        }
+      @else
+        window.location.href = "{{ route('login') }}?redirect=" + encodeURIComponent(window.location.href);
+      @endauth
+    }
+  </script>
+
   @stack('scripts')
 </body>
 </html>

@@ -22,6 +22,9 @@ class ResumeController extends Controller
     public function create(Request $request)
     {
         $template = $request->query('template', 'classic');
+        if ($template !== 'classic' && Auth::check() && !Auth::user()->isPro() && !Auth::user()->isAdmin()) {
+            $template = 'classic';
+        }
         $color = $request->query('color', '#3b82f6');
         $title = $request->query('title', 'Untitled Resume');
 
@@ -79,6 +82,24 @@ class ResumeController extends Controller
         return view('pages.editor-guest', compact('template', 'color'));
     }
 
+    public function saveGuestDraft(Request $request)
+    {
+        $validated = $request->validate([
+            'title' => 'nullable|string|max:255',
+            'template' => 'nullable|string|max:64',
+            'color' => 'nullable|string|max:32',
+            'section_order' => 'nullable|array',
+            'data' => 'nullable|array',
+        ]);
+
+        session(['guest_resume' => $validated]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Guest draft saved into session.',
+        ]);
+    }
+
     public function update(Request $request, Resume $resume)
     {
         if ($resume->user_id && $resume->user_id !== Auth::id()) {
@@ -100,6 +121,14 @@ class ResumeController extends Controller
 
         if (isset($validated['title']) && empty($validated['name'])) {
             $validated['name'] = $validated['title'];
+        }
+
+        // Classic is default; other templates are available only in PRO mode
+        if (isset($validated['template']) && $validated['template'] !== 'classic') {
+            $user = Auth::user();
+            if ($user && !$user->isPro() && !$user->isAdmin()) {
+                $validated['template'] = 'classic';
+            }
         }
 
         $resume->update($validated);

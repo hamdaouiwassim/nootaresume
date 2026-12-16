@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Create account — HResume')
+@section('title', 'Create account — NootaResume')
 @section('page_name', 'register')
 
 @section('content')
@@ -22,6 +22,12 @@
             {{ $errors->first() }}
           </div>
         @endif
+
+        <div id="draftNotice" style="display: none; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px;">
+          ✨ <strong>Resume draft found!</strong> Your in-progress resume will be saved to your new account automatically.
+        </div>
+
+        <input type="hidden" name="guest_resume" id="guestResumeInput">
 
         <div class="field">
           <label for="name">Full name</label>
@@ -76,5 +82,18 @@
         toggleBtn.textContent = isPwd ? 'Hide' : 'Show';
       });
     }
+
+    // Check for saved guest draft
+    try {
+      const draft = localStorage.getItem('nootaresume_guest_draft');
+      if (draft) {
+        const input = document.getElementById('guestResumeInput');
+        const notice = document.getElementById('draftNotice');
+        if (input && notice) {
+          input.value = draft;
+          notice.style.display = 'block';
+        }
+      }
+    } catch (e) {}
   </script>
 @endpush

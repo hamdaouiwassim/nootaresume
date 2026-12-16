@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" fill="none">
+  <!-- NootaResume: The Folded 'N' Animated Brand Spinner (Dark Mode) -->
+  <defs>
+    <filter id="spinShadowDark" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+    <linearGradient id="sLeftStemDark" x1="45" y1="20" x2="85" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+    <linearGradient id="sRightStemDark" x1="125" y1="20" x2="165" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f1f5f9" />
+      <stop offset="50%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+    <linearGradient id="sCrossFoldDark" x1="45" y1="22" x2="163" y2="178" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="40%" stop-color="#f8fafc" />
+      <stop offset="70%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+    <linearGradient id="sArcGradDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#94a3b8" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#334155" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .h-spin-group { transform-origin: 104px 100px; animation: hSpin 1.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .h-pulse-inner { transform-origin: 104px 100px; animation: hPulse 2.8s ease-in-out infinite; }
+    .h-crest-dash { stroke-dasharray: 150; stroke-dashoffset: 0; animation: hDash 2.8s ease-in-out infinite; }
+    .h-orbit-ring { transform-origin: 104px 100px; animation: hOrbit 1.8s linear infinite; }
+    @keyframes hSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes hPulse { 0%, 100% { transform: scale(0.96); opacity: 0.9; } 50% { transform: scale(1.03); opacity: 1; } }
+    @keyframes hDash { 0% { stroke-dashoffset: 150; opacity: 0.4; } 50% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -150; opacity: 0.4; } }
+    @keyframes hOrbit { 0% { transform: rotate(0deg); } 100% { transform: rotate(-360deg); } }
+  </style>
+
+  <circle class="h-orbit-ring" cx="104" cy="100" r="88" stroke="url(#sArcGradDark)" stroke-width="3" stroke-linecap="round" stroke-dasharray="140 280" />
+
+  <g class="h-pulse-inner">
+    <g class="h-spin-group">
+      <path d="M 45 42 C 45 28 58 22 72 22 L 86 22 L 86 178 L 52 178 C 47 178 45 174 45 168 Z" fill="url(#sLeftStemDark)" />
+      <path d="M 122 22 L 155 22 C 160 22 163 26 163 32 L 163 160 C 163 174 150 178 136 178 L 122 178 Z" fill="url(#sRightStemDark)" />
+      <path d="M 45 40 C 45 28 54 22 66 22 C 76 22 83 28 88 36 L 158 144 C 161 150 163 155 163 160 C 163 172 154 178 142 178 C 132 178 125 172 120 164 L 50 56 C 47 50 45 45 45 40 Z"
+            fill="url(#sCrossFoldDark)" filter="url(#spinShadowDark)" />
+      <path class="h-crest-dash" d="M 67 27 L 146 153" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+  </g>
+</svg>

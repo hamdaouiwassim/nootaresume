@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Admin Dashboard Overview — HResume')
+@section('title', 'Admin Dashboard Overview — NootaResume')
 
 @push('styles')
   <style>
@@ -154,20 +154,24 @@
     <!-- Quick Action Launchers -->
     <div class="quick-actions">
       <a href="{{ route('admin.blog.create') }}" class="quick-btn" style="background: #2563eb; border-color: #3b82f6;">
-        <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor"><path d="M10 4a1 1 0 011 1v4h4a1 1 0 110 2h-4v4a1 1 0 11-2 0v-4H5a1 1 0 110-2h4V5a1 1 0 011-1z"/></svg>
+        <x-icon name="plus" size="15" />
         Write Post
       </a>
       <a href="{{ route('admin.contacts.index') }}" class="quick-btn">
-        <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+        <x-icon name="mail" size="15" />
         Inquiries ({{ $stats['total_contacts'] }})
       </a>
       <a href="{{ route('admin.reviews.index') }}" class="quick-btn">
-        <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        <x-icon name="star" size="15" />
         Reviews
       </a>
       <a href="{{ route('admin.subscribers.export') }}" class="quick-btn" title="Export subscriber mailing list">
-        <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        <x-icon name="download" size="15" />
         Export CSV
+      </a>
+      <a href="{{ route('admin.import.index') }}" class="quick-btn" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #34d399;" title="Import data from old website database backup">
+        <x-icon name="database-export" size="15" />
+        Legacy Import
       </a>
     </div>
   </div>
@@ -190,7 +194,7 @@
     </a>
 
     <!-- Resumes -->
-    <div class="kpi-card">
+    <a href="{{ route('admin.resumes.index') }}" class="kpi-card">
       <div class="kpi-head">
         <span class="kpi-title">Resumes Created</span>
         <div class="kpi-icon-box" style="background: #eef2ff; color: #4f46e5;">📄</div>
@@ -201,7 +205,7 @@
           <span>{{ number_format($stats['total_templates']) }} templates installed</span>
         </div>
       </div>
-    </div>
+    </a>
 
     <!-- Blog Posts -->
     <a href="{{ route('admin.blog.index') }}" class="kpi-card">
@@ -317,7 +321,7 @@
     <div class="admin-card">
       <div class="admin-card-head">
         <h2>Latest Resumes</h2>
-        <span style="font-size: 13px; color: #64748b;">Recent activity</span>
+        <a href="{{ route('admin.resumes.index') }}" class="btn btn-ghost btn-sm">All CVs &rarr;</a>
       </div>
       <table class="admin-table">
         <thead>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Resume templates — HResume')
+@section('title', 'Resume templates — NootaResume')
 @section('meta_description', 'Browse 33 professional resume templates. Preview each design in different colors and start your resume in one click.')
 @section('page_name', 'templates')
 
@@ -44,6 +44,7 @@
         const id = btn.dataset.useTemplate || btn.dataset.id || (tile ? tile.dataset.template : null);
         if (id) {
           e.preventDefault();
+          if (window.HLoader) HLoader.show('Loading template editor...', false);
           window.location.href = `${window.CREATE_RESUME_URL}?template=${encodeURIComponent(id)}`;
         }
       }

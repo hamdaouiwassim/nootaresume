@@ -71,7 +71,7 @@
         </ul>
 
         <h2>Three to five lines per role</h2>
-        <p>Focus on your most relevant achievements. Older or less relevant roles can have one or two lines. In the HResume editor, put each achievement on its own line and it will be shown as a bullet point.</p>`,
+        <p>Focus on your most relevant achievements. Older or less relevant roles can have one or two lines. In the NootaResume editor, put each achievement on its own line and it will be shown as a bullet point.</p>`,
     },
     {
       slug: 'ats-friendly-resume',
@@ -99,7 +99,7 @@
         </ul>
 
         <h2>Submit a text-based PDF</h2>
-        <p>PDFs exported from HResume contain real, selectable text, which is what tracking systems need. If a posting asks specifically for a Word document, follow that instruction.</p>
+        <p>PDFs exported from NootaResume contain real, selectable text, which is what tracking systems need. If a posting asks specifically for a Word document, follow that instruction.</p>
 
         <blockquote>Write for the person first. A clear, well-organised resume reads well to software and recruiters alike.</blockquote>`,
     },
@@ -197,7 +197,7 @@
       return;
     }
 
-    document.title = `${post.title} — HResume`;
+    document.title = `${post.title} — NootaResume`;
     const startHref = window.CVM.Auth.current() ? 'dashboard.html' : 'register.html';
     const more = POSTS.filter((p) => p.slug !== post.slug).slice(0, 2);
 

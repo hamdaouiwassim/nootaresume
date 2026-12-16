@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Newsletter Subscribers — Admin HResume')
+@section('title', 'Newsletter Subscribers — Admin NootaResume')
 
 @section('content')
   <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px;">
@@ -10,7 +10,7 @@
     </div>
     <div>
       <a href="{{ route('admin.subscribers.export') }}" class="btn" style="background: #10b981; color: #fff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
-        <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        <x-icon name="download" size="16" />
         Export Active to CSV
       </a>
     </div>

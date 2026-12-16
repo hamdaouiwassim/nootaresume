@@ -1,17 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">
-  <!-- Editor Tab Icon: Personal Details (Dark Mode) -->
-  <path d="M 14,8 L 38,8 L 48,18 L 48,56 A 4,4 0 0,1 44,60 L 14,60 A 4,4 0 0,1 10,56 L 10,12 A 4,4 0 0,1 14,8 Z" 
-        fill="#F8FAFC" />
-  <polygon points="38,8 48,18 38,18" fill="#94A3B8" />
-  <line x1="38" y1="8" x2="48" y2="18" stroke="#CBD5E1" stroke-width="1" />
-
-  <rect x="17" y="22" width="14" height="2.5" rx="1.2" fill="#18181B" opacity="0.8" />
-
-  <!-- ID / Candidate Contact Badge -->
-  <rect x="16" y="28" width="26" height="24" rx="3" fill="#94A3B8" stroke="#18181B" stroke-width="1.5" />
-  <circle cx="23" cy="37" r="3.5" fill="#18181B" />
-  <path d="M 18,48 C 18,44 20,43 23,43 C 26,43 28,44 28,48 Z" fill="#18181B" />
-  <line x1="30" y1="36" x2="38" y2="36" stroke="#18181B" stroke-width="1.8" stroke-linecap="round" />
-  <line x1="30" y1="41" x2="36" y2="41" stroke="#18181B" stroke-width="1.8" stroke-linecap="round" />
-  <line x1="30" y1="46" x2="37" y2="46" stroke="#18181B" stroke-width="1.8" stroke-linecap="round" />
+<svg width="24" height="24" stroke-width="1.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2Z" stroke="#F8FAFC" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.271 18.3457C4.271 18.3457 6.50002 15.5 12 15.5C17.5 15.5 19.7291 18.3457 19.7291 18.3457" stroke="#F8FAFC" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 12C13.6569 12 15 10.6569 15 9C15 7.34315 13.6569 6 12 6C10.3431 6 9 7.34315 9 9C9 10.6569 10.3431 12 12 12Z" stroke="#F8FAFC" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

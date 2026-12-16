@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Contact Inquiries — Admin HResume')
+@section('title', 'Contact Inquiries — Admin NootaResume')
 
 @section('content')
   <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px;">
@@ -62,7 +62,7 @@
                 <a href="{{ route('admin.contacts.show', $msg) }}" class="btn btn-sm" style="background: #f1f5f9; color: #334155; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 500;">
                   Read
                 </a>
-                <a href="mailto:{{ $msg->email }}?subject={{ urlencode('Re: ' . ($msg->subject ?? 'Your inquiry on HResume')) }}" class="btn btn-sm" style="background: #eff6ff; color: #1d4ed8; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 500;" title="Reply directly via email">
+                <a href="mailto:{{ $msg->email }}?subject={{ urlencode('Re: ' . ($msg->subject ?? 'Your inquiry on NootaResume')) }}" class="btn btn-sm" style="background: #eff6ff; color: #1d4ed8; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 500;" title="Reply directly via email">
                   Reply
                 </a>
                 <form action="{{ route('admin.contacts.destroy', $msg) }}" method="POST" onsubmit="return confirm('Delete this inquiry from {{ addslashes($msg->name) }}?');" style="margin: 0;">

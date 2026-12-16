@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Blog Posts — Admin HResume')
+@section('title', 'Blog Posts — Admin NootaResume')
 
 @section('content')
   <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px;">
@@ -9,7 +9,7 @@
       <p style="color: #64748b; margin: 0; font-size: 14.5px;">Manage articles, career guides, and resume advice.</p>
     </div>
     <a href="{{ route('admin.blog.create') }}" class="btn btn-primary" style="background: #2563eb; color: #fff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px;">
-      <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M10 4a1 1 0 011 1v4h4a1 1 0 110 2h-4v4a1 1 0 11-2 0v-4H5a1 1 0 110-2h4V5a1 1 0 011-1z"/></svg>
+      <x-icon name="plus" size="16" />
       Write New Post
     </a>
   </div>
@@ -96,7 +96,7 @@
             <td style="text-align: right;">
               <div style="display: flex; gap: 8px; justify-content: flex-end; align-items: center;">
                 <a href="{{ route('blog.show', $post->slug) }}" target="_blank" title="View Public Post" style="color: #64748b; padding: 4px; display: inline-flex;">
-                  <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
+                  <x-icon name="eye" size="16" />
                 </a>
                 <a href="{{ route('admin.blog.edit', $post) }}" class="btn btn-sm btn-secondary" style="padding: 4px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 5px; text-decoration: none; color: #0f172a;">Edit</a>
                 
@@ -112,7 +112,7 @@
                   @csrf
                   @method('DELETE')
                   <button type="submit" class="btn btn-sm btn-ghost" style="color: #ef4444; background: none; border: none; cursor: pointer; padding: 4px;" title="Delete">
-                    <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor"><path fill-rule="evenodd" d="M8.75 1A2.75 2.75 0 006 3.75v.443c-.795.077-1.584.176-2.365.298a.75.75 0 10.23 1.482l.149-.022.841 10.518A2.75 2.75 0 007.596 19h4.807a2.75 2.75 0 002.742-2.53l.841-10.52.149.023a.75.75 0 00.23-1.482A41.03 41.03 0 0014 4.193V3.75A2.75 2.75 0 0011.25 1h-2.5zM10 4c.84 0 1.673.025 2.5.075V3.75c0-.69-.56-1.25-1.25-1.25h-2.5c-.69 0-1.25.56-1.25 1.25v.325C8.327 4.025 9.16 4 10 4z" clip-rule="evenodd"/></svg>
+                    <x-icon name="trash" size="15" />
                   </button>
                 </form>
               </div>

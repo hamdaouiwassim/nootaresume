@@ -106,7 +106,7 @@
 
   const googleButton = document.querySelector('[data-google-signin]');
   if (googleButton) {
-    const clientId = (window.HRESUME_CONFIG || {}).googleClientId;
+    const clientId = (window.NOOTARESUME_CONFIG || {}).googleClientId;
     const errorEl = document.querySelector('[data-google-error]');
     let tokenClient = null;
 

@@ -140,4 +140,78 @@ class ResumeExportImportTest extends TestCase
         $response->assertSee('resume-card-thumb');
         $response->assertSee('render.js');
     }
+
+    public function test_editor_and_guest_editor_render_ats_checker_and_section_order(): void
+    {
+        $user = User::factory()->create();
+        $resume = Resume::create([
+            'user_id' => $user->id,
+            'title' => 'Frontend Specialist',
+            'template' => 'classic',
+            'color' => '#3b82f6',
+            'data' => ['personal' => ['fullName' => 'Sara Connor']],
+        ]);
+
+        // 1. Registered user editor
+        $userEditor = $this->actingAs($user)->get(route('resumes.edit', $resume));
+        $userEditor->assertStatus(200);
+        $userEditor->assertSee('id="atsCheckerTrigger"', false);
+        $userEditor->assertSee('id="atsCheckerModal"', false);
+        $userEditor->assertSee('id="sectionOrderList"', false);
+        $userEditor->assertSee('ATS Readiness & Content Score', false);
+
+        // 2. Guest editor
+        $guestEditor = $this->get(route('editor.guest'));
+        $guestEditor->assertStatus(200);
+        $guestEditor->assertSee('id="atsCheckerTrigger"', false);
+        $guestEditor->assertSee('id="atsCheckerModal"', false);
+        $guestEditor->assertSee('id="sectionOrderList"', false);
+        $guestEditor->assertSee('ATS Readiness & Content Score', false);
+    }
+
+    public function test_editor_renders_and_persists_custom_fixed_terms_labels(): void
+    {
+        $user = User::factory()->create();
+        $resume = Resume::create([
+            'user_id' => $user->id,
+            'title' => 'Multilingual CV',
+            'template' => 'classic',
+            'color' => '#3b82f6',
+            'data' => ['personal' => ['fullName' => 'Marie Curie']],
+        ]);
+
+        // 1. Editor & guest editor render custom labels container
+        $editorResp = $this->actingAs($user)->get(route('resumes.edit', $resume));
+        $editorResp->assertStatus(200);
+        $editorResp->assertSee('id="customLabelsGrid"', false);
+        $editorResp->assertSee('id="resetLabelsBtn"', false);
+
+        $guestResp = $this->get(route('editor.guest'));
+        $guestResp->assertStatus(200);
+        $guestResp->assertSee('id="customLabelsGrid"', false);
+
+        // 2. Saving custom labels persists into resume data JSON
+        $payload = [
+            'title' => 'Multilingual CV',
+            'template' => 'classic',
+            'color' => '#3b82f6',
+            'data' => [
+                'personal' => ['fullName' => 'Marie Curie', 'email' => 'marie@example.com'],
+                'summary' => 'Physicist and chemist.',
+                'labels' => [
+                    'profile' => 'À propos de moi',
+                    'email' => 'Adresse courriel',
+                    'present' => 'Présent',
+                ],
+            ],
+        ];
+
+        $updateResp = $this->actingAs($user)->putJson(route('resumes.update', $resume), $payload);
+        $updateResp->assertStatus(200);
+
+        $resume->refresh();
+        $this->assertEquals('À propos de moi', $resume->data['labels']['profile']);
+        $this->assertEquals('Adresse courriel', $resume->data['labels']['email']);
+        $this->assertEquals('Présent', $resume->data['labels']['present']);
+    }
 }

@@ -40,6 +40,8 @@
     { id: 'calgary', name: 'Calgary', layout: 'two', photo: true, description: 'Navy slate header with center photo portrait, expertise sliders and stats KPI tiles.', color: '#1e3a5f' },
     { id: 'ottawa', name: 'Ottawa', layout: 'two', photo: true, description: 'Center vertical timeline divider with circular icon nodes, green ring photo and side-by-side education.', color: '#689f38' },
     { id: 'quebec', name: 'Quebec', layout: 'two', photo: true, description: 'Light grey sidebar with dark icon badges, and dual-column role-and-company entries.', color: '#2d3748' },
+    { id: 'milan', name: 'Milan', layout: 'two', photo: true, description: 'Modular bento-card grid with portrait photo, tinted profile and soft gray experience cards.', color: '#529274' },
+    { id: 'atelier', name: 'Atelier', layout: 'two', photo: true, description: 'Editorial ivory canvas with framed portrait, sunburst accent, diamond divider and classical serif headings.', color: '#1c352d' },
   ];
 
   const COLORS = ['#1f2937', '#0f3a5c', '#2f54eb', '#0f766e', '#9f1239', '#b45309', '#6d28d9'];
@@ -136,6 +138,7 @@
       ...base,
       ...data,
       personal: { ...base.personal, ...(data.personal || {}) },
+      labels: { ...(base.labels || {}), ...(data.labels || {}) },
     };
   }
 
@@ -153,9 +156,11 @@
     return `<ul class="cv-bullets">${items.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`;
   }
 
+  let activePresentLabel = 'Present';
+
   function dateRange(start, end) {
     if (start && end) return `${start} – ${end}`;
-    if (start) return `${start} – Present`;
+    if (start) return `${start} – ${activePresentLabel}`;
     return end || '';
   }
 
@@ -199,15 +204,15 @@
     return clean.length ? `<ul class="cv-tags">${clean.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : '';
   }
 
-  const icon = (path) => `<svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
+  const icon = (path) => `<svg class="cv-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.5" aria-hidden="true">${path}</svg>`;
   const ICONS = {
-    email: icon('<path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/>'),
-    phone: icon('<path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" fill="currentColor"/>'),
-    location: icon('<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="currentColor"/>'),
-    web: icon('<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" fill="none" stroke="currentColor" stroke-width="2"/>'),
-    link: icon('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
-    building: icon('<path d="M4 21V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v17M3 21h18M9 7h2m-2 4h2m-2 4h2m4-8h2m-2 4h2m-2 4h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'),
-    linkedin: icon('<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" fill="currentColor"/><rect x="2" y="9" width="4" height="12" fill="currentColor"/><circle cx="4" cy="4" r="2" fill="currentColor"/>'),
+    email: icon('<path d="M7 9L12 12.5L17 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 17V7C2 5.89543 2.89543 5 4 5H20C21.1046 5 22 5.89543 22 7V17C22 18.1046 21.1046 19 20 19H4C2.89543 19 2 18.1046 2 17Z" stroke="currentColor" stroke-width="1.5"/>'),
+    phone: icon('<path d="M18.1182 14.702L14 15.5C11.2183 14.1038 9.5 12.5 8.5 10L9.26995 5.8699L7.81452 2L4.0636 2C2.93605 2 2.04814 2.93178 2.21654 4.04668C2.63695 6.83 3.87653 11.8765 7.5 15.5C11.3052 19.3052 16.7857 20.9564 19.802 21.6127C20.9668 21.8662 22 20.9575 22 19.7655L22 16.1812L18.1182 14.702Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>'),
+    location: icon('<path d="M20 10C20 14.4183 12 22 12 22C12 22 4 14.4183 4 10C4 5.58172 7.58172 2 12 2C16.4183 2 20 5.58172 20 10Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 11C12.5523 11 13 10.5523 13 10C13 9.44772 12.5523 9 12 9C11.4477 9 11 9.44772 11 10C11 10.5523 11.4477 11 12 11Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>'),
+    web: icon('<path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 12.5L8 14.5L7 18L8 21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 20.5L16.5 18L14 17V13.5L17 12.5L21.5 13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 5.5L18.5 7L15 7.5V10.5L17.5 9.5H19.5L21.5 10.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 10.5L5 8.5L7.5 8L9.5 5L8.5 3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>'),
+    link: icon('<path d="M14 11.9976C14 9.5059 11.683 7 8.85714 7C8.52241 7 7.41904 7.00001 7.14286 7.00001C4.30254 7.00001 2 9.23752 2 11.9976C2 14.376 3.70973 16.3664 6 16.8714C6.36756 16.9525 6.75006 16.9952 7.14286 16.9952" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 11.9976C10 14.4893 12.317 16.9952 15.1429 16.9952C15.4776 16.9952 16.581 16.9952 16.8571 16.9952C19.6975 16.9952 22 14.7577 22 11.9976C22 9.6192 20.2903 7.62884 18 7.12383C17.6324 7.04278 17.2499 6.99999 16.8571 6.99999" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>'),
+    building: icon('<path d="M10 9.01L10.01 8.99889" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 9.01L14.01 8.99889" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 13.01L10.01 12.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 13.01L14.01 12.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17.01L10.01 16.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 17.01L14.01 16.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 20.4V5.6C6 5.26863 6.26863 5 6.6 5H12V3.6C12 3.26863 12.2686 3 12.6 3H17.4C17.7314 3 18 3.26863 18 3.6V20.4C18 20.7314 17.7314 21 17.4 21H6.6C6.26863 21 6 20.7314 6 20.4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>'),
+    linkedin: icon('<path d="M21 8V16C21 18.7614 18.7614 21 16 21H8C5.23858 21 3 18.7614 3 16V8C3 5.23858 5.23858 3 8 3H16C18.7614 3 21 5.23858 21 8Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 17V13.5V10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 17V13.75M11 10V13.75M11 13.75C11 10 17 10 17 13.75V17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 7.01L7.01 6.99889" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>'),
   };
 
   /* Contact details, one per line, each with an icon. */
@@ -338,18 +343,19 @@
     }).join('')}</ul>`;
   }
 
+  const cIco = (path, w = 24, cls = 'cv-canadian-ico') => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke-width="1.5" aria-hidden="true">${path}</svg>`;
   const CANADIAN_ICONS = {
-    ball: `<svg class="cv-canadian-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20"/><path d="M2 12a14.5 14.5 0 0 0 20 0"/><path d="M4.9 4.9a14.5 14.5 0 0 0 14.2 14.2"/><path d="M4.9 19.1A14.5 14.5 0 0 0 19.1 4.9"/></svg>`,
-    camera: `<svg class="cv-canadian-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h4l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/><circle cx="18" cy="10" r="0.75" fill="currentColor"/></svg>`,
-    chess: `<svg class="cv-canadian-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5v-2a2 2 0 0 1 1.2-1.8c1.3-.6 2.3-1.4 2.8-2.7.5-1.3.1-3-.6-4.5-.7-1.5-.7-3.5.3-5.5C9.7 2.5 12 1.5 14 1.5c1.2 0 2.2.6 2.2 1.8 0 1.1-.6 1.7-1.2 2.2.6.2 1.7.8 2.2 1.8.6 1.2.5 2.5-.1 3.7-.6 1.2-1.7 1.8-2.3 2.5.5.7 1.2 1.8 1.2 3v2.5H19v2z"/><circle cx="11.5" cy="6.5" r="0.75" fill="currentColor"/></svg>`,
-    gamepad: `<svg class="cv-canadian-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4m-2-2v4m9-2h.01m3 0h.01"/></svg>`,
-    book: `<svg class="cv-canadian-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15z"/></svg>`,
-    plane: `<svg class="cv-canadian-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21 4 19.5 2.5S16 3 14.5 4.5L11 8 2.8 6.2 1.5 7.5 7 12l-4 4-2-1-1 1 2 2 2 2 1-1-1-2 4-4 4.5 5.5 1.3-1.3z"/></svg>`,
-    bike: `<svg class="cv-canadian-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5L9 11l3-5h3l3 5.5m-3-5.5V17.5"/></svg>`,
-    profile: `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg>`,
-    briefcase: `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8-2h4v2h-4V4z"/></svg>`,
-    graduation: `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm0 8.5L5.5 8 12 4.5 18.5 8 12 11.5zM6 12.3v4.2c0 2.2 2.7 4 6 4s6-1.8 6-4v-4.2l-6 3.3-6-3.3z"/></svg>`,
-    trophy: `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.5 1.9 4.6 4.4 4.9.7 1.8 2.2 3.2 4.1 3.8V19H8v2h8v-2h-3.5v-2.3c1.9-.6 3.4-2 4.1-3.8 2.5-.3 4.4-2.4 4.4-4.9V7c0-1.1-.9-2-2-2zm-14 3V7h2v3.8c-1.2-.4-2-1.5-2-2.8zm14 0c0 1.3-.8 2.4-2 2.8V7h2v1z"/></svg>`,
+    ball: cIco('<path d="M17.7357 20.1916C22.2597 17.0238 23.3592 10.7884 20.1914 6.2643C17.0237 1.74025 10.7882 0.640771 6.26415 3.80855C1.7401 6.97632 0.640621 13.2118 3.8084 17.7358C6.97617 22.2599 13.2116 23.3594 17.7357 20.1916Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.7357 20.1916L6.26416 3.80853" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5774 5.47348C15.8066 11.3693 11.069 14.6867 3.27527 16.8884" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.0597 2.05625C13.4732 7.29607 16.4517 11.55 21.7065 14.4052" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.29333 9.59491C7.0757 11.7757 10.0544 16.0294 10.9402 21.9439" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>'),
+    camera: cIco('<path d="M2 19V9C2 7.89543 2.89543 7 4 7H4.5C5.12951 7 5.72229 6.70361 6.1 6.2L8.32 3.24C8.43331 3.08892 8.61115 3 8.8 3H15.2C15.3889 3 15.5667 3.08892 15.68 3.24L17.9 6.2C18.2777 6.70361 18.8705 7 19.5 7H20C21.1046 7 22 7.89543 22 9V19C22 20.1046 21.1046 21 20 21H4C2.89543 21 2 20.1046 2 19Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 17C14.2091 17 16 15.2091 16 13C16 10.7909 14.2091 9 12 9C9.79086 9 8 10.7909 8 13C8 15.2091 9.79086 17 12 17Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>'),
+    chess: cIco('<path d="M19.2 17L21 7L14.7 10L12 7L9.3 10L3 7L4.8 17H19.2Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>'),
+    gamepad: cIco('<path d="M17.5 17.5C20 21 23.9486 18.4151 23 15C21.5753 9.87113 20.8001 7.01556 20.3969 5.50793C20.1597 4.62136 19.3562 4 18.4384 4L5.56155 4C4.64382 4 3.844 4.62481 3.62085 5.515C2.7815 8.86349 2.0326 11.8016 1.14415 15C0.195501 18.4151 4.14415 21 6.64415 17.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 8.5L18.0111 8.51" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.49 7L16.5011 7.01" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.49 10L16.5011 10.01" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 8.5L15.0111 8.51" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 7V10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 8.5H8.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 16C9.10457 16 10 15.1046 10 14C10 12.8954 9.10457 12 8 12C6.89543 12 6 12.8954 6 14C6 15.1046 6.89543 16 8 16Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 16C17.1046 16 18 15.1046 18 14C18 12.8954 17.1046 12 16 12C14.8954 12 14 12.8954 14 14C14 15.1046 14.8954 16 16 16Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>'),
+    book: cIco('<path d="M4 19V5C4 3.89543 4.89543 3 6 3H19.4C19.7314 3 20 3.26863 20 3.6V16.7143" stroke="currentColor" stroke-linecap="round"/><path d="M6 17L20 17" stroke="currentColor" stroke-linecap="round"/><path d="M6 21L20 21" stroke="currentColor" stroke-linecap="round"/><path d="M6 21C4.89543 21 4 20.1046 4 19C4 17.8954 4.89543 17 6 17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 7L15 7" stroke="currentColor" stroke-linecap="round"/>'),
+    plane: cIco('<path d="M10.5 4.5V9.16745C10.5 9.37433 10.3934 9.56661 10.218 9.67625L2.782 14.3237C2.60657 14.4334 2.5 14.6257 2.5 14.8325V15.7315C2.5 16.1219 2.86683 16.4083 3.24552 16.3136L9.75448 14.6864C10.1332 14.5917 10.5 14.8781 10.5 15.2685V18.2277C10.5 18.4008 10.4253 18.5654 10.2951 18.6793L8.13481 20.5695C7.6765 20.9706 8.03808 21.7204 8.63724 21.6114L11.8927 21.0195C11.9636 21.0066 12.0364 21.0066 12.1073 21.0195L15.3628 21.6114C15.9619 21.7204 16.3235 20.9706 15.8652 20.5695L13.7049 18.6793C13.5747 18.5654 13.5 18.4008 13.5 18.2277V15.2685C13.5 14.8781 13.8668 14.5917 14.2455 14.6864L20.7545 16.3136C21.1332 16.4083 21.5 16.1219 21.5 15.7315V14.8325C21.5 14.6257 21.3934 14.4334 21.218 14.3237L13.782 9.67625C13.6066 9.56661 13.5 9.37433 13.5 9.16745V4.5C13.5 3.67157 12.8284 3 12 3C11.1716 3 10.5 3.67157 10.5 4.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>'),
+    bike: cIco('<path d="M5 19C7.20914 19 9 17.2091 9 15C9 12.7909 7.20914 11 5 11C2.79086 11 1 12.7909 1 15C1 17.2091 2.79086 19 5 19Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 7.5L14.5 7.5M19 15L15 7.5L14.5 7.5M14.5 7.5L16.5 4.5M16.5 4.5L14 4.5M16.5 4.5L18.5 4.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15L8.5 7.5L12 14L15 14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 7.5C8.16667 6.5 7 4.5 5 4.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 19C21.2091 19 23 17.2091 23 15C23 12.7909 21.2091 11 19 11C16.7909 11 15 12.7909 15 15C15 17.2091 16.7909 19 19 19Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>'),
+    profile: cIco('<path d="M5 20V19C5 15.134 8.13401 12 12 12V12C15.866 12 19 15.134 19 19V20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12C14.2091 12 16 10.2091 16 8C16 5.79086 14.2091 4 12 4C9.79086 4 8 5.79086 8 8C8 10.2091 9.79086 12 12 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>', 14, ''),
+    briefcase: cIco('<path d="M8 7H4C2.89543 7 2 7.89543 2 9V19C2 20.1046 2.89543 21 4 21H20C21.1046 21 22 20.1046 22 19V9C22 7.89543 21.1046 7 20 7H16M8 7V3.6C8 3.26863 8.26863 3 8.6 3H15.4C15.7314 3 16 3.26863 16 3.6V7M8 7H16" stroke="currentColor" stroke-width="1.5"/>', 14, ''),
+    graduation: cIco('<path d="M2.57331 8.46334L11.2317 4.13416C11.4006 4.04971 11.5994 4.04971 11.7683 4.13416L20.4267 8.46334C20.8689 8.68446 20.8689 9.31554 20.4267 9.53666L11.7683 13.8658C11.5994 13.9503 11.4006 13.9503 11.2317 13.8658L2.57331 9.53666C2.13108 9.31554 2.13108 8.68446 2.57331 8.46334Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.5 13L22.5 9.5L20.5 8.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 10.5V15.9121C4.5 16.6843 4.94459 17.3876 5.6422 17.7188L10.6422 20.0928C11.185 20.3505 11.815 20.3505 12.3578 20.0928L17.3578 17.7188C18.0554 17.3876 18.5 16.6843 18.5 15.9121V10.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>', 14, ''),
+    trophy: cIco('<path d="M6.74534 4H17.3132C17.3132 4 16.4326 17.2571 12.0293 17.2571C9.87826 17.2571 8.56786 14.0935 7.79011 10.8571C6.97574 7.46844 6.74534 4 6.74534 4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.3132 4C17.3132 4 18.2344 3.01733 19 2.99999C20.5 2.96603 20.7773 4 20.7773 4C21.0709 4.60953 21.3057 6.19429 19.8967 7.65715C18.4876 9.12 16.9103 10.4 16.2684 10.8571" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.74527 4.00001C6.74527 4.00001 5.78547 3.00614 4.99995 3.00001C3.49995 2.9883 3.22264 4.00001 3.22264 4.00001C2.92908 4.60953 2.69424 6.19429 4.1033 7.65715C5.51235 9.12001 7.14823 10.4 7.79004 10.8572" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.50662 20C8.50662 18.1714 12.0292 17.2571 12.0292 17.2571C12.0292 17.2571 15.5519 18.1714 15.5519 20H8.50662Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>', 14, ''),
     qr: `<svg class="cv-qr-code" viewBox="0 0 29 29" width="64" height="64" fill="currentColor"><rect x="2" y="2" width="7" height="7" rx="0.5"/><rect x="3" y="3" width="5" height="5" fill="#ffffff"/><rect x="4" y="4" width="3" height="3"/><rect x="20" y="2" width="7" height="7" rx="0.5"/><rect x="21" y="3" width="5" height="5" fill="#ffffff"/><rect x="22" y="4" width="3" height="3"/><rect x="2" y="20" width="7" height="7" rx="0.5"/><rect x="3" y="21" width="5" height="5" fill="#ffffff"/><rect x="4" y="22" width="3" height="3"/><rect x="10" y="3" width="1.5" height="1.5"/><rect x="13" y="3" width="1.5" height="1.5"/><rect x="16" y="3" width="1.5" height="1.5"/><rect x="3" y="10" width="1.5" height="1.5"/><rect x="3" y="13" width="1.5" height="1.5"/><rect x="3" y="16" width="1.5" height="1.5"/><rect x="10" y="10" width="3" height="3"/><rect x="15" y="10" width="2" height="2"/><rect x="11" y="15" width="2.5" height="2.5"/><rect x="15" y="14" width="3" height="3"/><rect x="20" y="11" width="2" height="2"/><rect x="24" y="11" width="2" height="2"/><rect x="21" y="15" width="3" height="2"/><rect x="11" y="21" width="2" height="2"/><rect x="14" y="21" width="3" height="2"/><rect x="11" y="24" width="3" height="2"/><rect x="16" y="24" width="2" height="2.5"/><rect x="20" y="20" width="2.5" height="2.5"/><rect x="24" y="20" width="2.5" height="2.5"/><rect x="21" y="24" width="5" height="2.5"/></svg>`,
   };
 
@@ -363,15 +369,28 @@
       </div>`).join('')}</div>`;
   }
 
-  function section(key, title, body) {
-    if (!body) return '';
-    return `<section class="cv-section" data-section="${key}"><h3 class="cv-h">${title}</h3><div class="cv-body">${body}</div></section>`;
-  }
-
   function render(data, template, color) {
     const d = normalize(data);
     const p = d.personal;
     template = TEMPLATES.some((t) => t.id === template) ? template : 'classic';
+
+    const customLabels = (d && d.labels && typeof d.labels === 'object') ? d.labels : {};
+    const lbl = (key, fallback) => {
+      const v = customLabels[key];
+      return (typeof v === 'string' && v.trim()) ? esc(v.trim()) : fallback;
+    };
+    const prevPresentLabel = activePresentLabel;
+    activePresentLabel = (typeof customLabels.present === 'string' && customLabels.present.trim())
+      ? customLabels.present.trim()
+      : 'Present';
+
+    function section(key, title, body, rawTitle = false) {
+      if (!body) return '';
+      const headingHtml = rawTitle ? title : lbl(key, title);
+      return `<section class="cv-section" data-section="${key}"><h3 class="cv-h">${headingHtml}</h3><div class="cv-body">${body}</div></section>`;
+    }
+
+    try {
 
     const name = p.fullName ? esc(p.fullName) : '<span class="cv-placeholder">Your Name</span>';
     const title = p.jobTitle ? `<p class="cv-title">${esc(p.jobTitle)}</p>` : '';
@@ -397,13 +416,28 @@
       ? `<ul class="cv-list">${contacts.map((c) => `<li>${c}</li>`).join('')}</ul>`
       : '';
 
-    // Only accept images produced by the editor's photo upload
-    // Photos uploaded in the editor (data URLs) or images shipped with the app (e.g. the preview photo)
     const photoSrc = /^data:image\/(png|jpeg|webp);base64,/.test(p.photo || '')
       || /^images\/[\w/-]+\.(webp|png|jpe?g)$/.test(p.photo || '')
       ? p.photo
       : '';
     const grid = (html, cols, extra = '') => (html ? `<div class="cv-grid cv-grid--${cols} ${extra}">${html}</div>` : '');
+
+    const secOrder = (data && data.section_order)
+      || (window.currentResume && window.currentResume.section_order)
+      || (window.LARAVEL_RESUME && window.LARAVEL_RESUME.section_order)
+      || ['profile', 'experience', 'education', 'skills', 'projects', 'certificates', 'languages', 'hobbies'];
+
+    function orderedSections(order, map) {
+      const active = Array.isArray(order) && order.length ? order : Object.keys(map);
+      const out = [];
+      active.forEach((key) => {
+        if (map[key]) out.push(map[key]);
+      });
+      Object.keys(map).forEach((key) => {
+        if (!active.includes(key) && map[key]) out.push(map[key]);
+      });
+      return out.filter(Boolean).join('\n');
+    }
 
     let body;
     if (template === 'bold') {
@@ -441,7 +475,7 @@
         ? `${esc(words.slice(0, -1).join(' '))} <span class="cv-name-last">${esc(words[words.length - 1])}</span>`
         : name;
       const contactBlock = iconContacts(p, d.socials);
-      const expertise = labelledGroup('Professional', bulletList(d.skills)) + labelledGroup('Languages', bulletList(d.languages));
+      const expertise = labelledGroup(lbl('skills', 'Professional'), bulletList(d.skills)) + labelledGroup(lbl('languages', 'Languages'), bulletList(d.languages));
 
       body = `
         <div class="cv-cols">
@@ -532,11 +566,11 @@
         : '';
 
       const contactItems = [
-        p.phone ? `<li>${ICONS.phone}<strong>Phone number:</strong> <span>${esc(p.phone)}</span></li>` : '',
-        p.email ? `<li>${ICONS.email}<strong>Email address:</strong> <a href="mailto:${esc(p.email)}">${esc(p.email)}</a></li>` : '',
+        p.phone ? `<li>${ICONS.phone}<strong>${lbl('phone', 'Phone number')}:</strong> <span>${esc(p.phone)}</span></li>` : '',
+        p.email ? `<li>${ICONS.email}<strong>${lbl('email', 'Email address')}:</strong> <a href="mailto:${esc(p.email)}">${esc(p.email)}</a></li>` : '',
         ...d.socials.filter((s) => s.url).map((s) => `<li>${ICONS.linkedin}<strong>${esc(s.label || 'LinkedIn')}:</strong> ${link(s.url)}</li>`),
-        p.website ? `<li>${ICONS.web}<strong>Website:</strong> ${link(p.website)}</li>` : '',
-        p.location ? `<li>${ICONS.location}<strong>Home:</strong> <span>${esc(p.location)}</span></li>` : '',
+        p.website ? `<li>${ICONS.web}<strong>${lbl('website', 'Website')}:</strong> ${link(p.website)}</li>` : '',
+        p.location ? `<li>${ICONS.location}<strong>${lbl('address', 'Home')}:</strong> <span>${esc(p.location)}</span></li>` : '',
       ].filter(Boolean).join('');
 
       body = `
@@ -624,11 +658,11 @@
         : '';
 
       const metaRows = [
-        p.phone ? `<div class="cv-meta-item"><p class="cv-meta-label">Phone number:</p><p class="cv-meta-val">${esc(p.phone)}</p></div>` : '',
-        p.email ? `<div class="cv-meta-item"><p class="cv-meta-label">Email address:</p><p class="cv-meta-val"><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></p></div>` : '',
+        p.phone ? `<div class="cv-meta-item"><p class="cv-meta-label">${lbl('phone', 'Phone number')}:</p><p class="cv-meta-val">${esc(p.phone)}</p></div>` : '',
+        p.email ? `<div class="cv-meta-item"><p class="cv-meta-label">${lbl('email', 'Email address')}:</p><p class="cv-meta-val"><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></p></div>` : '',
         ...d.socials.filter((s) => s.url).map((s) => `<div class="cv-meta-item"><p class="cv-meta-label">${esc(s.label || 'LinkedIn')}:</p><p class="cv-meta-val">${link(s.url)}</p></div>`),
-        p.location ? `<div class="cv-meta-item"><p class="cv-meta-label">Address:</p><p class="cv-meta-val">${esc(p.location)}</p></div>` : '',
-        p.website ? `<div class="cv-meta-item"><p class="cv-meta-label">Website:</p><p class="cv-meta-val">${link(p.website)}</p></div>` : '',
+        p.location ? `<div class="cv-meta-item"><p class="cv-meta-label">${lbl('address', 'Address')}:</p><p class="cv-meta-val">${esc(p.location)}</p></div>` : '',
+        p.website ? `<div class="cv-meta-item"><p class="cv-meta-label">${lbl('website', 'Website')}:</p><p class="cv-meta-val">${link(p.website)}</p></div>` : '',
       ].filter(Boolean).join('');
 
       body = `
@@ -659,7 +693,7 @@
         </div>`;
     } else if (template === 'onyx') {
       const ring = '<span class="cv-ring" aria-hidden="true"></span>';
-      const sec = (key, text, html) => section(key, `${ring}${text}`, html);
+      const sec = (key, text, html) => section(key, `${ring}${lbl(key, text)}`, html, true);
 
       body = `
         <header class="cv-band">
@@ -775,7 +809,7 @@
               </div>
             </div>
             <div class="cv-contact-col">
-              <h3 class="cv-contact-title">CONTACT</h3>
+              <h3 class="cv-contact-title">${lbl('contact', 'CONTACT')}</h3>
               ${contactBlock}
             </div>
             <div class="cv-photo-area">
@@ -835,7 +869,7 @@
               ${title}
               <div class="cv-rule-accent"></div>
               <div class="cv-contact-box">
-                <h3 class="cv-contact-h">CONTACT</h3>
+                <h3 class="cv-contact-h">${lbl('contact', 'CONTACT')}</h3>
                 <div class="cv-contact-body">
                   ${p.location ? `<p>${esc(p.location)}</p>` : ''}
                   ${p.phone ? `<p><strong>P:</strong> ${esc(p.phone)}</p>` : ''}
@@ -848,7 +882,7 @@
               ${photoSrc ? `<div class="cv-photo cv-photo--portrait"><img src="${photoSrc}" alt=""></div>` : '<div class="cv-photo cv-photo--portrait cv-photo-placeholder"></div>'}
             </div>
             <div class="cv-hero-about">
-              <h3 class="cv-h">ABOUT ME</h3>
+              <h3 class="cv-h">${lbl('profile', 'ABOUT ME')}</h3>
               <div class="cv-summary">${summary}</div>
             </div>
           </div>
@@ -907,7 +941,7 @@
               <div class="cv-contact-gold">
                 <span class="cv-gold-bar" aria-hidden="true"></span>
                 <div class="cv-contact-details">
-                  <h3 class="cv-contact-h">CONTACT</h3>
+                  <h3 class="cv-contact-h">${lbl('contact', 'CONTACT')}</h3>
                   ${p.location ? `<p class="cv-contact-addr">${esc(p.location)}</p>` : ''}
                   ${p.phone ? `<p class="cv-contact-row"><span class="cv-contact-ico">${ICONS.phone}</span><span>${esc(p.phone)}</span></p>` : ''}
                   ${p.email ? `<p class="cv-contact-row"><span class="cv-contact-ico">${ICONS.email}</span><span>${esc(p.email)}</span></p>` : ''}
@@ -991,7 +1025,7 @@
               </div>
             </div>
             <div class="cv-contact-col">
-              <h3 class="cv-contact-h">CONTACT</h3>
+              <h3 class="cv-contact-h">${lbl('contact', 'CONTACT')}</h3>
               ${p.location ? `<p>${esc(p.location)}</p>` : ''}
               ${p.phone ? `<p><strong>P:</strong> ${esc(p.phone)}</p>` : ''}
               ${p.email ? `<p><strong>E:</strong> ${esc(p.email)}</p>` : ''}
@@ -1052,7 +1086,7 @@
               ${title}
               <div class="cv-rule-accent"></div>
               <div class="cv-contact-box">
-                <h3 class="cv-contact-h">CONTACT</h3>
+                <h3 class="cv-contact-h">${lbl('contact', 'CONTACT')}</h3>
                 <div class="cv-contact-body">
                   ${p.location ? `<p>${esc(p.location)}</p>` : ''}
                   ${p.phone ? `<p><strong>P:</strong> ${esc(p.phone)}</p>` : ''}
@@ -1065,7 +1099,7 @@
               ${photoSrc ? `<div class="cv-photo cv-photo--portrait"><img src="${photoSrc}" alt=""></div>` : '<div class="cv-photo cv-photo--portrait cv-photo-placeholder"></div>'}
             </div>
             <div class="cv-hero-about">
-              <h3 class="cv-h">ABOUT ME</h3>
+              <h3 class="cv-h">${lbl('profile', 'ABOUT ME')}</h3>
               <div class="cv-summary">${summary}</div>
             </div>
           </div>
@@ -1117,7 +1151,7 @@
         if (!html) return '';
         return `
           <section class="cv-section cv-sec-badge" data-section="${key}">
-            <div class="cv-h-badge"><span class="cv-node-icon">${iconSvg}</span><h3 class="cv-h">${titleText}</h3></div>
+            <div class="cv-h-badge"><span class="cv-node-icon">${iconSvg}</span><h3 class="cv-h">${lbl(key, titleText)}</h3></div>
             <div class="cv-body">${html}</div>
           </section>`;
       };
@@ -1133,7 +1167,7 @@
               ${photoSrc ? `<div class="cv-photo"><img src="${photoSrc}" alt=""></div>` : '<div class="cv-photo-placeholder"></div>'}
             </div>
             <div class="cv-contact-box">
-              <h3 class="cv-contact-h">CONTACT</h3>
+              <h3 class="cv-contact-h">${lbl('contact', 'CONTACT')}</h3>
               ${p.location ? `<p>${esc(p.location)}</p>` : ''}
               ${p.phone ? `<p><strong>P:</strong> ${esc(p.phone)}</p>` : ''}
               ${p.email ? `<p><strong>E:</strong> ${esc(p.email)}</p>` : ''}
@@ -1168,16 +1202,16 @@
         if (!html) return '';
         return `
           <section class="cv-section" data-section="${key}">
-            <div class="cv-h-disc"><span class="cv-disc-icon">${iconSvg}</span><h3 class="cv-h">${titleText}</h3></div>
+            <div class="cv-h-disc"><span class="cv-disc-icon">${iconSvg}</span><h3 class="cv-h">${lbl(key, titleText)}</h3></div>
             <div class="cv-body">${html}</div>
           </section>`;
       };
 
       const contactListDisc = [
-        p.phone ? `<li><span class="cv-disc-icon">${ICONS.phone}</span><div><strong>Phone</strong><p>${esc(p.phone)}</p></div></li>` : '',
-        p.website ? `<li><span class="cv-disc-icon">${ICONS.web}</span><div><strong>Website</strong><p>${link(p.website)}</p></div></li>` : '',
-        p.email ? `<li><span class="cv-disc-icon">${ICONS.email}</span><div><strong>Email</strong><p>${esc(p.email)}</p></div></li>` : '',
-        p.location ? `<li><span class="cv-disc-icon">${ICONS.location}</span><div><strong>Location</strong><p>${esc(p.location)}</p></div></li>` : '',
+        p.phone ? `<li><span class="cv-disc-icon">${ICONS.phone}</span><div><strong>${lbl('phone', 'Phone')}</strong><p>${esc(p.phone)}</p></div></li>` : '',
+        p.website ? `<li><span class="cv-disc-icon">${ICONS.web}</span><div><strong>${lbl('website', 'Website')}</strong><p>${link(p.website)}</p></div></li>` : '',
+        p.email ? `<li><span class="cv-disc-icon">${ICONS.email}</span><div><strong>${lbl('email', 'Email')}</strong><p>${esc(p.email)}</p></div></li>` : '',
+        p.location ? `<li><span class="cv-disc-icon">${ICONS.location}</span><div><strong>${lbl('address', 'Location')}</strong><p>${esc(p.location)}</p></div></li>` : '',
       ].filter(Boolean).join('');
 
       body = `
@@ -1189,7 +1223,7 @@
             <h1 class="cv-name">${name}</h1>
             ${title}
             <div class="cv-contact-section">
-              <h3 class="cv-aside-h">CONTACT ME</h3>
+              <h3 class="cv-aside-h">${lbl('contact', 'CONTACT ME')}</h3>
               <ul class="cv-icon-disc-list">${contactListDisc}</ul>
             </div>
             ${section('skills', 'PRO SKILL', progressBarList(d.skills))}
@@ -1203,6 +1237,162 @@
             ${secWithDisc('experience', CANADIAN_ICONS.briefcase, '— EXPERIENCE', splitEntries(d.experience, 'role', 'company'))}
             ${secWithDisc('certificates', CANADIAN_ICONS.trophy, '— WIN AWARDS', splitEntries(d.certificates, 'name', 'issuer'))}
             ${section('projects', 'PROJECTS', datedEntries(d.projects, 'name', 'role'))}
+          </div>
+        </div>`;
+    } else if (template === 'milan') {
+      const milanEntries = (items, titleKey, subKey) => items.filter(hasContent).map((item) => {
+        const when = dateRange(item.start, item.end || item.date);
+        const place = [esc(item[subKey]), esc(item.location), link(item.link)].filter(Boolean).join(' · ');
+        return `
+          <div class="cv-entry">
+            ${when ? `<p class="cv-entry-date">${esc(when)}</p>` : ''}
+            ${item[titleKey] ? `<h4 class="cv-entry-title">${esc(item[titleKey])}</h4>` : ''}
+            ${place ? `<p class="cv-entry-sub">${place}</p>` : ''}
+            ${textBlock(item.description)}
+          </div>`;
+      }).join('');
+
+      const cardSection = (key, titleText, html, variant = 'gray') => {
+        if (!html) return '';
+        return `
+          <section class="cv-section cv-card cv-card--${variant}" data-section="${key}">
+            <h3 class="cv-h">${lbl(key, titleText)}</h3>
+            <div class="cv-body">${html}</div>
+          </section>`;
+      };
+
+      const profileRows = [
+        p.location ? `<li>${ICONS.location}<div><strong>${lbl('address', 'Address')}</strong><span>${esc(p.location)}</span></div></li>` : '',
+        p.email ? `<li>${ICONS.email}<div><strong>${lbl('email', 'Email')}</strong><span>${esc(p.email)}</span></div></li>` : '',
+        p.phone ? `<li>${ICONS.phone}<div><strong>${lbl('phone', 'Phone')}</strong><span>${esc(p.phone)}</span></div></li>` : '',
+        p.website ? `<li>${ICONS.web}<div><strong>${lbl('website', 'Website')}</strong><span>${link(p.website)}</span></div></li>` : '',
+        ...d.socials.filter((s) => String(s.url || '').trim()).map((s) => `<li>${ICONS.link}<div><strong>${esc(s.label || 'Link')}</strong><span>${link(s.url)}</span></div></li>`),
+      ].filter(Boolean).join('');
+
+      const profileCardBody = profileRows ? `<ul class="cv-milan-profile">${profileRows}</ul>` : '';
+
+      body = `
+        <div class="cv-cols">
+          <aside class="cv-aside">
+            ${photoSrc ? `<div class="cv-photo"><img src="${photoSrc}" alt=""></div>` : ''}
+            ${cardSection('contact', 'Profile', profileCardBody, 'tint')}
+            ${cardSection('skills', 'Skills', bulletList(d.skills), 'gray')}
+            ${cardSection('languages', 'Languages', bulletList(d.languages), 'tint')}
+            ${cardSection('hobbies', 'Interests', bulletList(d.hobbies), 'gray')}
+          </aside>
+          <div class="cv-main">
+            <header class="cv-header">
+              <h1 class="cv-name">${name}</h1>
+              ${title}
+              ${summary ? `<div class="cv-milan-summary">${summary}</div>` : ''}
+            </header>
+            ${cardSection('experience', 'Experience', milanEntries(d.experience, 'role', 'company'), 'gray')}
+            ${cardSection('education', 'Education', milanEntries(d.education, 'degree', 'school'), 'tint')}
+            ${cardSection('projects', 'Projects', milanEntries(d.projects, 'name', 'role'), 'gray')}
+            ${cardSection('certificates', 'Certificates', milanEntries(d.certificates, 'name', 'issuer'), 'tint')}
+          </div>
+        </div>`;
+    } else if (template === 'atelier') {
+      const sunburstSvg = `<svg class="cv-sunburst" viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#e8a825" points="50,2 58,30 84,16 69,41 98,50 69,59 84,84 58,70 50,98 42,70 16,84 31,59 2,50 31,41 16,16 42,30"/></svg>`;
+      const diamondSvg = `<svg class="cv-diamond" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1 L15.2 8.8 L23 12 L15.2 15.2 L12 23 L8.8 15.2 L1 12 L8.8 8.8 Z"/></svg>`;
+
+      const fullWords = (p.fullName || '').trim().split(/\s+/).filter(Boolean);
+      const stackedName = fullWords.length > 1
+        ? `${esc(fullWords.slice(0, -1).join(' '))}<br>${esc(fullWords[fullWords.length - 1])}`
+        : name;
+
+      const atelierEduEntries = (items, titleKey, subKey) => items.filter(hasContent).map((item) => {
+        const when = dateRange(item.start, item.end || item.date);
+        const sub = [esc(item[subKey]), esc(item.location), link(item.link)].filter(Boolean).join(' · ');
+        return `
+          <div class="cv-entry">
+            ${item[titleKey] ? `<h4 class="cv-entry-title">${esc(item[titleKey])}</h4>` : ''}
+            <div class="cv-entry-row">
+              <span class="cv-entry-place">${sub}</span>
+              ${when ? `<span class="cv-entry-date">${esc(when)}</span>` : ''}
+            </div>
+            ${textBlock(item.description)}
+          </div>`;
+      }).join('');
+
+      const atelierExpEntries = (items, titleKey, subKey) => items.filter(hasContent).map((item) => {
+        const when = dateRange(item.start, item.end || item.date);
+        const sub = [esc(item[subKey]), esc(item.location), link(item.link)].filter(Boolean).join(' · ');
+        return `
+          <div class="cv-entry cv-entry--bullet">
+            ${item[titleKey] ? `<h4 class="cv-entry-title"><span class="cv-dot" aria-hidden="true">&bull;</span> ${esc(item[titleKey])}</h4>` : ''}
+            <div class="cv-entry-row">
+              <span class="cv-entry-place">${sub}</span>
+              ${when ? `<span class="cv-entry-date">${esc(when)}</span>` : ''}
+            </div>
+            ${textBlock(item.description)}
+          </div>`;
+      }).join('');
+
+      const atelierLangs = (items) => {
+        const clean = items.filter((s) => String(s).trim());
+        if (!clean.length) return '';
+        return `<ul class="cv-atelier-langs">${clean.map((raw) => {
+          const parts = String(raw).split(/\s*(?:—|–|-|:)\s*/);
+          const lang = esc(parts[0] || raw);
+          const level = parts.length > 1 ? esc(parts.slice(1).join(' ')) : '';
+          return `<li><strong>${lang}</strong>${level ? `<span>${level}</span>` : ''}</li>`;
+        }).join('')}</ul>`;
+      };
+
+      const contactRows = [
+        p.email ? `<li>${ICONS.email}<span>${esc(p.email)}</span></li>` : '',
+        p.phone ? `<li>${ICONS.phone}<span>${esc(p.phone)}</span></li>` : '',
+        p.location ? `<li>${ICONS.location}<span>${esc(p.location)}</span></li>` : '',
+        p.website ? `<li>${ICONS.web}<span>${link(p.website)}</span></li>` : '',
+        ...d.socials.filter((s) => String(s.url || '').trim()).map((s) => `<li>${ICONS.link}<span>${link(s.url)}</span></li>`),
+      ].filter(Boolean).join('');
+
+      const ruledSection = (key, titleText, html) => {
+        if (!html) return '';
+        return `
+          <hr class="cv-rule">
+          <section class="cv-section" data-section="${key}">
+            <h3 class="cv-h">${lbl(key, titleText)}</h3>
+            <div class="cv-body">${html}</div>
+          </section>`;
+      };
+
+      const mainSections = [
+        section('education', 'EDUCATION', atelierEduEntries(d.education, 'degree', 'school')),
+        section('experience', 'EXPERIENCE', atelierExpEntries(d.experience, 'role', 'company')),
+        section('projects', 'PROJECTS', atelierExpEntries(d.projects, 'name', 'role')),
+        section('certificates', 'CERTIFICATES', atelierEduEntries(d.certificates, 'name', 'issuer')),
+      ].filter(Boolean).join('<hr class="cv-rule">');
+
+      body = `
+        <div class="cv-cols">
+          <aside class="cv-aside">
+            ${photoSrc ? `
+              <div class="cv-photo-wrap">
+                <div class="cv-photo-box">
+                  <div class="cv-photo"><img src="${photoSrc}" alt=""></div>
+                </div>
+                ${sunburstSvg}
+              </div>` : ''}
+            ${contactRows ? `<ul class="cv-atelier-contacts">${contactRows}</ul>` : ''}
+            ${ruledSection('profile', 'SUMMARY', summary)}
+            ${ruledSection('skills', 'SKILLS', bulletList(d.skills))}
+            ${ruledSection('languages', 'LANGUAGES', atelierLangs(d.languages))}
+            ${ruledSection('hobbies', 'INTERESTS', bulletList(d.hobbies))}
+          </aside>
+          <div class="cv-divider" aria-hidden="true">
+            <span class="cv-divider-line"></span>
+            ${diamondSvg}
+            ${diamondSvg}
+            ${diamondSvg}
+          </div>
+          <div class="cv-main">
+            <header class="cv-header">
+              <h1 class="cv-name">${stackedName}</h1>
+              ${title}
+            </header>
+            ${mainSections}
           </div>
         </div>`;
     } else if (template === 'meridian') {
@@ -1292,7 +1482,7 @@
       body = `
         <header class="cv-band">
           <div class="cv-contact-col">
-            ${contactBlock ? `<h3 class="cv-h">Contact info</h3>${contactBlock}` : ''}
+            ${contactBlock ? `<h3 class="cv-h">${lbl('contact', 'Contact info')}</h3>${contactBlock}` : ''}
           </div>
           <div class="cv-identity"><h1 class="cv-name">${splitName}</h1>${title}</div>
         </header>
@@ -1327,7 +1517,7 @@
           ${textBlock(item.description)}
         </div>`).join('');
 
-      const skillGroups = labelledGroup('//Professional', bulletList(d.skills)) + labelledGroup('//Languages', bulletList(d.languages));
+      const skillGroups = labelledGroup(`//${lbl('skills', 'Professional')}`, bulletList(d.skills)) + labelledGroup(`//${lbl('languages', 'Languages')}`, bulletList(d.languages));
 
       body = `
         <header class="cv-band">
@@ -1353,8 +1543,11 @@
       // Initials in a script face, set faintly behind the name
       const words = (p.fullName || '').trim().split(/\s+/).filter(Boolean);
       const initials = words.length ? esc((words[0][0] + (words.length > 1 ? words[words.length - 1][0] : '')).toUpperCase()) : '';
-      const heading = (text) => `<span class="cv-h-mark">${text[0]}</span>${text.slice(1)}`;
-      const sec = (key, text, html) => section(key, heading(text), html);
+      const heading = (text) => {
+        const t = String(text || '');
+        return t ? `<span class="cv-h-mark">${t[0]}</span>${t.slice(1)}` : '';
+      };
+      const sec = (key, text, html) => section(key, heading(lbl(key, text)), html, true);
 
       body = `
         <header class="cv-header">
@@ -1379,17 +1572,17 @@
         </div>`;
     } else if (template === 'campus') {
       const rows = [
-        ['Address', esc(p.location)],
-        ['Phone', esc(p.phone)],
-        ['Email', esc(p.email)],
-        ['Website', link(p.website)],
+        [lbl('address', 'Address'), esc(p.location)],
+        [lbl('phone', 'Phone'), esc(p.phone)],
+        [lbl('email', 'Email'), esc(p.email)],
+        [lbl('website', 'Website'), link(p.website)],
         ...d.socials.filter((s) => String(s.url || '').trim()).map((s) => [esc(s.label || 'Link'), link(s.url)]),
       ].filter(([, value]) => value);
       const contactRows = rows.length
         ? `<ul class="cv-labelled">${rows.map(([label, value]) => `<li>${label}: <strong>${value}</strong></li>`).join('')}</ul>`
         : '';
       const mail = p.email
-        ? `<p class="cv-mail"><svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2z" fill="currentColor"/><path d="m2 6 10 7 10-7" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.6"/></svg>${esc(p.email)}</p>`
+        ? `<p class="cv-mail">${ICONS.email}${esc(p.email)}</p>`
         : '';
       const bandTone = isLight(color || defaultColor('campus')) ? ' cv-band--light' : '';
 
@@ -1418,10 +1611,10 @@
 
       // Contact as a labelled table
       const rows = [
-        ['Phone', esc(p.phone)],
-        ['Email', esc(p.email)],
-        ['Location', esc(p.location)],
-        ['Website', link(p.website)],
+        [lbl('phone', 'Phone'), esc(p.phone)],
+        [lbl('email', 'Email'), esc(p.email)],
+        [lbl('address', 'Location'), esc(p.location)],
+        [lbl('website', 'Website'), link(p.website)],
         ...d.socials.filter((s) => String(s.url || '').trim()).map((s) => [esc(s.label || 'Link'), link(s.url)]),
       ].filter(([, value]) => value);
       const contactTable = rows.length
@@ -1667,19 +1860,25 @@
       const contactRow = contacts.length
         ? `<p class="cv-contact">${contacts.map((c) => `<span>${c}</span>`).join('')}</p>`
         : '';
+      const sectionMap = {
+        profile: section('profile', 'Profile', summary),
+        experience: section('experience', 'Experience', experience),
+        projects: section('projects', 'Projects', projects),
+        education: section('education', 'Education', education),
+        certificates: section('certificates', 'Certificates', certificates),
+        skills: section('skills', 'Skills', skills),
+        languages: section('languages', 'Languages', languages),
+        hobbies: section('hobbies', 'Hobbies', hobbies),
+      };
       body = `
         <header class="cv-header"><h1 class="cv-name">${name}</h1>${title}${contactRow}</header>
-        ${section('profile', 'Profile', summary)}
-        ${section('experience', 'Experience', experience)}
-        ${section('projects', 'Projects', projects)}
-        ${section('education', 'Education', education)}
-        ${section('certificates', 'Certificates', certificates)}
-        ${section('skills', 'Skills', skills)}
-        ${section('languages', 'Languages', languages)}
-        ${section('hobbies', 'Hobbies', hobbies)}`;
+        ${orderedSections(secOrder, sectionMap)}`;
     }
 
-    return `<div class="cv cv--${template}" style="--cv-accent:${esc(color || defaultColor(template))}">${body}</div>`;
+      return `<div class="cv cv--${template}" style="--cv-accent:${esc(color || defaultColor(template))}">${body}</div>`;
+    } finally {
+      activePresentLabel = prevPresentLabel;
+    }
   }
 
   /* ---------- Pagination ---------- */

@@ -9,8 +9,11 @@
   }
 
   document.getElementById('templateGrid').innerHTML = TEMPLATES.map((t) => `
-    <a class="template-card" href="/templates" data-reveal>
-      <div data-thumb="${t.id}"></div>
+    <a class="template-card" href="/resumes/create?template=${encodeURIComponent(t.id)}" data-reveal>
+      <div class="template-card-media">
+        <div data-thumb="${t.id}"${t.color ? ` data-color="${t.color}"` : ''}></div>
+        <span class="template-card-cta">Use this template</span>
+      </div>
       <h3>${t.name}</h3>
       <p class="muted">${t.description}</p>
     </a>`).join('');

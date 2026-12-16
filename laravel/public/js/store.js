@@ -143,6 +143,7 @@
       projects: [],
       certificates: [],
       hobbies: [],
+      labels: {},
     };
   }
 
@@ -186,14 +187,14 @@
       return resume;
     },
 
-    /* Next automatic name for this user: hresume_001, hresume_002, … (older resume_### names count too) */
+    /* Next automatic name for this user: nootaresume_001, nootaresume_002, … (older resume_### names count too) */
     nextTitle(userId) {
       const numbers = this.all(userId)
         .map((r) => /^h?resume_(\d+)$/i.exec(r.title))
         .filter(Boolean)
         .map((match) => Number(match[1]));
       const next = (numbers.length ? Math.max(...numbers) : 0) + 1;
-      return `hresume_${String(next).padStart(3, '0')}`;
+      return `nootaresume_${String(next).padStart(3, '0')}`;
     },
 
     duplicate(id, userId) {

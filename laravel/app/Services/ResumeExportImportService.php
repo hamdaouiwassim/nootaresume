@@ -14,7 +14,7 @@ class ResumeExportImportService
     {
         return [
             'version' => '2.0',
-            'generator' => 'HResume',
+            'generator' => 'NootaResume',
             'exported_at' => now()->toIso8601String(),
             'title' => $resume->title,
             'template' => $resume->template ?? 'classic',
@@ -232,7 +232,7 @@ class ResumeExportImportService
     }
 
     /**
-     * Normalize incoming JSON data whether it is from HResume or standard jsonresume.org.
+     * Normalize incoming JSON data whether it is from NootaResume or standard jsonresume.org.
      */
     public function normalizeImportData(array $raw): array
     {
@@ -241,25 +241,25 @@ class ResumeExportImportService
         $color = $raw['color'] ?? '#3b82f6';
         $pageBreaks = $raw['pageBreaks'] ?? [];
 
-        // Check if raw is already an HResume bundle
+        // Check if raw is already an NootaResume bundle
         if (isset($raw['data']) && is_array($raw['data']) && (isset($raw['data']['personal']) || isset($raw['data']['experience']))) {
             return [
                 'title' => $title,
                 'template' => $template,
                 'color' => $color,
                 'pageBreaks' => $pageBreaks,
-                'data' => $this->sanitizeHResumeData($raw['data']),
+                'data' => $this->sanitizeNootaResumeData($raw['data']),
             ];
         }
 
-        // Check if root has HResume structure directly
+        // Check if root has NootaResume structure directly
         if (isset($raw['personal']) || isset($raw['experience'])) {
             return [
                 'title' => $title,
                 'template' => $template,
                 'color' => $color,
                 'pageBreaks' => $pageBreaks,
-                'data' => $this->sanitizeHResumeData($raw),
+                'data' => $this->sanitizeNootaResumeData($raw),
             ];
         }
 
@@ -274,7 +274,7 @@ class ResumeExportImportService
             'template' => $template,
             'color' => $color,
             'pageBreaks' => $pageBreaks,
-            'data' => $this->sanitizeHResumeData($raw['data'] ?? []),
+            'data' => $this->sanitizeNootaResumeData($raw['data'] ?? []),
         ];
     }
 
@@ -434,9 +434,9 @@ class ResumeExportImportService
     }
 
     /**
-     * Ensure standard schema structure and array fields for HResume.
+     * Ensure standard schema structure and array fields for NootaResume.
      */
-    protected function sanitizeHResumeData(array $data): array
+    protected function sanitizeNootaResumeData(array $data): array
     {
         return [
             'personal' => array_merge([
@@ -457,6 +457,7 @@ class ResumeExportImportService
             'socials' => (array) ($data['socials'] ?? []),
             'projects' => (array) ($data['projects'] ?? []),
             'certificates' => (array) ($data['certificates'] ?? []),
+            'labels' => (array) ($data['labels'] ?? []),
         ];
     }
 }

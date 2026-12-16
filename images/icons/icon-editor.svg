@@ -1,20 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">
-  <!-- Feature Icon: Resume Editor & Content Builder -->
-  <!-- Document Sheet -->
-  <path d="M 14,8 L 36,8 L 46,18 L 46,56 A 4,4 0 0,1 42,60 L 14,60 A 4,4 0 0,1 10,56 L 10,12 A 4,4 0 0,1 14,8 Z" 
-        fill="#18181B" />
-  <!-- Signature Dog-Ear Fold -->
-  <polygon points="36,8 46,18 36,18" fill="#475569" />
-  <line x1="36" y1="8" x2="46" y2="18" stroke="#64748B" stroke-width="1" />
-
-  <!-- Document Lines -->
-  <rect x="17" y="24" width="18" height="3" rx="1.5" fill="#F8FAFC" />
-  <rect x="17" y="32" width="22" height="3" rx="1.5" fill="#F8FAFC" opacity="0.8" />
-  <rect x="17" y="40" width="14" height="3" rx="1.5" fill="#F8FAFC" opacity="0.8" />
-
-  <!-- Drafting Stylus / Pencil Accent -->
-  <g transform="translate(36, 32) rotate(45)">
-    <rect x="-3" y="-14" width="6" height="20" rx="2" fill="#475569" stroke="#F8FAFC" stroke-width="1.5" />
-    <polygon points="-3,6 3,6 0,11" fill="#18181B" stroke="#F8FAFC" stroke-width="1.5" />
-  </g>
+<svg width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M14.3632 5.65156L15.8431 4.17157C16.6242 3.39052 17.8905 3.39052 18.6716 4.17157L20.0858 5.58579C20.8668 6.36683 20.8668 7.63316 20.0858 8.41421L18.6058 9.8942M14.3632 5.65156L4.74749 15.2672C4.41542 15.5993 4.21079 16.0376 4.16947 16.5054L3.92738 19.2459C3.87261 19.8659 4.39148 20.3848 5.0115 20.33L7.75191 20.0879C8.21972 20.0466 8.65806 19.8419 8.99013 19.5099L18.6058 9.8942M14.3632 5.65156L18.6058 9.8942" stroke="#18181B" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

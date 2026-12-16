@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 212" width="100%" height="100%" fill="none">
+  <!-- HResume: The Folded 'H' Brand Loader (Dark Mode - Off-White) -->
+  <defs>
+    <filter id="loaderShadowDark" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+    
+    <!-- Off-white satin left stem gradient -->
+    <linearGradient id="ldLeftStemDark" x1="45" y1="20" x2="85" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+
+    <!-- Receding off-white right stem gradient -->
+    <linearGradient id="ldRightStemDark" x1="125" y1="20" x2="165" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f1f5f9" />
+      <stop offset="50%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+
+    <!-- Luminous crossing fold gradient -->
+    <linearGradient id="ldCrossFoldDark" x1="40" y1="65" x2="160" y2="135" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="40%" stop-color="#f8fafc" />
+      <stop offset="70%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+
+    <!-- Glowing runner gradient -->
+    <linearGradient id="ldRunnerGradDark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.2" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
+    </linearGradient>
+
+    <!-- Ambient glow filter -->
+    <filter id="glowDark" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <style>
+    /* Monogram organic breathing */
+    .h-loader-monogram {
+      transform-origin: 104px 100px;
+      animation: hBreatheDark 2.4s ease-in-out infinite;
+    }
+    
+    /* Flowing light wave across ribbon paths */
+    .h-leg-left-dark {
+      animation: hWaveLeftDark 2.4s ease-in-out infinite;
+    }
+    .h-fold-band-dark {
+      animation: hWaveFoldDark 2.4s ease-in-out infinite;
+    }
+    .h-leg-right-dark {
+      animation: hWaveRightDark 2.4s ease-in-out infinite;
+    }
+
+    /* Crest highlight dash pulse */
+    .h-loader-crest-dark {
+      stroke-dasharray: 120;
+      animation: hCrestDrawDark 2.4s ease-in-out infinite;
+    }
+
+    /* Indeterminate progress runner */
+    .h-progress-runner-dark {
+      animation: hRunnerDark 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes hBreatheDark {
+      0%, 100% { transform: scale(0.97); }
+      50% { transform: scale(1.02); }
+    }
+
+    @keyframes hWaveLeftDark {
+      0%, 100% { opacity: 0.88; filter: drop-shadow(0 0 0 rgba(255,255,255,0)); }
+      25% { opacity: 1; filter: drop-shadow(0 0 10px rgba(255,255,255,0.45)); }
+      50% { opacity: 0.88; }
+    }
+
+    @keyframes hWaveFoldDark {
+      0%, 20%, 100% { opacity: 0.9; }
+      50% { opacity: 1; filter: drop-shadow(0 0 14px rgba(255,255,255,0.55)); }
+      80% { opacity: 0.9; }
+    }
+
+    @keyframes hWaveRightDark {
+      0%, 45%, 100% { opacity: 0.88; }
+      75% { opacity: 1; filter: drop-shadow(0 0 10px rgba(255,255,255,0.45)); }
+    }
+
+    @keyframes hCrestDrawDark {
+      0% { stroke-dashoffset: 120; opacity: 0.4; }
+      50% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: -120; opacity: 0.4; }
+    }
+
+    @keyframes hRunnerDark {
+      0% { transform: translateX(-40px); }
+      100% { transform: translateX(120px); }
+    }
+  </style>
+
+  <!-- Ambient Glow Aura behind H -->
+  <circle cx="104" cy="100" r="70" fill="#ffffff" opacity="0.05" filter="url(#glowDark)" />
+
+  <!-- Animated Monogram Group -->
+  <g class="h-loader-monogram">
+    <!-- Left Leg Background Turn -->
+    <path class="h-leg-left-dark" d="M 45 42 C 45 28 58 22 72 22 L 86 22 L 86 178 L 52 178 C 47 178 45 174 45 168 Z" fill="url(#ldLeftStemDark)" />
+    
+    <!-- Right Leg Loop Turn -->
+    <path class="h-leg-right-dark" d="M 126 22 L 155 22 C 160 22 163 26 163 32 L 163 160 C 163 174 150 178 136 178 L 122 178 Z" fill="url(#ldRightStemDark)" />
+
+    <!-- Dynamic Overlapping Fold Band forming the 'H' Bar -->
+    <path class="h-fold-band-dark" d="M 45 46 C 45 34 54 26 66 26 C 76 26 84 34 84 46 L 76 102 C 76 108 80 114 86 116 L 152 70 C 158 66 163 71 163 78 L 140 174 C 137 178 131 178 126 174 L 118 128 C 117 122 113 118 107 116 L 55 142 C 49 145 45 140 45 134 Z" 
+          fill="url(#ldCrossFoldDark)" filter="url(#loaderShadowDark)" />
+
+    <!-- Beveled Highlight Crest with dynamic drawing stroke -->
+    <path class="h-loader-crest-dark" d="M 68 28 L 84 102 L 156 70" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 126 174 L 118 128 L 55 142" stroke="#64748b" stroke-width="1.2" stroke-linecap="round" opacity="0.6" />
+  </g>
+
+  <!-- Indeterminate Progress Track underneath -->
+  <g id="progressBarGroupDark">
+    <clipPath id="progressClipDark">
+      <rect x="52" y="196" width="104" height="4" rx="2" />
+    </clipPath>
+    <!-- Track background -->
+    <rect x="52" y="196" width="104" height="4" rx="2" fill="#1e2430" />
+    <!-- Sliding runner -->
+    <g clip-path="url(#progressClipDark)">
+      <rect class="h-progress-runner-dark" x="52" y="196" width="50" height="4" rx="2" fill="url(#ldRunnerGradDark)" />
+    </g>
+  </g>
+</svg>

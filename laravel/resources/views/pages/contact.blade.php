@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Contact — HResume')
-@section('meta_description', 'Get in touch with the HResume team.')
+@section('title', 'Contact — NootaResume')
+@section('meta_description', 'Get in touch with the NootaResume team.')
 @section('page_name', 'contact')
 
 @section('content')
@@ -19,7 +19,7 @@
         <div class="contact-info">
           <div>
             <h2>Email</h2>
-            <p><a href="mailto:hello@hresume.app">hello@hresume.app</a></p>
+            <p><a href="mailto:hello@nootaresume.com">hello@nootaresume.com</a></p>
           </div>
           <div>
             <h2>Common questions</h2>

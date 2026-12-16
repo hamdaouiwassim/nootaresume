@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Edit Blog Post — Admin HResume')
+@section('title', 'Edit Blog Post — Admin NootaResume')
 
 @push('styles')
   <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">

@@ -1,9 +1,44 @@
 @extends('layouts.app')
 
-@section('title', 'Account Settings — HResume')
+@section('title', 'Account Settings — NootaResume')
 @section('page_name', 'account')
 
 @section('content')
+  <style>
+    .settings.account-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: stretch;
+      max-width: 100%;
+      width: 100%;
+    }
+    .settings.account-cards > .settings-card {
+      flex: 1 1 440px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .settings.account-cards > .settings-card > form.form {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .settings.account-cards .card-actions {
+      margin-top: auto;
+      padding-top: 20px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 640px) {
+      .settings.account-cards > .settings-card {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+
   <main class="container page" style="min-height: 80vh; padding-top: 36px; padding-bottom: 64px;">
     <div class="page-head" style="margin-bottom: 28px;">
       <div>
@@ -12,7 +47,7 @@
       </div>
     </div>
 
-    <div class="settings" style="display: flex; flex-direction: column; gap: 32px; max-width: 680px;">
+    <div class="settings account-cards">
       <!-- Profile Card -->
       <section class="card settings-card" style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 28px;">
         <h2 style="font-size: 20px; margin: 0 0 6px;">Profile</h2>
@@ -49,26 +84,120 @@
             </div>
           </div>
 
-          <button type="submit" class="btn btn-secondary" style="margin-top: 20px;">Save profile</button>
+          <div class="card-actions">
+            <button type="submit" class="btn btn-secondary">Save profile</button>
+          </div>
         </form>
+      </section>
+
+      <!-- Subscription & Plan Card -->
+      <section class="card settings-card" style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 28px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+          <h2 style="font-size: 20px; margin: 0;">Subscription &amp; Billing</h2>
+          @if($user->isPro())
+            <span style="background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.05em;">Pro Active</span>
+          @else
+            <span style="background: #f1f5f9; border: 1px solid #e2e8f0; color: #475569; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.05em;">Free Plan</span>
+          @endif
+        </div>
+        <p class="muted" style="margin: 0 0 20px;">Manage your membership, billing cycle, and template permissions.</p>
+
+        @if($user->isPro() || !empty($user->unlocked_template_slugs))
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span style="font-size: 14px; font-weight: 600; color: #1e293b;">
+                @if($user->has_lifetime_access || $user->subscription_plan === 'lifetime')
+                  Lifetime Career Pass (Permanent Access)
+                @elseif($user->hasActiveSprint())
+                  14-Day Career Sprint (Active)
+                @elseif($user->subscription_plan === 'annual')
+                  Professional Annual Plan ($65/year)
+                @elseif($user->subscription_plan === 'monthly')
+                  Professional Monthly Plan ($9/month)
+                @elseif(!empty($user->unlocked_template_slugs))
+                  Single Template Passes
+                @else
+                  Pro Plan Active
+                @endif
+              </span>
+              <span style="font-size: 13px; color: #10b981; font-weight: 600;">
+                @if($user->has_lifetime_access || $user->hasActiveSprint() || $user->is_pro)
+                  All Templates &amp; ATS Unlocked
+                @else
+                  {{ count($user->unlocked_template_slugs ?? []) }} Custom Design(s) Unlocked
+                @endif
+              </span>
+            </div>
+            <p style="font-size: 13px; color: #64748b; margin: 0 0 8px;">
+              @if($user->has_lifetime_access || $user->subscription_plan === 'lifetime')
+                You have permanent lifetime access. Unlimited PDF downloads forever.
+              @elseif($user->sprint_expires_at && $user->hasActiveSprint())
+                Current Career Sprint ends on <strong>{{ $user->sprint_expires_at->format('F j, Y g:i A') }}</strong>. Never auto-renews.
+              @elseif($user->pro_expires_at)
+                Current billing period ends on <strong>{{ $user->pro_expires_at->format('F j, Y') }}</strong>.
+              @else
+                Active access managed securely via Dodo Payments.
+              @endif
+            </p>
+            <div style="font-size: 12.5px; color: #475569; display: flex; gap: 16px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0;">
+              <span><strong>AI Credits:</strong> {{ $user->ai_credits ?? 3 }} remaining</span>
+              @if(!empty($user->unlocked_template_slugs))
+                <span><strong>Unlocked:</strong> {{ implode(', ', $user->unlocked_template_slugs) }}</span>
+              @endif
+            </div>
+          </div>
+
+          <div class="card-actions">
+            @if((!empty($user->dodo_subscription_id) || !empty($user->paddle_subscription_id)) && $user->subscription_plan !== 'lifetime')
+              <form action="{{ route('billing.cancel') }}" method="POST" onsubmit="return confirm('Are you sure you want to cancel your recurring subscription? You will retain access until the end of your billing cycle.');">
+                @csrf
+                <button type="submit" class="btn btn-secondary btn-sm" style="color: #ef4444; border-color: #fca5a5;">Cancel Subscription</button>
+              </form>
+            @endif
+            <button type="button" onclick="openPaywallModal()" class="btn btn-primary btn-sm" style="background: #4f46e5; color: #ffffff;">Add Sprint or Lifetime</button>
+            <a href="{{ route('pricing') }}" class="btn btn-ghost btn-sm">View All Passes</a>
+          </div>
+        @else
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; margin-bottom: 20px;">
+            <p style="font-size: 14px; color: #334155; margin: 0; line-height: 1.5;">
+              You are currently on the <strong>Free Plan</strong> with the standard Classic Minimal template ({{ 1 - min(1, $user->free_downloads_used) }} free export remaining) and <strong>{{ $user->ai_credits ?? 3 }} AI credits</strong>. Unlock a single template, a 14-day sprint, or lifetime all-access.
+            </p>
+          </div>
+
+          <div class="card-actions">
+            <button type="button" onclick="openPaywallModal()" class="btn btn-primary btn-sm" style="background: #4f46e5; color: #ffffff;">Unlock Passes</button>
+            <a href="{{ route('pricing') }}" class="btn btn-ghost btn-sm">View All Passes</a>
+          </div>
+        @endif
+
+        <x-checkout-modal />
       </section>
 
       <!-- Password Card -->
       <section class="card settings-card" style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 28px;">
         <h2 style="font-size: 20px; margin: 0 0 6px;">Security</h2>
-        <p class="muted" style="margin: 0 0 20px;">Update your password to keep your account secure.</p>
+        @if($user->password)
+          <p class="muted" style="margin: 0 0 20px;">Update your password to keep your account secure.</p>
+        @else
+          <p class="muted" style="margin: 0 0 20px;">
+            You registered via <strong>{{ ucfirst($user->oauth_provider ?: 'Social OAuth') }}</strong> and have no password set. Create one below to enable email &amp; password sign-in.
+          </p>
+        @endif
         
         <form action="{{ route('account.password') }}" method="POST" class="form">
           @csrf
           @method('PUT')
 
-          <div class="field">
-            <label for="current_password">Current password</label>
-            <input id="current_password" name="current_password" type="password" required>
-          </div>
+          @if($user->password)
+            <div class="field">
+              <label for="current_password">Current password</label>
+              <input id="current_password" name="current_password" type="password" required>
+            </div>
+          @endif
+
           <div class="grid-2">
             <div class="field">
-              <label for="password">New password</label>
+              <label for="password">{{ $user->password ? 'New password' : 'Create password' }}</label>
               <input id="password" name="password" type="password" required minlength="6">
             </div>
             <div class="field">
@@ -76,7 +205,11 @@
               <input id="password_confirmation" name="password_confirmation" type="password" required>
             </div>
           </div>
-          <button type="submit" class="btn btn-secondary" style="margin-top: 14px;">Update password</button>
+          <div class="card-actions">
+            <button type="submit" class="btn btn-secondary">
+              {{ $user->password ? 'Update password' : 'Set password' }}
+            </button>
+          </div>
         </form>
       </section>
 
@@ -85,10 +218,12 @@
         <h2 style="font-size: 20px; color: #dc2626; margin: 0 0 6px;">Danger Zone</h2>
         <p class="muted" style="margin: 0 0 20px;">Permanently delete your account and all associated resumes.</p>
         
-        <form action="{{ route('account.destroy') }}" method="POST" onsubmit="return confirm('Are you absolutely sure? This will delete all your resumes permanently.');">
+        <form action="{{ route('account.destroy') }}" method="POST" class="form" onsubmit="return confirm('Are you absolutely sure? This will delete all your resumes permanently.');">
           @csrf
           @method('DELETE')
-          <button type="submit" class="btn btn-secondary" style="color: #dc2626; border-color: #fecaca;">Delete my account</button>
+          <div class="card-actions">
+            <button type="submit" class="btn btn-secondary" style="color: #dc2626; border-color: #fecaca;">Delete my account</button>
+          </div>
         </form>
       </section>
     </div>

@@ -69,6 +69,31 @@ class AuthController extends Controller
 
         Auth::login($user);
 
+        // Convert guest resume draft from session or form input if present
+        $draft = session()->pull('guest_resume');
+        if (!$draft && $request->filled('guest_resume')) {
+            $decoded = json_decode($request->input('guest_resume'), true);
+            if (is_array($decoded)) {
+                $draft = $decoded;
+            }
+        }
+
+        if ($draft && is_array($draft) && !empty($draft['data'])) {
+            $resume = \App\Models\Resume::create([
+                'user_id' => $user->id,
+                'title' => $draft['title'] ?? 'My First Resume',
+                'name' => $draft['title'] ?? 'My First Resume',
+                'template' => $draft['template'] ?? 'classic',
+                'color' => $draft['color'] ?? '#3b82f6',
+                'section_order' => $draft['section_order'] ?? null,
+                'data' => $draft['data'] ?? [],
+            ]);
+
+            app(\App\Services\ResumeSyncService::class)->syncToRelational($resume);
+
+            return redirect()->route('resumes.edit', $resume)->with('success', 'Your resume draft was saved to your new account!');
+        }
+
         return redirect()->route('resumes.index');
     }
 

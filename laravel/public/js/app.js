@@ -115,7 +115,7 @@
     });
   }
 
-  /* Creates a resume with an automatic name (hresume_001, …) and opens it in the editor. */
+  /* Creates a resume with an automatic name (nootaresume_001, …) and opens it in the editor. */
   function createResume(user, { template, color, sample = false }) {
     const { SAMPLE, defaultColor } = window.CVRender;
     let data = window.CVM.emptyData();
@@ -157,7 +157,7 @@
     return true;
   }
 
-  /* Large dialog for picking a template. The resume gets an automatic name (hresume_001, …). */
+  /* Large dialog for picking a template. The resume gets an automatic name (nootaresume_001, …). */
   function openCreateDialog(user) {
     const { TEMPLATES, SAMPLE, mountThumb } = window.CVRender;
     const dialog = createDialog(`

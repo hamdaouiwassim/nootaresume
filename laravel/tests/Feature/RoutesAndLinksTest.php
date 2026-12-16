@@ -16,6 +16,8 @@ class RoutesAndLinksTest extends TestCase
     {
         $this->get('/')->assertStatus(200);
         $this->get('/templates')->assertStatus(200);
+        $this->get('/pricing')->assertStatus(200)->assertSee('Pricing Plans');
+        $this->get('/about')->assertStatus(200)->assertSee('About NootaResume');
         $this->get('/blog')->assertStatus(200);
         $this->get('/contact')->assertStatus(200);
         $this->get('/privacy')->assertStatus(200);
@@ -30,6 +32,8 @@ class RoutesAndLinksTest extends TestCase
     {
         $this->get('/index.html')->assertRedirect('/');
         $this->get('/templates.html')->assertRedirect('/templates');
+        $this->get('/pricing.html')->assertRedirect('/pricing');
+        $this->get('/about.html')->assertRedirect('/about');
         $this->get('/dashboard.html')->assertRedirect('/resumes');
         $this->get('/resumes.html')->assertRedirect('/resumes');
         $this->get('/account.html')->assertRedirect('/account');
@@ -62,8 +66,8 @@ class RoutesAndLinksTest extends TestCase
         $this->get('/resumes/create?template=modern&color=%2310b981')
             ->assertRedirect(route('editor.guest', ['template' => 'modern', 'color' => '#10b981']));
 
-        // Authenticated user creates resume and redirects to editor
-        $user = User::factory()->create();
+        // Authenticated PRO user creates resume and redirects to editor
+        $user = User::factory()->create(['is_pro' => true]);
         $response = $this->actingAs($user)->get('/resumes/create?template=executive&color=%230f3a5c&title=My+Executive+CV');
         
         $resume = Resume::where('user_id', $user->id)->first();

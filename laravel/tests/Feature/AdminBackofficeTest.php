@@ -198,7 +198,7 @@ class AdminBackofficeTest extends TestCase
             'name' => 'Alice Johnson',
             'email' => 'alice@example.com',
             'subject' => 'Partnership question',
-            'message' => 'Hello, I would like to partner with HResume.',
+            'message' => 'Hello, I would like to partner with NootaResume.',
         ]);
 
         $listResponse = $this->actingAs($admin)->get(route('admin.contacts.index'));
@@ -208,7 +208,7 @@ class AdminBackofficeTest extends TestCase
 
         $showResponse = $this->actingAs($admin)->get(route('admin.contacts.show', $contact));
         $showResponse->assertStatus(200);
-        $showResponse->assertSee('Hello, I would like to partner with HResume.');
+        $showResponse->assertSee('Hello, I would like to partner with NootaResume.');
         $showResponse->assertSee('alice@example.com');
     }
 

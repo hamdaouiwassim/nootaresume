@@ -125,3 +125,52 @@
 
   window.matchMedia('(min-width: 961px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 })();
+
+/* ---------- HLoader Global Brand Loader ---------- */
+window.HLoader = {
+  overlayEl: null,
+  _getIconSrc(isDark) {
+    const filename = isDark ? 'hresume-loader-dark.svg' : 'hresume-loader.svg';
+    if (window.location.protocol === 'file:') {
+      return (window.location.pathname.includes('/laravel/public/') ? 'images/logos/' : 'laravel/public/images/logos/') + filename;
+    }
+    return '/images/logos/' + filename;
+  },
+  show(message = 'Loading...', isDark = false) {
+    const iconSrc = this._getIconSrc(isDark);
+    if (!this.overlayEl) {
+      this.overlayEl = document.createElement('div');
+      this.overlayEl.className = 'h-loader-overlay';
+      this.overlayEl.innerHTML = `
+        <div class="h-loader">
+          <div class="h-loader-icon ${isDark ? 'h-loader-icon-dark' : ''}">
+            <img src="${iconSrc}" alt="Loading..." class="h-loader-img">
+          </div>
+          <div class="h-loader-text">${message}</div>
+        </div>
+      `;
+      document.body.appendChild(this.overlayEl);
+    } else {
+      const icon = this.overlayEl.querySelector('.h-loader-icon');
+      const img = this.overlayEl.querySelector('.h-loader-img');
+      const text = this.overlayEl.querySelector('.h-loader-text');
+      if (icon) icon.className = `h-loader-icon ${isDark ? 'h-loader-icon-dark' : ''}`;
+      if (img) img.src = iconSrc;
+      if (text) text.textContent = message;
+    }
+    this.overlayEl.classList.toggle('dark-mode', isDark);
+    requestAnimationFrame(() => this.overlayEl.classList.add('is-active'));
+  },
+  setText(message) {
+    if (this.overlayEl) {
+      const text = this.overlayEl.querySelector('.h-loader-text');
+      if (text) text.textContent = message;
+    }
+  },
+  hide() {
+    if (this.overlayEl) {
+      this.overlayEl.classList.remove('is-active');
+    }
+  }
+};
+

@@ -251,6 +251,20 @@ class TemplateSeeder extends Seeder
                 'category' => 'Canadian',
                 'preview_image_url' => '/storage/templates/quebec.png',
             ],
+            [
+                'name' => 'Milan',
+                'slug' => 'milan',
+                'description' => 'Modular bento-card grid with portrait photo, tinted profile and soft gray experience cards.',
+                'category' => 'Modern',
+                'preview_image_url' => '/images/template24.webp',
+            ],
+            [
+                'name' => 'Atelier',
+                'slug' => 'atelier',
+                'description' => 'Editorial ivory canvas with framed portrait, sunburst accent, diamond divider and classical serif headings.',
+                'category' => 'Creative',
+                'preview_image_url' => '/images/template25.png',
+            ],
         ];
 
         foreach ($templates as $data) {

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'HResume — Free Professional Resume Builder')
+@section('title', 'NootaResume — Free Professional Resume Builder')
 @section('page_name', 'home')
 
 @section('content')
@@ -20,7 +20,7 @@
           <div class="hero-cta" data-reveal>
             <a href="{{ auth()->check() ? route('resumes.index') : route('register') }}" class="btn btn-primary btn-lg btn-shine" data-cta>
               Create your resume
-              <svg class="btn-arrow" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <x-icon name="arrow-right" size="18" class="btn-arrow" />
             </a>
             <a href="{{ route('templates.index') }}" class="btn btn-secondary btn-lg">View templates</a>
           </div>
@@ -37,7 +37,7 @@
 
             <div class="float-chip float-chip--pdf">
               <span class="chip-icon chip-icon--green">
-                <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m5 10.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <x-icon name="check" size="16" />
               </span>
               <span><strong>PDF ready</strong><span class="muted">A4 · print quality</span></span>
             </div>
@@ -49,7 +49,7 @@
 
             <div class="float-chip float-chip--typing" aria-hidden="true">
               <span class="chip-icon">
-                <svg viewBox="0 0 20 20" width="16" height="16"><path d="M4 16h3l8.5-8.5a2.1 2.1 0 0 0-3-3L4 13v3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                <x-icon name="edit-pencil" size="16" />
               </span>
               <span class="typing" id="heroTyping"></span>
             </div>
@@ -58,7 +58,18 @@
       </div>
     </section>
 
-    <section class="stats-strip" aria-label="HResume at a glance">
+    <section id="templates" class="section section--alt">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2>Templates</h2>
+          <p class="muted">Clean, readable layouts that work for any industry.</p>
+        </div>
+        <div class="template-grid" id="templateGrid"></div>
+        <p class="section-more"><a href="{{ route('templates.index') }}" class="btn btn-secondary">Browse all templates</a></p>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="NootaResume at a glance">
       <div class="container stats-strip-inner">
         <div class="stat-item" data-reveal>
           <div class="stat-icon-badge">
@@ -92,8 +103,8 @@
             <img src="{{ asset('images/icons/stat-privacy.svg') }}" alt="" width="26" height="26">
           </div>
           <div class="stat-content">
-            <strong><span data-count="0">0</span></strong>
-            <span class="muted">Data sent to servers</span>
+            <strong><span data-count="100">0</span>%</strong>
+            <span class="muted">Private & Secure Cloud</span>
           </div>
         </div>
       </div>
@@ -108,7 +119,7 @@
         <div class="steps steps--connected" data-reveal-trigger>
           <div class="step" data-reveal>
             <span class="step-icon">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Zm0 0v5h5M9 13h6m-6 4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <x-icon name="page" size="22" />
             </span>
             <span class="step-num">01</span>
             <h3>Add your details</h3>
@@ -116,7 +127,7 @@
           </div>
           <div class="step" data-reveal>
             <span class="step-icon">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              <x-icon name="view-grid" size="22" />
             </span>
             <span class="step-num">02</span>
             <h3>Choose a template</h3>
@@ -124,7 +135,7 @@
           </div>
           <div class="step" data-reveal>
             <span class="step-icon">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <x-icon name="download" size="22" />
             </span>
             <span class="step-num">03</span>
             <h3>Download as PDF</h3>
@@ -143,42 +154,42 @@
         <div class="features">
           <div class="feature" data-reveal>
             <span class="feature-icon" style="--c:#2f54eb">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+              <x-icon name="eye" size="22" />
             </span>
             <h3>Live preview</h3>
             <p class="muted">See every change on the page as you type. What you see is what you download.</p>
           </div>
           <div class="feature" data-reveal>
             <span class="feature-icon" style="--c:#a43ad8">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1.5" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1.5" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1.5" fill="currentColor"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+              <x-icon name="palette" size="22" />
             </span>
             <h3>Templates &amp; colors</h3>
             <p class="muted">Try a new layout or accent color in one click. Your content reflows automatically.</p>
           </div>
           <div class="feature" data-reveal>
             <span class="feature-icon" style="--c:#0f766e">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+              <x-icon name="copy" size="22" />
             </span>
             <h3>Multiple versions</h3>
             <p class="muted">Duplicate a resume and tailor it for each role you apply to.</p>
           </div>
           <div class="feature" data-reveal>
             <span class="feature-icon" style="--c:#b45309">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+              <x-icon name="lock" size="22" />
             </span>
             <h3>Private by default</h3>
             <p class="muted">Your resumes are stored safely and securely. Full control over your data.</p>
           </div>
           <div class="feature" data-reveal>
             <span class="feature-icon" style="--c:#9f1239">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <x-icon name="user" size="22" />
             </span>
             <h3>Photo support</h3>
             <p class="muted">Add a profile photo to templates designed to show one.</p>
           </div>
           <div class="feature" data-reveal>
             <span class="feature-icon" style="--c:#1f2937">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              <x-icon name="printer" size="22" />
             </span>
             <h3>Print-ready PDF</h3>
             <p class="muted">Clean A4 output that looks just as sharp on paper as on screen.</p>
@@ -187,22 +198,11 @@
       </div>
     </section>
 
-    <section id="templates" class="section section--alt">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <h2>Templates</h2>
-          <p class="muted">Clean, readable layouts that work for any industry.</p>
-        </div>
-        <div class="template-grid" id="templateGrid"></div>
-        <p class="section-more"><a href="{{ route('templates.index') }}" class="btn btn-secondary">Browse all 33 templates</a></p>
-      </div>
-    </section>
-
     <section id="testimonials" class="section">
       <div class="container">
         <div class="section-head" data-reveal>
           <h2>What people say</h2>
-          <p class="muted">Job seekers who built their resume with HResume.</p>
+          <p class="muted">Job seekers who built their resume with NootaResume.</p>
         </div>
         <div class="testimonials">
           @forelse($reviews as $rev)
@@ -270,7 +270,7 @@
               </div>
               <div style="margin-bottom: 18px;">
                 <label style="display: block; font-weight: 500; font-size: 14px; margin-bottom: 4px;">Your Review</label>
-                <textarea name="comment" rows="3" placeholder="How did HResume help your job search?" required style="width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px;"></textarea>
+                <textarea name="comment" rows="3" placeholder="How did NootaResume help your job search?" required style="width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px;"></textarea>
               </div>
               <div style="display: flex; gap: 8px; justify-content: flex-end;">
                 <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('reviewDialog').close()">Cancel</button>
@@ -286,23 +286,32 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <h2>Questions</h2>
+          <p class="muted">Everything you need to know about building resumes, cover letters, and work certificates.</p>
         </div>
         <div class="faq" data-reveal>
-          <details>
-            <summary>Is HResume free?</summary>
-            <p>Yes. You can create, edit and download as many resumes as you like.</p>
+          <details open>
+            <summary>Is NootaResume free, and how do paid passes work?</summary>
+            <p>You can build, customize, and preview your resume across 35+ templates for free, plus download 1 free ATS PDF on the Classic template and export JSON/plain-text anytime. When you're ready to unlock more designs or features, choose a one-time pass powered by Dodo Payments: a <strong>Single Template Pass ($2.99)</strong>, a non-renewing <strong>14-Day Career Sprint ($6.99)</strong>, or the <strong>Lifetime Career Pass ($29)</strong>.</p>
           </details>
           <details>
-            <summary>Where is my data stored?</summary>
-            <p>Your account and resumes are securely stored in your personal account.</p>
+            <summary>How are PDFs generated, and are they ATS-compliant?</summary>
+            <p>Every PDF is rendered server-side as a crisp vector A4 document—no browser print dialog quirks or rasterized screenshots. Text stays cleanly selectable with proper heading hierarchy for ATS parsers like Greenhouse, Lever, and Workday, and you can check your live <strong>ATS Readiness Score</strong> right inside the editor.</p>
           </details>
           <details>
-            <summary>Can I keep more than one resume?</summary>
-            <p>Yes. Many people keep a version for each type of role they apply for. Duplicate an existing resume to get started quickly.</p>
+            <summary>Can I create Cover Letters and Work Certificates too?</summary>
+            <p>Yes. Alongside the resume editor, NootaResume includes a dedicated <strong>Cover Letter Builder</strong> (which can auto-fill sender details from your existing resume) and a <strong>Work Certificate Generator</strong> supporting company logos, reference numbers, tenure verification, signatories, and official seals—all exportable as A4 PDFs.</p>
           </details>
           <details>
-            <summary>How do I download my resume?</summary>
-            <p>Click “Download PDF” in the editor and choose “Save as PDF” in the print dialog.</p>
+            <summary>Can I customize headings, colors, and fixed resume terms?</summary>
+            <p>Yes. Every template includes 7 accent colors, section reordering, custom page breaks, and editable fixed resume terms so you can rename labels like “About me”, “Experience”, “Email address”, or “Present” to fit your industry or language.</p>
+          </details>
+          <details>
+            <summary>Can I tailor multiple versions or import an existing resume?</summary>
+            <p>Yes. Duplicate any resume, cover letter, or certificate in one click to tailor it for specific roles, import an existing JSON Resume file, or download JSON backups and ATS plain-text (<code>.txt</code>) copies anytime.</p>
+          </details>
+          <details>
+            <summary>Are there any recurring subscriptions or auto-renewals?</summary>
+            <p>No. Our Single Template Pass ($2.99), 14-Day Career Sprint ($6.99), and Lifetime Pass ($29) are all one-time purchases with zero auto-renewals or surprise charges.</p>
           </details>
         </div>
       </div>

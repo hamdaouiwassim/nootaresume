@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Privacy Policy — HResume')
-@section('meta_description', 'Privacy policy for HResume.')
+@section('title', 'Privacy Policy — NootaResume')
+@section('meta_description', 'Privacy policy for NootaResume.')
 @section('page_name', 'privacy')
 
 @section('content')
@@ -32,10 +32,10 @@
 
         <div class="prose">
           <h2 id="overview">Overview</h2>
-          <p>This policy explains what information HResume handles when you use the website and how it is used. We collect only what is needed to let you build and download your resume.</p>
+          <p>This policy explains what information NootaResume handles when you use the website and how it is used. We collect only what is needed to let you build and download your resume.</p>
 
           <h2 id="data-we-store">Data we store</h2>
-          <p>When you use HResume, the following information is stored:</p>
+          <p>When you use NootaResume, the following information is stored:</p>
           <ul>
             <li><strong>Account details:</strong> your name, email address and a hashed version of your password.</li>
             <li><strong>Resume content:</strong> everything you enter in the editor, such as your contact details, work history, education and skills.</li>

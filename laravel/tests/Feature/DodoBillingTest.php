@@ -1,0 +1,302 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
+use Tests\TestCase;
+
+class DodoBillingTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_guest_is_redirected_to_login_when_accessing_checkout(): void
+    {
+        $response = $this->get(route('checkout', ['plan' => 'sprint']));
+        $response->assertRedirect(route('login'));
+    }
+
+    public function test_checkout_route_renders_sandbox_page_when_dodo_unconfigured(): void
+    {
+        config(['services.dodo.api_key' => null]);
+
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->get(route('checkout', ['plan' => 'lifetime']));
+        $response->assertStatus(200);
+        $response->assertSee('Upgrade to NootaResume Pro');
+        $response->assertSee('Dodo Payments Sandbox Simulator');
+        $response->assertSee('$29.00');
+    }
+
+    public function test_checkout_route_renders_dodo_page_when_api_key_configured(): void
+    {
+        config([
+            'services.dodo.api_key' => 'dodo_test_api_key_123',
+            'services.dodo.environment' => 'test_mode',
+            'services.dodo.products.sprint' => 'pdt_test_sprint_01',
+        ]);
+
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->get(route('checkout', ['plan' => 'sprint']));
+        $response->assertStatus(200);
+        $response->assertSee('Secure Dodo Payments Checkout');
+        $response->assertSee('pdt_test_sprint_01');
+    }
+
+    public function test_create_checkout_session_calls_dodo_api_and_returns_checkout_url(): void
+    {
+        config([
+            'services.dodo.api_key' => 'dodo_test_api_key_123',
+            'services.dodo.environment' => 'test_mode',
+            'services.dodo.products.sprint' => 'pdt_test_sprint_01',
+        ]);
+
+        Http::fake([
+            'https://test.dodopayments.com/checkouts' => Http::response([
+                'session_id' => 'cks_test_12345',
+                'checkout_url' => 'https://test.checkout.dodopayments.com/session/cks_test_12345',
+            ], 200),
+        ]);
+
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->postJson(route('checkout.session'), [
+            'plan' => 'sprint',
+        ]);
+
+        $response->assertStatus(200);
+        $response->assertJson([
+            'session_id' => 'cks_test_12345',
+            'checkout_url' => 'https://test.checkout.dodopayments.com/session/cks_test_12345',
+        ]);
+    }
+
+    public function test_checkout_success_activates_sprint_and_lifetime_plans(): void
+    {
+        $user = User::factory()->create([
+            'is_pro' => false,
+            'ai_credits' => 3,
+            'subscription_plan' => null,
+            'pro_expires_at' => null,
+        ]);
+
+        $this->assertFalse($user->isPro());
+
+        $responseSprint = $this->actingAs($user)->get(route('checkout.success', [
+            'plan' => 'sprint',
+            'payment_id' => 'pay_test_sprint_123',
+        ]));
+        $responseSprint->assertRedirect(route('resumes.index'));
+        $responseSprint->assertSessionHas('success');
+
+        $user->refresh();
+        $this->assertTrue($user->isPro());
+        $this->assertTrue($user->hasActiveSprint());
+        $this->assertEquals('sprint', $user->subscription_plan);
+        $this->assertEquals('pay_test_sprint_123', $user->dodo_payment_id);
+        $this->assertEquals(53, $user->ai_credits);
+
+        $responseLifetime = $this->actingAs($user)->get(route('checkout.success', [
+            'plan' => 'lifetime',
+            'payment_id' => 'pay_test_life_456',
+        ]));
+        $responseLifetime->assertRedirect(route('resumes.index'));
+
+        $user->refresh();
+        $this->assertTrue($user->isPro());
+        $this->assertTrue($user->has_lifetime_access);
+        $this->assertEquals('lifetime', $user->subscription_plan);
+        $this->assertNull($user->pro_expires_at);
+        $this->assertEquals(203, $user->ai_credits);
+    }
+
+    public function test_checkout_cancel_redirects_to_pricing(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->get(route('checkout.cancel'));
+        $response->assertRedirect(route('pricing'));
+        $response->assertSessionHas('info');
+    }
+
+    public function test_dodo_webhook_payment_succeeded_activates_pro(): void
+    {
+        config([
+            'services.dodo.webhook_secret' => null,
+            'services.dodo.products.sprint' => 'pdt_sprint_1',
+        ]);
+
+        $user = User::factory()->create([
+            'is_pro' => false,
+            'dodo_customer_id' => null,
+            'dodo_subscription_id' => null,
+        ]);
+
+        $payload = [
+            'type' => 'payment.succeeded',
+            'data' => [
+                'payment_id' => 'pay_test_789',
+                'subscription_id' => 'sub_test_987654',
+                'customer' => [
+                    'customer_id' => 'cus_test_123456',
+                    'email' => $user->email,
+                ],
+                'product_cart' => [
+                    ['product_id' => 'pdt_sprint_1', 'quantity' => 1],
+                ],
+                'metadata' => [
+                    'user_id' => (string) $user->id,
+                    'plan' => 'sprint',
+                ],
+            ],
+        ];
+
+        $response = $this->postJson(route('webhook.dodo'), $payload);
+        $response->assertStatus(200);
+        $response->assertJson(['received' => true]);
+
+        $user->refresh();
+        $this->assertTrue($user->isPro());
+        $this->assertTrue($user->hasActiveSprint());
+        $this->assertEquals('cus_test_123456', $user->dodo_customer_id);
+        $this->assertEquals('sub_test_987654', $user->dodo_subscription_id);
+        $this->assertEquals('pay_test_789', $user->dodo_payment_id);
+    }
+
+    public function test_dodo_webhook_subscription_cancelled_revokes_pro(): void
+    {
+        config(['services.dodo.webhook_secret' => null]);
+
+        $user = User::factory()->create([
+            'is_pro' => true,
+            'subscription_plan' => 'monthly',
+            'dodo_subscription_id' => 'sub_active_to_cancel',
+            'pro_expires_at' => now()->addDays(20),
+        ]);
+
+        $payload = [
+            'type' => 'subscription.cancelled',
+            'data' => [
+                'subscription_id' => 'sub_active_to_cancel',
+                'next_billing_date' => now()->subDay()->toIso8601String(),
+            ],
+        ];
+
+        $response = $this->postJson(route('webhook.dodo'), $payload);
+        $response->assertStatus(200);
+
+        $user->refresh();
+        $this->assertFalse($user->isPro());
+    }
+
+    public function test_dodo_webhook_standard_webhooks_signature_verification(): void
+    {
+        $rawSecret = 'super_secret_dodo_signing_key_32bytes!';
+        $secret = 'whsec_' . base64_encode($rawSecret);
+        config(['services.dodo.webhook_secret' => $secret]);
+
+        $payload = [
+            'type' => 'payment.succeeded',
+            'data' => [
+                'payment_id' => 'pay_sig_verified',
+                'customer' => ['customer_id' => 'cus_sig_01'],
+                'metadata' => [
+                    'user_id' => (string) User::factory()->create(['is_pro' => false])->id,
+                    'plan' => 'lifetime',
+                ],
+            ],
+        ];
+        $rawPayload = json_encode($payload);
+        $ts = (string) time();
+        $msgId = 'msg_test_001';
+
+        $badResponse = $this->call(
+            'POST',
+            route('webhook.dodo'),
+            [],
+            [],
+            [],
+            [
+                'HTTP_webhook-id' => $msgId,
+                'HTTP_webhook-timestamp' => $ts,
+                'HTTP_webhook-signature' => 'v1,invalid_signature',
+                'CONTENT_TYPE' => 'application/json',
+            ],
+            $rawPayload
+        );
+        $badResponse->assertStatus(400);
+
+        $expectedSig = base64_encode(hash_hmac('sha256', "{$msgId}.{$ts}.{$rawPayload}", $rawSecret, true));
+
+        $validResponse = $this->call(
+            'POST',
+            route('webhook.dodo'),
+            [],
+            [],
+            [],
+            [
+                'HTTP_webhook-id' => $msgId,
+                'HTTP_webhook-timestamp' => $ts,
+                'HTTP_webhook-signature' => "v1,{$expectedSig}",
+                'CONTENT_TYPE' => 'application/json',
+            ],
+            $rawPayload
+        );
+        $validResponse->assertStatus(200);
+    }
+
+    public function test_account_page_displays_active_dodo_details_and_cancels(): void
+    {
+        config(['services.dodo.api_key' => 'dodo_test_key']);
+        Http::fake([
+            'https://test.dodopayments.com/subscriptions/sub_active_test' => Http::response(['status' => 'cancelled'], 200),
+        ]);
+
+        $user = User::factory()->create([
+            'is_pro' => true,
+            'subscription_plan' => 'annual',
+            'dodo_subscription_id' => 'sub_active_test',
+            'pro_expires_at' => now()->addMonths(11),
+        ]);
+
+        $response = $this->actingAs($user)->get(route('account.index'));
+        $response->assertStatus(200);
+        $response->assertSee('Pro Active');
+        $response->assertSee('Annual');
+        $response->assertSee('Cancel Subscription');
+
+        $cancelResponse = $this->actingAs($user)->post(route('billing.cancel'));
+        $cancelResponse->assertRedirect(route('account.index'));
+        $cancelResponse->assertSessionHas('success');
+    }
+
+    public function test_pricing_page_displays_all_four_hybrid_tiers_for_dodo(): void
+    {
+        config([
+            'services.dodo.products.single' => 'pdt_test_single',
+            'services.dodo.products.sprint' => 'pdt_test_sprint',
+            'services.dodo.products.lifetime' => 'pdt_test_lifetime',
+        ]);
+
+        $response = $this->get(route('pricing'));
+
+        $response->assertStatus(200);
+        $response->assertSee('Pricing Plans');
+        $response->assertSee('Dodo Payments');
+        $response->assertSee('Free Forever');
+        $response->assertSee('Single Template Pass');
+        $response->assertSee('$2.99');
+        $response->assertSee('14-Day Career Sprint');
+        $response->assertSee('$6.99');
+        $response->assertSee('Lifetime Career Pass');
+        $response->assertSee('$29');
+        $response->assertSee('data-product-id="pdt_test_single"', false);
+        $response->assertSee('data-product-id="pdt_test_sprint"', false);
+        $response->assertSee('data-product-id="pdt_test_lifetime"', false);
+        $response->assertSee('onclick="startPlanCheckout(this)"', false);
+    }
+}
+
