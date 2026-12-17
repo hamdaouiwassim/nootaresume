@@ -305,7 +305,7 @@
     window.IS_USER_PRO = false;
     window.UNLOCKED_TEMPLATES = [];
   </script>
-  <script src="{{ asset('js/editor.js') }}"></script>
+  <script src="{{ asset('js/editor.js?v=auth1') }}"></script>
   <script>
     (function() {
       const saveBtn = document.getElementById('saveToAccountBtn');

@@ -743,7 +743,7 @@
         throw new Error('PDF export endpoint is not configured.');
       }
 
-      if (response.status === 401) {
+      if (response.status === 401 || response.redirected) {
         try {
           localStorage.setItem('nootaresume_guest_draft', JSON.stringify({
             title: resume.title,
@@ -753,7 +753,9 @@
             data: resume.data,
           }));
         } catch {}
-        window.location.href = '/login?redirect=' + encodeURIComponent(window.location.href);
+        window.location.href = (response.redirected && response.url)
+          ? response.url
+          : ('/login?redirect=' + encodeURIComponent(window.location.href));
         return;
       }
 
@@ -768,7 +770,8 @@
         return;
       }
 
-      if (!response.ok) {
+      const contentType = (response.headers.get('content-type') || '').toLowerCase();
+      if (!response.ok || !contentType.includes('application/pdf')) {
         throw new Error(`PDF export failed with status ${response.status}`);
       }
 

@@ -357,15 +357,18 @@
                 }
               });
 
-          if (res.status === 401) {
+          if (res.status === 401 || res.redirected) {
             try {
               localStorage.setItem('nootaresume_guest_cover_letter', JSON.stringify(state));
             } catch {}
-            window.location.href = '/login?redirect=' + encodeURIComponent(window.location.href);
+            window.location.href = (res.redirected && res.url)
+              ? res.url
+              : ('/login?redirect=' + encodeURIComponent(window.location.href));
             return;
           }
 
-          if (!res.ok) throw new Error('PDF export failed');
+          const contentType = (res.headers.get('content-type') || '').toLowerCase();
+          if (!res.ok || !contentType.includes('application/pdf')) throw new Error('PDF export failed');
           const blob = await res.blob();
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');

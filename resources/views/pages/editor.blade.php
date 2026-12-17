@@ -387,7 +387,7 @@
     window.IS_USER_PRO = @json(auth()->user()?->isPro() || auth()->user()?->isAdmin() ? true : false);
     window.UNLOCKED_TEMPLATES = @json(auth()->user()?->unlocked_template_slugs ?? []);
   </script>
-  <script src="{{ asset('js/editor.js') }}"></script>
+  <script src="{{ asset('js/editor.js?v=auth1') }}"></script>
   <script>
     // Wire up Laravel backend auto-saving
     (function () {
