@@ -134,7 +134,6 @@ Route::get('/editor', [ResumeController::class, 'guestEditor'])->name('editor');
 Route::get('/editor/guest', [ResumeController::class, 'guestEditor'])->name('editor.guest');
 Route::post('/guest/save-draft', [ResumeController::class, 'saveGuestDraft'])->name('resumes.save-guest-draft');
 Route::get('/cover-letter', [CoverLetterController::class, 'guest'])->name('cover-letters.guest');
-Route::post('/cover-letter/export-pdf', [CoverLetterController::class, 'exportGuestPdf'])->name('cover-letters.export-guest.pdf')->middleware('throttle:10,1');
 Route::get('/resumes/create', [ResumeController::class, 'create'])->name('resumes.create');
 
 // Authenticated App Routes
@@ -157,6 +156,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/resumes/{resume}/export/pdf', [ResumeExportController::class, 'export'])->name('resumes.export.pdf');
 
     // Cover Letters
+    Route::post('/cover-letter/export-pdf', [CoverLetterController::class, 'exportGuestPdf'])->name('cover-letters.export-guest.pdf')->middleware('throttle:10,1');
     Route::get('/cover-letters', [CoverLetterController::class, 'index'])->name('cover-letters.index');
     Route::get('/cover-letters/create', [CoverLetterController::class, 'create'])->name('cover-letters.create');
     Route::get('/cover-letters/{coverLetter}/edit', [CoverLetterController::class, 'edit'])->name('cover-letters.edit');

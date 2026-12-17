@@ -91,12 +91,22 @@ class CoverLetterAndWorkCertificateTest extends TestCase
         $mockService->shouldReceive('generateCoverLetter')->once()->andReturn("%PDF-1.4\n%AuthCL");
         $this->app->instance(DocumentPdfService::class, $mockService);
 
+        $this->postJson(route('cover-letters.export-guest.pdf'), [
+            'title' => 'Guest Cover Letter',
+            'template' => 'classic',
+        ])->assertStatus(401);
+
         $this->post(route('cover-letters.export-guest.pdf'), [
+            'title' => 'Guest Cover Letter',
+            'template' => 'classic',
+        ])->assertRedirect(route('login'));
+
+        $user = User::factory()->create();
+        $this->actingAs($user)->post(route('cover-letters.export-guest.pdf'), [
             'title' => 'Guest Cover Letter',
             'template' => 'classic',
         ])->assertStatus(200)->assertHeader('Content-Type', 'application/pdf');
 
-        $user = User::factory()->create();
         $letter = CoverLetter::create(['user_id' => $user->id, 'title' => 'Auth CL']);
 
         $this->actingAs($user)->get(route('cover-letters.export.pdf', $letter))

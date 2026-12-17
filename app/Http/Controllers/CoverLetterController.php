@@ -72,7 +72,7 @@ class CoverLetterController extends Controller
         $coverLetter = CoverLetter::create([
             'user_id' => $user->id,
             'resume_id' => $sourceResume?->id,
-            'title' => $sourceResume ? ($sourceResume->title . ' — Cover Letter') : $title,
+            'title' => $sourceResume ? ($sourceResume->title.' — Cover Letter') : $title,
             'template' => $template,
             'color' => $color,
             'data' => $data,
@@ -129,7 +129,7 @@ class CoverLetterController extends Controller
         $this->authorizeOwner($coverLetter);
 
         $copy = $coverLetter->replicate();
-        $copy->title = $coverLetter->title . ' (Copy)';
+        $copy->title = $coverLetter->title.' (Copy)';
         $copy->save();
 
         return redirect()->route('cover-letters.index')
@@ -149,18 +149,25 @@ class CoverLetterController extends Controller
     {
         $this->authorizeOwner($coverLetter);
 
-        $filename = (Str::slug($coverLetter->title ?: 'cover-letter') ?: 'cover-letter') . '.pdf';
+        $filename = (Str::slug($coverLetter->title ?: 'cover-letter') ?: 'cover-letter').'.pdf';
         $pdfBinary = $pdfService->generateCoverLetter($coverLetter);
 
         return response($pdfBinary, 200, [
             'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+            'Content-Disposition' => 'attachment; filename="'.$filename.'"',
             'Cache-Control' => 'no-store, no-cache, must-revalidate',
         ]);
     }
 
     public function exportGuestPdf(Request $request, DocumentPdfService $pdfService)
     {
+        if (! $request->user()) {
+            return response()->json([
+                'error' => 'unauthenticated',
+                'message' => 'Please sign in to export your cover letter.',
+            ], 401);
+        }
+
         $validated = $request->validate([
             'title' => 'nullable|string|max:255',
             'template' => 'nullable|string|max:64',
@@ -168,12 +175,12 @@ class CoverLetterController extends Controller
             'data' => 'nullable|array',
         ]);
 
-        $filename = (Str::slug($validated['title'] ?? 'cover-letter') ?: 'cover-letter') . '.pdf';
+        $filename = (Str::slug($validated['title'] ?? 'cover-letter') ?: 'cover-letter').'.pdf';
         $pdfBinary = $pdfService->generateCoverLetterFromPayload($validated);
 
         return response($pdfBinary, 200, [
             'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+            'Content-Disposition' => 'attachment; filename="'.$filename.'"',
             'Cache-Control' => 'no-store, no-cache, must-revalidate',
         ]);
     }
@@ -181,9 +188,8 @@ class CoverLetterController extends Controller
     protected function authorizeOwner(CoverLetter $coverLetter): void
     {
         $user = Auth::user();
-        if (!$user || ($coverLetter->user_id !== $user->id && !$user->isAdmin())) {
+        if (! $user || ($coverLetter->user_id !== $user->id && ! $user->isAdmin())) {
             abort(403);
         }
     }
 }
-

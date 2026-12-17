@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 12 168 176" width="100%" height="100%" fill="none">
-  <!-- NootaResume: Folded 'N' Monogram Mark (Light Mode) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 12 288 176" width="100%" height="100%" fill="none">
+  <!-- NootaResume: Folded 'NR' Monogram Mark (Light Mode) -->
   <defs>
     <filter id="markShadowLight" x="-20%" y="-20%" width="150%" height="150%">
       <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.18" />
@@ -22,9 +22,19 @@
     </linearGradient>
   </defs>
 
-  <path d="M 45 42 C 45 28 58 22 72 22 L 86 22 L 86 178 L 52 178 C 47 178 45 174 45 168 Z" fill="url(#markLeftLight)" />
-  <path d="M 122 22 L 155 22 C 160 22 163 26 163 32 L 163 160 C 163 174 150 178 136 178 L 122 178 Z" fill="url(#markRightLight)" />
-  <path d="M 45 40 C 45 28 54 22 66 22 C 76 22 83 28 88 36 L 158 144 C 161 150 163 155 163 160 C 163 172 154 178 142 178 C 132 178 125 172 120 164 L 50 56 C 47 50 45 45 45 40 Z"
-        fill="url(#markFoldLight)" filter="url(#markShadowLight)" />
-  <path d="M 67 27 L 146 153" stroke="#717d91" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+  <g>
+    <path d="M 45 42 C 45 28 58 22 72 22 L 86 22 L 86 178 L 52 178 C 47 178 45 174 45 168 Z" fill="url(#markLeftLight)" />
+    <path d="M 122 22 L 155 22 C 160 22 163 26 163 32 L 163 160 C 163 174 150 178 136 178 L 122 178 Z" fill="url(#markRightLight)" />
+    <path d="M 45 40 C 45 28 54 22 66 22 C 76 22 83 28 88 36 L 158 144 C 161 150 163 155 163 160 C 163 172 154 178 142 178 C 132 178 125 172 120 164 L 50 56 C 47 50 45 45 45 40 Z"
+          fill="url(#markFoldLight)" filter="url(#markShadowLight)" />
+    <path d="M 67 27 L 146 153" stroke="#717d91" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+  </g>
+
+  <g transform="translate(136, 0)">
+    <path d="M 45 42 C 45 28 58 22 72 22 L 86 22 L 86 178 L 52 178 C 47 178 45 174 45 168 Z" fill="url(#markLeftLight)" />
+    <path d="M 65 22 L 111 22 C 141 22 159 38 159 62 C 159 86 141 102 111 102 L 81 102 L 81 74 L 108 74 C 120 74 127 69 127 62 C 127 55 120 50 108 50 L 65 50 Z" fill="url(#markRightLight)" />
+    <path d="M 81 96 C 81 86 89 80 101 80 C 111 80 118 85 123 93 L 158 148 C 161 154 163 159 163 164 C 163 174 155 178 143 178 C 133 178 126 173 121 165 L 85 108 C 82 103 81 99 81 96 Z"
+          fill="url(#markFoldLight)" filter="url(#markShadowLight)" />
+    <path d="M 100 88 L 146 158" stroke="#717d91" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+  </g>
 </svg>

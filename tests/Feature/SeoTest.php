@@ -71,8 +71,32 @@ class SeoTest extends TestCase
 
     public function test_auth_and_guest_editor_pages_emit_noindex(): void
     {
-        $this->get(route('login'))->assertStatus(200)->assertSee('<meta name="robots" content="noindex, nofollow">', false);
-        $this->get(route('register'))->assertStatus(200)->assertSee('<meta name="robots" content="noindex, nofollow">', false);
-        $this->get(route('editor'))->assertStatus(200)->assertSee('<meta name="robots" content="noindex, nofollow">', false);
+        $login = $this->get(route('login'));
+        $login->assertStatus(200)
+            ->assertSee('<meta name="robots" content="noindex, nofollow">', false)
+            ->assertDontSee('<link rel="canonical"', false);
+
+        $register = $this->get(route('register'));
+        $register->assertStatus(200)
+            ->assertSee('<meta name="robots" content="noindex, nofollow">', false)
+            ->assertDontSee('<link rel="canonical"', false);
+
+        $this->get(route('editor'))
+            ->assertStatus(200)
+            ->assertSee('<meta name="robots" content="noindex, nofollow">', false)
+            ->assertDontSee('<link rel="canonical"', false);
+    }
+
+    public function test_canonical_url_strips_tracking_params_and_uses_configured_app_url(): void
+    {
+        config(['app.url' => 'https://nootaresume.com']);
+
+        $response = $this->get(route('pricing', ['utm_source' => 'google', 'ref' => 'abc']));
+        $response->assertStatus(200);
+        $response->assertSee('<link rel="canonical" href="https://nootaresume.com/pricing">', false);
+
+        $blogPage2 = $this->get(route('blog.index', ['page' => 2, 'utm_medium' => 'social']));
+        $blogPage2->assertStatus(200);
+        $blogPage2->assertSee('<link rel="canonical" href="https://nootaresume.com/blog?page=2">', false);
     }
 }

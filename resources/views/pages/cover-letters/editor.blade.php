@@ -341,10 +341,29 @@
           const res = isGuest
             ? await fetch(exportUrl, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/pdf', 'X-CSRF-TOKEN': csrfToken },
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Accept': 'application/pdf',
+                  'X-Requested-With': 'XMLHttpRequest',
+                  'X-CSRF-TOKEN': csrfToken
+                },
                 body: JSON.stringify(state),
               })
-            : await fetch(exportUrl, { method: 'GET', headers: { 'Accept': 'application/pdf' } });
+            : await fetch(exportUrl, {
+                method: 'GET',
+                headers: {
+                  'Accept': 'application/pdf',
+                  'X-Requested-With': 'XMLHttpRequest'
+                }
+              });
+
+          if (res.status === 401) {
+            try {
+              localStorage.setItem('nootaresume_guest_cover_letter', JSON.stringify(state));
+            } catch {}
+            window.location.href = '/login?redirect=' + encodeURIComponent(window.location.href);
+            return;
+          }
 
           if (!res.ok) throw new Error('PDF export failed');
           const blob = await res.blob();

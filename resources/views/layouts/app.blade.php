@@ -11,17 +11,35 @@
   <link rel="apple-touch-icon" href="{{ asset('images/logos/apple-touch-icon.png') }}">
   <link rel="manifest" href="{{ asset('site.webmanifest') }}">
   <meta name="theme-color" content="#ffffff">
+  @php
+    $robotsDirective = trim((string) View::yieldContent('robots', 'index, follow'));
+    $isNoindex = str_contains(strtolower($robotsDirective), 'noindex');
+    $configuredBase = rtrim((string) config('app.url'), '/');
+    $baseHost = parse_url($configuredBase, PHP_URL_HOST);
+    $canonicalBase = ($configuredBase && $baseHost && ! in_array($baseHost, ['localhost', '127.0.0.1'], true))
+        ? $configuredBase
+        : rtrim(request()->getSchemeAndHttpHost(), '/');
+    $rawPath = request()->getPathInfo();
+    $normalizedPath = $rawPath === '/' ? '' : rtrim($rawPath, '/');
+    $defaultCanonical = $canonicalBase . $normalizedPath . ($normalizedPath === '' ? '/' : '');
+    if (request()->integer('page') > 1) {
+        $defaultCanonical .= '?page=' . request()->integer('page');
+    }
+    $canonicalUrl = trim((string) View::yieldContent('canonical', $defaultCanonical));
+  @endphp
   <title>@yield('title', 'NootaResume — Free Professional Resume Builder')</title>
   <meta name="description" content="@yield('meta_description', 'Build an ATS-friendly resume in minutes. Pick from 35+ polished templates, customize with live preview, and download as vector PDF.')">
-  <meta name="robots" content="@yield('robots', 'index, follow')">
-  <link rel="canonical" href="@yield('canonical', url()->current())">
+  <meta name="robots" content="{{ $robotsDirective }}">
+  @if(! $isNoindex)
+    <link rel="canonical" href="{{ $canonicalUrl }}">
+  @endif
 
   <!-- Open Graph & Twitter Card -->
   <meta property="og:site_name" content="NootaResume">
   <meta property="og:type" content="@yield('og_type', 'website')">
   <meta property="og:title" content="@yield('og_title', View::yieldContent('title', 'NootaResume — Free Professional Resume Builder'))">
   <meta property="og:description" content="@yield('og_description', View::yieldContent('meta_description', 'Build an ATS-friendly resume in minutes. Pick from 35+ polished templates, customize with live preview, and download as vector PDF.'))">
-  <meta property="og:url" content="@yield('canonical', url()->current())">
+  <meta property="og:url" content="{{ $canonicalUrl }}">
   <meta property="og:image" content="@yield('og_image', asset('images/logos/apple-touch-icon.png'))">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="@yield('og_title', View::yieldContent('title', 'NootaResume — Free Professional Resume Builder'))">
